@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, EllipsisVertical } from 'lucide-react'
 import { analyzePassage, type AnalyzeResponse } from '@/lib/api'
 import { playPassage, type Playback } from '@/lib/audio'
 import type { Passage } from '@/lib/mock-data'
@@ -10,23 +10,16 @@ import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-prefere
 import { useRecorder } from '@/hooks/use-recorder'
 import { PassageText } from './passage-text'
 import { ReadingDock } from './reading-dock'
-import { ReadingSettingsMenu } from './reading-settings-menu'
 
 type ReadingScreenProps = {
   passage: Passage
   preferences: ReadingPreferences
-  onPreferencesChange: (next: ReadingPreferences) => void
   onBack: () => void
+  onOpenSettings: () => void
   onFinished: (analysis: AnalyzeResponse) => void
 }
 
-export function ReadingScreen({
-  passage,
-  preferences,
-  onPreferencesChange,
-  onBack,
-  onFinished,
-}: ReadingScreenProps) {
+export function ReadingScreen({ passage, preferences, onBack, onOpenSettings, onFinished }: ReadingScreenProps) {
   const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null)
   const [progress, setProgress] = useState(0)
   const [isListening, setIsListening] = useState(false)
@@ -85,10 +78,7 @@ export function ReadingScreen({
   }
 
   return (
-    <main
-      className="min-h-dvh pb-64 transition-colors duration-300 motion-reduce:transition-none"
-      style={{ backgroundColor: preferences.background }}
-    >
+    <main className="min-h-dvh pb-64">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-5 pt-5 sm:px-8">
         <header className="flex items-center justify-between gap-3">
           <button
@@ -99,21 +89,20 @@ export function ReadingScreen({
           >
             <ArrowLeft aria-hidden="true" className="size-6" />
           </button>
-          <ReadingSettingsMenu preferences={preferences} onChange={onPreferencesChange} />
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            aria-label="Pengaturan tampilan"
+            className="flex size-12 items-center justify-center rounded-full bg-card shadow-sm transition hover:bg-secondary focus-visible:outline-offset-4"
+          >
+            <EllipsisVertical aria-hidden="true" className="size-6" />
+          </button>
         </header>
 
         <article className="flex flex-col gap-5 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-          <img
-            src={passage.illustration}
-            alt=""
-            className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"
-          />
+          <img src={passage.illustration} alt="" className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48" />
           <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
-          <PassageText
-            text={passage.text}
-            style={readingTextStyle(preferences)}
-            highlightedIndex={highlightedIndex}
-          />
+          <PassageText text={passage.text} style={readingTextStyle(preferences)} highlightedIndex={highlightedIndex} />
         </article>
 
         <p aria-live="polite" className="sr-only">

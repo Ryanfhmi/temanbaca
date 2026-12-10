@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, EllipsisVertical } from 'lucide-react'
 import type { AnalyzeResponse } from '@/lib/api'
 import type { Passage } from '@/lib/mock-data'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
@@ -15,6 +15,7 @@ type ResultScreenProps = {
   preferences: ReadingPreferences
   onReread: () => void
   onHome: () => void
+  onOpenSettings: () => void
 }
 
 function summarize(total: number, practicedCount: number): string {
@@ -24,7 +25,7 @@ function summarize(total: number, practicedCount: number): string {
   return `${practicedCount} dari ${total} kata sudah lancar`
 }
 
-export function ResultScreen({ passage, analysis, preferences, onReread, onHome }: ResultScreenProps) {
+export function ResultScreen({ passage, analysis, preferences, onReread, onHome, onOpenSettings }: ResultScreenProps) {
   const [practicedIndexes, setPracticedIndexes] = useState<ReadonlySet<number>>(() => new Set())
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
@@ -39,7 +40,7 @@ export function ResultScreen({ passage, analysis, preferences, onReread, onHome 
   }
 
   return (
-    <main className="min-h-dvh pb-12 transition-colors duration-300" style={{ backgroundColor: preferences.background }}>
+    <main className="min-h-dvh pb-12">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-5 pt-5 sm:px-8">
         <header className="flex items-center gap-3">
           <button
@@ -50,15 +51,19 @@ export function ResultScreen({ passage, analysis, preferences, onReread, onHome 
           >
             <ArrowLeft aria-hidden="true" className="size-6" />
           </button>
-          <p className="text-lg font-semibold">Hasil membacamu</p>
+          <p className="flex-1 text-lg font-semibold">Hasil membacamu</p>
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            aria-label="Pengaturan tampilan"
+            className="flex size-12 items-center justify-center rounded-full bg-card shadow-sm transition hover:bg-secondary focus-visible:outline-offset-4"
+          >
+            <EllipsisVertical aria-hidden="true" className="size-6" />
+          </button>
         </header>
 
         <article className="flex flex-col gap-5 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-          <img
-            src={passage.illustration}
-            alt=""
-            className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"
-          />
+          <img src={passage.illustration} alt="" className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48" />
           <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
           <PassageText
             text={passage.text}
