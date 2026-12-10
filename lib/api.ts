@@ -1,0 +1,99 @@
+import { PASSAGES, SYLLABLES, type Passage } from './mock-data'
+import { tokenize, type PassageToken } from './passage-tokens'
+
+/**
+ * Mock backend for GET /passages, POST /analyze and POST /practice.
+ * Replace the function bodies with fetch calls to the real endpoints; the
+ * response shapes match the contract the screens already use.
+ */
+
+export type AnalyzedWord = {
+  i: number
+  text: string
+  syllables: string[]
+  status: 'ok' | 'practice'
+  p?: number
+}
+
+export type AnalyzeResponse = {
+  passage_id: string
+  latency_ms: number
+  words: AnalyzedWord[]
+}
+
+export type PracticeRequest = {
+  passage_id: string
+  word_index: number
+  attempt: number
+}
+
+export type PracticeResponse = {
+  ok: boolean
+}
+
+const ANALYZE_DELAY_MS = 2000
+const PRACTICE_DELAY_MS = 900
+const MAX_PRACTICE_WORDS = 3
+const PRACTICE_CONFIDENCE = [0.87, 0.82, 0.79]
+const PRACTICE_ATTEMPTS_TO_PASS = 2
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+
+function findPassage(passageId: string): Passage {
+  const passage = PASSAGES.find((item) => item.id === passageId)
+  if (!passage) throw new Error(`Passage not found: ${passageId}`)
+  return passage
+}
+
+function lookupSyllables(word: string): string[] {
+  const key = word.toLowerCase()
+  return SYLLABLES[key] ?? [key]
+}
+
+/** Picks the longest multi-syllable words, earliest first on ties. */
+function pickPracticeWords(tokens: PassageToken[]): Map<number, number> {
+  const candidates = tokens
+    .map((token) => ({ index: token.index, count: SYLLABLES[token.word.toLowerCase()]?.length ?? 0 }))
+    .filter((candidate) => candidate.count >= 3)
+    .sort((a, b) => b.count - a.count || a.index - b.index)
+    .slice(0, MAX_PRACTICE_WORDS)
+
+  return new Map(candidates.map((candidate, rank) => [candidate.index, PRACTICE_CONFIDENCE[rank]]))
+}
+
+export async function getPassages(): Promise<Passage[]> {
+  await wait(300)
+  return PASSAGES
+}
+
+export async function analyzePassage(passageId: string): Promise<AnalyzeResponse> {
+  const startedAt = performance.now()
+  const passage = findPassage(passageId)
+  await wait(ANALYZE_DELAY_MS)
+
+  const tokens = tokenize(passage.text)
+  const practiceWords = pickPracticeWords(tokens)
+
+  const words: AnalyzedWord[] = tokens.map((token) => {
+    const confidence = practiceWords.get(token.index)
+    return {
+      i: token.index,
+      text: token.word,
+      syllables: lookupSyllables(token.word),
+      status: confidence === undefined ? 'ok' : 'practice',
+      ...(confidence === undefined ? {} : { p: confidence }),
+    }
+  })
+
+  return {
+    passage_id: passage.id,
+    latency_ms: Math.round(performance.now() - startedAt),
+    words,
+  }
+}
+
+export async function practiceWord(request: PracticeRequest): Promise<PracticeResponse> {
+  findPassage(request.passage_id)
+  await wait(PRACTICE_DELAY_MS)
+  return { ok: request.attempt >= PRACTICE_ATTEMPTS_TO_PASS }
+}
