@@ -2,7 +2,7 @@ const VERSION = 'v1'
 const SHELL_CACHE = `temanbaca-shell-${VERSION}`
 const ASSET_CACHE = `temanbaca-assets-${VERSION}`
 
-const SHELL_URLS = ['/', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png', '/apple-icon.png']
+const SHELL_URLS = ['/', '/app', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png', '/apple-icon.png']
 const PASSAGE_IMAGE_URLS = Array.from({ length: 9 }, (_, index) => `/illustrations/p0${index + 1}.png`)
 const CACHED_PATH_PREFIXES = ['/_next/static/', '/audio/']
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
@@ -51,15 +51,15 @@ self.addEventListener('fetch', (event) => {
   if (isAppAsset || isFont) event.respondWith(cacheFirst(request))
 })
 
-/** The app is a single route with client-side screens, so every navigation falls back to the cached shell. */
+/** Each page is cached under its own URL; when offline, an unknown page falls back to the app shell. */
 async function networkFirstPage(request) {
   const shell = await caches.open(SHELL_CACHE)
   try {
     const response = await fetch(request)
-    if (response.ok) shell.put('/', response.clone())
+    if (response.ok) shell.put(request, response.clone())
     return response
   } catch {
-    return (await shell.match('/')) ?? Response.error()
+    return (await shell.match(request)) ?? (await shell.match('/app')) ?? Response.error()
   }
 }
 

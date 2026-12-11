@@ -3,8 +3,9 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'TemanBaca - Latihan Membaca untuk Anak',
-  description: 'Latihan membaca yang ramah dyslexia untuk anak usia 7 sampai 12 tahun.',
+  title: 'TemanBaca - Teman latihan membaca untuk anak disleksia',
+  description:
+    'Latihan membaca dalam bahasa Indonesia untuk anak disleksia usia 7 sampai 12 tahun: dengarkan, baca, lalu latih kata yang sulit.',
   generator: 'v0.app',
   manifest: '/manifest.json',
   appleWebApp: {

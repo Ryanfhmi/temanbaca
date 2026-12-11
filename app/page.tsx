@@ -1,5 +1,5 @@
-import { TemanBacaApp } from '@/components/temanbaca/app'
+import { LandingPage } from '@/components/landing/landing-page'
 
 export default function Page() {
-  return <TemanBacaApp />
+  return <LandingPage />
 }

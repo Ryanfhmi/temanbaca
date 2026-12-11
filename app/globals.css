@@ -13,6 +13,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-pressed: var(--primary-pressed);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -30,6 +31,7 @@
   --radius-2xl: calc(var(--radius) * 1.5);
   --radius-3xl: calc(var(--radius) * 1.8);
   --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+  --shadow-soft: 0 8px 24px rgba(31, 41, 51, 0.08);
 }
 
 :root {
@@ -40,10 +42,11 @@
   --card-foreground: #1f2933;
   --primary: #ffc83d;
   --primary-foreground: #1f2933;
+  --primary-pressed: #f2a900;
   --secondary: #f3eee2;
   --secondary-foreground: #1f2933;
   --muted: #efe9dc;
-  --muted-foreground: #4b5563;
+  --muted-foreground: #5b6472;
   --accent: #2563eb;
   --accent-foreground: #ffffff;
   --accent-soft: #bfd4f8;
