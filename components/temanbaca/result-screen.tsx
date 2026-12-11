@@ -14,6 +14,8 @@ type ResultScreenProps = {
   passage: Passage
   analysis: AnalyzeResponse
   preferences: ReadingPreferences
+  demoMode: boolean
+  onEnableDemo: () => void
   onReread: () => void
   onHome: () => void
   onOpenSettings: () => void
@@ -30,6 +32,8 @@ export function ResultScreen({
   passage,
   analysis,
   preferences,
+  demoMode,
+  onEnableDemo,
   onReread,
   onHome,
   onOpenSettings,
@@ -134,7 +138,12 @@ export function ResultScreen({
         </section>
 
         <article className="flex flex-col gap-5 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-          <motion.img layoutId={`passage-art-${passage.id}`} src={passage.illustration} alt="" className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48" />
+          <motion.img
+            layoutId={`passage-art-${passage.id}`}
+            src={passage.illustration}
+            alt=""
+            className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"
+          />
           <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
           <PassageText
             text={passage.text}
@@ -154,6 +163,8 @@ export function ResultScreen({
             words={practiceWords}
             order={activeOrder}
             practicedIndexes={practicedIndexes}
+            demoMode={demoMode}
+            onEnableDemo={onEnableDemo}
             onOrderChange={setActiveOrder}
             onPracticed={markPracticed}
             onClose={() => setActiveOrder(null)}

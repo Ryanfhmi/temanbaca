@@ -7,10 +7,12 @@ import { practiceWord, type AnalyzedWord } from '@/lib/api'
 import { playSyllable, playWordSlowly, type Playback } from '@/lib/audio'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
+import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
 import { BottomSheet } from './bottom-sheet'
 import { MicrophoneNotice } from './microphone-notice'
 
 const MIN_RECORDING_MS = 800
+const PRACTICE_DEMO_MS = 3000
 const SWIPE_DISTANCE_PX = 60
 const SWIPE_VELOCITY = 500
 const POP_SPRING = { type: 'spring', stiffness: 420, damping: 22 } as const
@@ -26,6 +28,8 @@ type PracticeSheetProps = {
   words: AnalyzedWord[]
   order: number
   practicedIndexes: ReadonlySet<number>
+  demoMode: boolean
+  onEnableDemo: () => void
   onOrderChange: (order: number) => void
   onPracticed: (wordIndex: number) => void
   onClose: () => void
@@ -66,6 +70,8 @@ export function PracticeSheet({
   words,
   order,
   practicedIndexes,
+  demoMode,
+  onEnableDemo,
   onOrderChange,
   onPracticed,
   onClose,
@@ -113,7 +119,9 @@ export function PracticeSheet({
     slowPlaybackRef.current = playWordSlowly(word.text, word.syllables.length, setSlowSyllable)
   }
 
-  const recorder = useRecorder({ onStopped: handleRecordingStopped })
+  const microphone = useRecorder({ onStopped: handleRecordingStopped })
+  const simulated = useSimulatedRecorder({ durationMs: PRACTICE_DEMO_MS, onStopped: handleRecordingStopped })
+  const recorder = demoMode ? simulated : microphone
 
   useEffect(() => () => slowPlaybackRef.current?.stop(), [])
 
@@ -163,7 +171,7 @@ export function PracticeSheet({
 
   const isSlowPlaying = slowSyllable !== null
   const isChecking = feedback === 'checking'
-  const micUnavailable = recorder.status === 'denied' || recorder.status === 'unsupported'
+  const micUnavailable = !demoMode && (microphone.status === 'denied' || microphone.status === 'unsupported')
   const feedbackText = recorder.isRecording
     ? FEEDBACK_TEXT.recording
     : feedback === 'idle'
@@ -199,7 +207,8 @@ export function PracticeSheet({
             <h2
               id={titleId}
               ref={wordRef}
-              className="text-center text-5xl font-semibold leading-tight tracking-[0.12em]"
+              tabIndex={-1}
+              className="text-center text-5xl font-semibold leading-tight tracking-[0.12em] focus:outline-none"
             >
               {word.text}
             </h2>
@@ -248,7 +257,10 @@ export function PracticeSheet({
           Giliranmu
         </h3>
         {micUnavailable ? (
-          <MicrophoneNotice status={recorder.status === 'denied' ? 'denied' : 'unsupported'} />
+          <MicrophoneNotice
+            status={microphone.status === 'denied' ? 'denied' : 'unsupported'}
+            onEnableDemo={onEnableDemo}
+          />
         ) : (
           <button
             type="button"

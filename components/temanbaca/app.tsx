@@ -3,7 +3,14 @@
 import { Activity, useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import type { AnalyzeResponse } from '@/lib/api'
-import { hasCompletedOnboarding, loadPreferences, markOnboardingComplete, savePreferences } from '@/lib/app-storage'
+import {
+  hasCompletedOnboarding,
+  loadDemoMode,
+  loadPreferences,
+  markOnboardingComplete,
+  saveDemoMode,
+  savePreferences,
+} from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { DEFAULT_PREFERENCES, type ReadingPreferences } from '@/lib/reading-preferences'
@@ -32,10 +39,12 @@ function pageKey(page: MainScreen): string {
 export function TemanBacaApp() {
   const [screen, setScreen] = useState<Screen | null>(null)
   const [preferences, setPreferences] = useState<ReadingPreferences>(DEFAULT_PREFERENCES)
+  const [demoMode, setDemoMode] = useState(false)
 
   useEffect(() => {
     const saved = loadPreferences()
     if (saved) setPreferences(saved)
+    setDemoMode(loadDemoMode())
     setScreen(hasCompletedOnboarding() ? { name: 'home' } : { name: 'onboarding' })
   }, [])
 
@@ -47,6 +56,11 @@ export function TemanBacaApp() {
   const updatePreferences = (next: ReadingPreferences) => {
     setPreferences(next)
     savePreferences(next)
+  }
+
+  const updateDemoMode = (enabled: boolean) => {
+    setDemoMode(enabled)
+    saveDemoMode(enabled)
   }
 
   const openSettings = () => setScreen({ name: 'settings', returnTo: page })
@@ -80,6 +94,8 @@ export function TemanBacaApp() {
           <ReadingScreen
             passage={current.passage}
             preferences={preferences}
+            demoMode={demoMode}
+            onEnableDemo={() => updateDemoMode(true)}
             onBack={() => setScreen({ name: 'home' })}
             onOpenSettings={openSettings}
             onFinished={(analysis) => setScreen({ name: 'result', passage: current.passage, analysis })}
@@ -91,6 +107,8 @@ export function TemanBacaApp() {
             passage={current.passage}
             analysis={current.analysis}
             preferences={preferences}
+            demoMode={demoMode}
+            onEnableDemo={() => updateDemoMode(true)}
             onReread={() => setScreen({ name: 'reading', passage: current.passage })}
             onHome={() => setScreen({ name: 'home' })}
             onOpenSettings={openSettings}
@@ -130,7 +148,13 @@ export function TemanBacaApp() {
         </Activity>
 
         {isSettingsOpen && (
-          <SettingsScreen preferences={preferences} onChange={updatePreferences} onBack={closeSettings} />
+          <SettingsScreen
+            preferences={preferences}
+            demoMode={demoMode}
+            onChange={updatePreferences}
+            onDemoModeChange={updateDemoMode}
+            onBack={closeSettings}
+          />
         )}
       </div>
     </MotionConfig>

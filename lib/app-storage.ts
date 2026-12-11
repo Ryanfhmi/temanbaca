@@ -5,6 +5,7 @@ const PREFERENCES_KEY = 'temanbaca.preferences'
 const ONBOARDED_KEY = 'temanbaca.onboarded'
 const LAST_READ_KEY = 'temanbaca.lastRead'
 const PRACTICE_LOG_KEY = 'temanbaca.practiceLog'
+const DEMO_MODE_KEY = 'temanbaca.demoMode'
 const MAX_PRACTICE_ENTRIES = 500
 
 export type PracticeEntry = {
@@ -85,6 +86,14 @@ export function recordPracticedWord(entry: { passageId: string; wordIndex: numbe
   )
   if (alreadyLogged) return
   writeJson(PRACTICE_LOG_KEY, [...log, { ...entry, date }].slice(-MAX_PRACTICE_ENTRIES))
+}
+
+export function loadDemoMode(): boolean {
+  return readFlag(DEMO_MODE_KEY) === 'true'
+}
+
+export function saveDemoMode(enabled: boolean): void {
+  writeFlag(DEMO_MODE_KEY, enabled ? 'true' : 'false')
 }
 
 export function loadTodayPractice(): PracticeEntry[] {

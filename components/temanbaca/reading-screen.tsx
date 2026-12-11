@@ -10,6 +10,7 @@ import type { Passage } from '@/lib/mock-data'
 import { tokenize } from '@/lib/passage-tokens'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
 import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
+import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
 import { ListeningCard } from './listening-card'
 import { MicrophoneNotice } from './microphone-notice'
 import { PassageText } from './passage-text'
@@ -33,12 +34,22 @@ const READING_NOTICES: Record<ReadingNotice, string> = {
 type ReadingScreenProps = {
   passage: Passage
   preferences: ReadingPreferences
+  demoMode: boolean
+  onEnableDemo: () => void
   onBack: () => void
   onOpenSettings: () => void
   onFinished: (analysis: AnalyzeResponse) => void
 }
 
-export function ReadingScreen({ passage, preferences, onBack, onOpenSettings, onFinished }: ReadingScreenProps) {
+export function ReadingScreen({
+  passage,
+  preferences,
+  demoMode,
+  onEnableDemo,
+  onBack,
+  onOpenSettings,
+  onFinished,
+}: ReadingScreenProps) {
   const [phase, setPhase] = useState<'reading' | 'listening'>('reading')
   const [karaoke, setKaraoke] = useState<KaraokeState>('idle')
   const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null)
@@ -62,7 +73,9 @@ export function ReadingScreen({ passage, preferences, onBack, onOpenSettings, on
     }
   }
 
-  const recorder = useRecorder({ onStopped: finishRecording })
+  const microphone = useRecorder({ onStopped: finishRecording })
+  const simulated = useSimulatedRecorder({ onStopped: finishRecording })
+  const recorder = demoMode ? simulated : microphone
 
   useEffect(() => {
     saveLastReadPassageId(passage.id)
@@ -119,6 +132,7 @@ export function ReadingScreen({ passage, preferences, onBack, onOpenSettings, on
 
   const highlightedWord = highlightedIndex === null ? null : tokenize(passage.text)[highlightedIndex]?.word
   const isListening = phase === 'listening'
+  const micUnavailable = !demoMode && (microphone.status === 'denied' || microphone.status === 'unsupported')
 
   return (
     <main className="min-h-dvh pb-72">
@@ -132,7 +146,14 @@ export function ReadingScreen({ passage, preferences, onBack, onOpenSettings, on
           >
             <ArrowLeft aria-hidden="true" className="size-6" />
           </button>
-          <p className="text-lg font-semibold">Membaca</p>
+          <p className="flex items-center gap-2 text-lg font-semibold">
+            Membaca
+            {demoMode && (
+              <span className="rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">
+                Mode demo
+              </span>
+            )}
+          </p>
           <button
             type="button"
             onClick={onOpenSettings}
@@ -147,7 +168,12 @@ export function ReadingScreen({ passage, preferences, onBack, onOpenSettings, on
           <ListeningCard />
         ) : (
           <article className="flex flex-col gap-5 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-            <motion.img layoutId={`passage-art-${passage.id}`} src={passage.illustration} alt="" className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48" />
+            <motion.img
+              layoutId={`passage-art-${passage.id}`}
+              src={passage.illustration}
+              alt=""
+              className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"
+            />
             <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
             <PassageText
               text={passage.text}
@@ -163,8 +189,11 @@ export function ReadingScreen({ passage, preferences, onBack, onOpenSettings, on
 
         {!isListening && (
           <div className="flex flex-col gap-3">
-            {(recorder.status === 'denied' || recorder.status === 'unsupported') && (
-              <MicrophoneNotice status={recorder.status} />
+            {micUnavailable && (
+              <MicrophoneNotice
+                status={microphone.status === 'denied' ? 'denied' : 'unsupported'}
+                onEnableDemo={onEnableDemo}
+              />
             )}
             {speechNotice && (
               <p role="status" className="rounded-2xl bg-card p-4 text-base leading-relaxed shadow-sm">

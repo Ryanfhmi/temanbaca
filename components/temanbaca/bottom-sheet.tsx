@@ -6,6 +6,7 @@ import { DURATION, EASE_OUT, SHEET_SPRING } from '@/lib/motion-tokens'
 
 const DRAG_CLOSE_PX = 120
 const DRAG_CLOSE_VELOCITY = 500
+const FOCUSABLE_SELECTOR = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 type BottomSheetProps = {
   labelledBy: string
@@ -18,12 +19,37 @@ export function BottomSheet({ labelledBy, onClose, children }: BottomSheetProps)
   const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    panelRef.current?.focus()
-  }, [])
+    const returnFocusTarget = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    document.getElementById(labelledBy)?.focus()
+    return () => returnFocusTarget?.focus()
+  }, [labelledBy])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      const panel = panelRef.current
+      if (event.key !== 'Tab' || !panel) return
+
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+        (element) => !element.hasAttribute('disabled'),
+      )
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      const isInside = active !== null && panel.contains(active)
+
+      if (event.shiftKey && (active === first || !isInside)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (active === last || !isInside)) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)

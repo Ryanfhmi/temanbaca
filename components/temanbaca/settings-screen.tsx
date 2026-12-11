@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import {
   BACKGROUND_OPTIONS,
@@ -14,14 +14,17 @@ import { OptionGroup } from './option-group'
 
 type SettingsScreenProps = {
   preferences: ReadingPreferences
+  demoMode: boolean
   onChange: (next: ReadingPreferences) => void
+  onDemoModeChange: (enabled: boolean) => void
   onBack: () => void
 }
 
 const SAMPLE_TEXT = 'Pagi ini ayam kecil pergi ke kebun. Ia makan biji dan minum air segar.'
 
-export function SettingsScreen({ preferences, onChange, onBack }: SettingsScreenProps) {
+export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChange, onBack }: SettingsScreenProps) {
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const demoHeadingId = useId()
 
   useEffect(() => {
     headingRef.current?.focus()
@@ -73,6 +76,34 @@ export function SettingsScreen({ preferences, onChange, onBack }: SettingsScreen
           selected={preferences.background}
           onSelect={(background) => onChange({ ...preferences, background })}
         />
+      </section>
+
+      <section aria-labelledby={demoHeadingId} className="flex items-center justify-between gap-4 rounded-3xl bg-card p-6 shadow-sm">
+        <div className="flex min-w-0 flex-col gap-1">
+          <h2 id={demoHeadingId} className="text-lg font-semibold">
+            Mode demo (tanpa mikrofon)
+          </h2>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            Rekaman disimulasikan selama beberapa detik. Cocok untuk mencoba tanpa mikrofon.
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={demoMode}
+          aria-labelledby={demoHeadingId}
+          onClick={() => onDemoModeChange(!demoMode)}
+          className={`relative h-12 w-20 shrink-0 rounded-full transition focus-visible:outline-offset-4 ${
+            demoMode ? 'bg-primary' : 'bg-secondary'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`absolute left-1 top-1 size-10 rounded-full bg-card shadow-sm transition-transform duration-150 motion-reduce:transition-none ${
+              demoMode ? 'translate-x-9' : 'translate-x-0'
+            }`}
+          />
+        </button>
       </section>
 
       <div className="flex flex-col gap-3 sm:flex-row">
