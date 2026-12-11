@@ -1,36 +1,72 @@
 'use client'
 
-import { Activity, useState } from 'react'
+import { Activity, useEffect, useState } from 'react'
 import { MotionConfig } from 'motion/react'
 import type { AnalyzeResponse } from '@/lib/api'
+import { hasCompletedOnboarding, loadPreferences, markOnboardingComplete, savePreferences } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
 import { DEFAULT_PREFERENCES, type ReadingPreferences } from '@/lib/reading-preferences'
+import { CompletionScreen } from './completion-screen'
 import { HomeScreen } from './home-screen'
+import { OnboardingScreen } from './onboarding-screen'
 import { ReadingScreen } from './reading-screen'
 import { ResultScreen } from './result-screen'
 import { ServiceWorkerRegistration } from './service-worker-registration'
 import { SettingsScreen } from './settings-screen'
 
 type MainScreen =
+  | { name: 'onboarding' }
   | { name: 'home' }
   | { name: 'reading'; passage: Passage }
   | { name: 'result'; passage: Passage; analysis: AnalyzeResponse }
+  | { name: 'completion'; passage: Passage }
 
 type Screen = MainScreen | { name: 'settings'; returnTo: MainScreen }
 
 export function TemanBacaApp() {
-  const [screen, setScreen] = useState<Screen>({ name: 'home' })
+  const [screen, setScreen] = useState<Screen | null>(null)
   const [preferences, setPreferences] = useState<ReadingPreferences>(DEFAULT_PREFERENCES)
 
-  const openSettings = () =>
-    setScreen((current) => (current.name === 'settings' ? current : { name: 'settings', returnTo: current }))
-  const closeSettings = () => setScreen((current) => (current.name === 'settings' ? current.returnTo : current))
+  useEffect(() => {
+    const saved = loadPreferences()
+    if (saved) setPreferences(saved)
+    setScreen(hasCompletedOnboarding() ? { name: 'home' } : { name: 'onboarding' })
+  }, [])
+
+  if (screen === null) return null
 
   const isSettingsOpen = screen.name === 'settings'
   const page: MainScreen = screen.name === 'settings' ? screen.returnTo : screen
 
+  const updatePreferences = (next: ReadingPreferences) => {
+    setPreferences(next)
+    savePreferences(next)
+  }
+
+  const openSettings = () => setScreen({ name: 'settings', returnTo: page })
+  const closeSettings = () => setScreen(page)
+
+  const finishOnboarding = (next: ReadingPreferences) => {
+    updatePreferences(next)
+    markOnboardingComplete()
+    setScreen({ name: 'home' })
+  }
+
+  const skipOnboarding = () => {
+    markOnboardingComplete()
+    setScreen({ name: 'home' })
+  }
+
   const renderPage = (current: MainScreen) => {
     switch (current.name) {
+      case 'onboarding':
+        return (
+          <OnboardingScreen
+            initialPreferences={preferences}
+            onDone={finishOnboarding}
+            onSkip={skipOnboarding}
+          />
+        )
       case 'home':
         return <HomeScreen onSelect={(passage) => setScreen({ name: 'reading', passage })} onOpenSettings={openSettings} />
       case 'reading':
@@ -52,6 +88,14 @@ export function TemanBacaApp() {
             onReread={() => setScreen({ name: 'reading', passage: current.passage })}
             onHome={() => setScreen({ name: 'home' })}
             onOpenSettings={openSettings}
+            onComplete={() => setScreen({ name: 'completion', passage: current.passage })}
+          />
+        )
+      case 'completion':
+        return (
+          <CompletionScreen
+            onRestart={() => setScreen({ name: 'reading', passage: current.passage })}
+            onHome={() => setScreen({ name: 'home' })}
           />
         )
     }
@@ -68,7 +112,7 @@ export function TemanBacaApp() {
         <Activity mode={isSettingsOpen ? 'hidden' : 'visible'}>{renderPage(page)}</Activity>
 
         {isSettingsOpen && (
-          <SettingsScreen preferences={preferences} onChange={setPreferences} onBack={closeSettings} />
+          <SettingsScreen preferences={preferences} onChange={updatePreferences} onBack={closeSettings} />
         )}
       </div>
     </MotionConfig>

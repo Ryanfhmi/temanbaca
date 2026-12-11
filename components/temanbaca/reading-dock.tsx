@@ -1,46 +1,64 @@
-import { LoaderCircle, Mic, Square, Volume2 } from 'lucide-react'
+import { Mic, Pause, Play, RotateCcw, Square, Volume2 } from 'lucide-react'
+
+export type KaraokeState = 'idle' | 'playing' | 'paused'
 
 type ReadingDockProps = {
-  isListening: boolean
-  progress: number
-  onToggleListening: () => void
   isRecording: boolean
-  isRecordingUnavailable: boolean
   elapsedMs: number
   maxDurationMs: number
-  onToggleRecording: () => void
-  isFinishing: boolean
-  onFinish: () => void
+  level: number
+  karaoke: KaraokeState
+  progress: number
+  onPlay: () => void
+  onPause: () => void
+  onResume: () => void
+  onReplay: () => void
+  onStartRecording: () => void
+  onStopRecording: () => void
 }
+
+const LEVEL_FACTORS = [0.5, 0.9, 0.7, 1, 0.6]
+const BAR_MAX_PX = 24
 
 function formatTime(ms: number): string {
   const totalSeconds = Math.floor(ms / 1000)
   return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`
 }
 
+function MicLevelBars({ level }: { level: number }) {
+  return (
+    <div aria-hidden="true" className="flex h-6 items-end gap-1">
+      {LEVEL_FACTORS.map((factor, index) => (
+        <span
+          key={index}
+          className="w-1.5 rounded-full bg-foreground transition-[height] duration-100 motion-reduce:transition-none"
+          style={{ height: `${Math.max(6, Math.round(level * factor * BAR_MAX_PX))}px` }}
+        />
+      ))}
+    </div>
+  )
+}
+
 export function ReadingDock({
-  isListening,
-  progress,
-  onToggleListening,
   isRecording,
-  isRecordingUnavailable,
   elapsedMs,
   maxDurationMs,
-  onToggleRecording,
-  isFinishing,
-  onFinish,
+  level,
+  karaoke,
+  progress,
+  onPlay,
+  onPause,
+  onResume,
+  onReplay,
+  onStartRecording,
+  onStopRecording,
 }: ReadingDockProps) {
   const percent = Math.round(progress * 100)
-
-  const statusText = isRecordingUnavailable
-    ? 'Mikrofon belum aktif. Izinkan mikrofon di browser, lalu coba lagi.'
-    : isRecording
-      ? `Sedang merekam ${formatTime(elapsedMs)} dari ${formatTime(maxDurationMs)}`
-      : 'Tekan tombol kuning untuk merekam suaramu.'
+  const hint = isRecording ? 'Baca pelan-pelan saja.' : 'Tekan Mulai baca, lalu bacakan bacaan dengan suaramu.'
 
   return (
     <section
-      aria-label="Dengar contoh dan rekam suara"
+      aria-label="Dengar dan rekam"
       className="fixed inset-x-0 bottom-0 z-10 rounded-t-3xl bg-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 shadow-[0_-8px_24px_rgba(31,41,51,0.08)]"
     >
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
@@ -58,58 +76,79 @@ export function ReadingDock({
           />
         </div>
 
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-          <button
-            type="button"
-            onClick={onToggleListening}
-            aria-pressed={isListening}
-            aria-label={isListening ? 'Berhenti mendengarkan contoh' : 'Dengar contoh bacaan'}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-secondary px-3 py-2 text-center text-base font-semibold leading-tight transition hover:bg-muted focus-visible:outline-offset-4"
-          >
-            {isListening ? (
-              <Square aria-hidden="true" className="size-5 shrink-0 fill-current" />
+        <div className="grid grid-cols-[1fr_auto] items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {karaoke === 'idle' ? (
+              <button
+                type="button"
+                onClick={onPlay}
+                disabled={isRecording}
+                className="flex min-h-12 items-center gap-2 rounded-full bg-secondary px-5 text-base font-semibold transition hover:bg-muted focus-visible:outline-offset-4 disabled:opacity-50"
+              >
+                <Volume2 aria-hidden="true" className="size-5 shrink-0" />
+                Dengar contoh
+              </button>
             ) : (
-              <Volume2 aria-hidden="true" className="size-5 shrink-0" />
+              <>
+                <button
+                  type="button"
+                  onClick={karaoke === 'playing' ? onPause : onResume}
+                  className="flex min-h-12 items-center gap-2 rounded-full bg-secondary px-5 text-base font-semibold transition hover:bg-muted focus-visible:outline-offset-4"
+                >
+                  {karaoke === 'playing' ? (
+                    <Pause aria-hidden="true" className="size-5 shrink-0 fill-current" />
+                  ) : (
+                    <Play aria-hidden="true" className="size-5 shrink-0 fill-current" />
+                  )}
+                  {karaoke === 'playing' ? 'Jeda' : 'Lanjut'}
+                </button>
+                <button
+                  type="button"
+                  onClick={onReplay}
+                  aria-label="Ulang dari awal"
+                  className="flex size-12 items-center justify-center rounded-full bg-secondary transition hover:bg-muted focus-visible:outline-offset-4"
+                >
+                  <RotateCcw aria-hidden="true" className="size-5" />
+                </button>
+              </>
             )}
-            <span>{isListening ? 'Berhenti' : 'Dengar contoh'}</span>
-          </button>
-
-          <div className="relative flex size-20 items-center justify-center">
-            {isRecording && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-primary motion-safe:animate-pulse-ring"
-              />
-            )}
-            <button
-              type="button"
-              onClick={onToggleRecording}
-              aria-label={isRecording ? 'Berhenti merekam' : 'Mulai merekam'}
-              aria-pressed={isRecording}
-              className="relative flex size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition hover:brightness-95 focus-visible:outline-offset-4"
-            >
-              {isRecording ? (
-                <Square aria-hidden="true" className="size-7 fill-current" />
-              ) : (
-                <Mic aria-hidden="true" className="size-9" />
-              )}
-            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onFinish}
-            disabled={isFinishing}
-            aria-busy={isFinishing}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-3 py-2 text-center text-base font-semibold leading-tight text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4 disabled:opacity-80"
-          >
-            {isFinishing && <LoaderCircle aria-hidden="true" className="size-5 shrink-0 motion-safe:animate-spin" />}
-            <span>{isFinishing ? 'Menyiapkan' : 'Selesai'}</span>
-          </button>
+          <div className="flex flex-col items-center gap-1">
+            <button
+              type="button"
+              onClick={isRecording ? onStopRecording : onStartRecording}
+              aria-label={isRecording ? 'Selesai baca' : 'Mulai baca'}
+              className="relative flex size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition hover:brightness-95 focus-visible:outline-offset-4"
+            >
+              {isRecording && (
+                <span aria-hidden="true" className="absolute inset-0 rounded-full bg-primary motion-safe:animate-pulse-ring" />
+              )}
+              <span className="relative flex items-center justify-center">
+                {isRecording ? (
+                  <Square aria-hidden="true" className="size-7 fill-current" />
+                ) : (
+                  <Mic aria-hidden="true" className="size-9" />
+                )}
+              </span>
+            </button>
+            <span className="text-base font-semibold">{isRecording ? 'Berhenti' : 'Mulai baca'}</span>
+          </div>
         </div>
 
-        <p role="status" aria-live="polite" className="text-center text-base text-muted-foreground">
-          {statusText}
+        <div className="flex min-h-6 items-center justify-center gap-3">
+          {isRecording && (
+            <>
+              <MicLevelBars level={level} />
+              <span className="text-base font-semibold tabular-nums">
+                {formatTime(elapsedMs)} / {formatTime(maxDurationMs)}
+              </span>
+            </>
+          )}
+        </div>
+
+        <p role="status" aria-live="polite" className="text-center text-base leading-relaxed text-muted-foreground">
+          {hint}
         </p>
       </div>
     </section>

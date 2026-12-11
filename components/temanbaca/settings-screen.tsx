@@ -5,11 +5,11 @@ import { ArrowLeft } from 'lucide-react'
 import {
   BACKGROUND_OPTIONS,
   DEFAULT_PREFERENCES,
-  FONT_SIZE_OPTIONS,
   LETTER_SPACING_OPTIONS,
   readingTextStyle,
   type ReadingPreferences,
 } from '@/lib/reading-preferences'
+import { FontSizeSlider } from './font-size-slider'
 import { OptionGroup } from './option-group'
 
 type SettingsScreenProps = {
@@ -60,12 +60,7 @@ export function SettingsScreen({ preferences, onChange, onBack }: SettingsScreen
       </section>
 
       <section aria-label="Pilihan tampilan" className="flex flex-col gap-6 rounded-3xl bg-card p-6 shadow-sm">
-        <OptionGroup
-          legend="Ukuran huruf"
-          options={FONT_SIZE_OPTIONS}
-          selected={preferences.fontSize}
-          onSelect={(fontSize) => onChange({ ...preferences, fontSize })}
-        />
+        <FontSizeSlider value={preferences.fontSize} onChange={(fontSize) => onChange({ ...preferences, fontSize })} />
         <OptionGroup
           legend="Jarak huruf"
           options={LETTER_SPACING_OPTIONS}

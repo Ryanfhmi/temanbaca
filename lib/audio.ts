@@ -13,28 +13,74 @@ const SYLLABLE_RATE = 0.7
 const SLOW_RATE = 0.6
 const FALLBACK_WORD_MS = 600
 const SLOW_SYLLABLE_MS = 650
+const VOICE_WAIT_MS = 1500
 
-export type Playback = { stop: () => void }
+export type SpeechSupport = 'ready' | 'no-voice' | 'unsupported'
+
+export type Playback = {
+  stop: () => void
+  pause: () => void
+  resume: () => void
+}
 
 export type PassageHandlers = {
   onWordStart?: (tokenIndex: number) => void
   onProgress?: (ratio: number) => void
   onEnd?: () => void
+  onUnavailable?: (support: SpeechSupport) => void
 }
 
 type SpeechChunk = { text: string; offset: number }
 
-let activePlayback: AbortController | null = null
+type Session = {
+  controller: AbortController
+  audio: HTMLAudioElement | null
+  paused: boolean
+}
 
-function startPlayback(): AbortController {
-  activePlayback?.abort()
-  activePlayback = new AbortController()
-  return activePlayback
+let activeSession: Session | null = null
+
+function isSpeechAvailable(): boolean {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window
+}
+
+function beginSession(): Session {
+  activeSession?.controller.abort()
+  const session: Session = { controller: new AbortController(), audio: null, paused: false }
+  const { signal } = session.controller
+  activeSession = session
+  signal.addEventListener(
+    'abort',
+    () => {
+      session.audio?.pause()
+      if (isSpeechAvailable()) window.speechSynthesis.cancel()
+      if (activeSession === session) activeSession = null
+    },
+    { once: true },
+  )
+  return session
+}
+
+function controlsFor(session: Session): Playback {
+  return {
+    stop: () => session.controller.abort(),
+    pause: () => {
+      if (session.controller.signal.aborted) return
+      session.paused = true
+      session.audio?.pause()
+      if (isSpeechAvailable()) window.speechSynthesis.pause()
+    },
+    resume: () => {
+      if (session.controller.signal.aborted) return
+      session.paused = false
+      void session.audio?.play()
+      if (isSpeechAvailable()) window.speechSynthesis.resume()
+    },
+  }
 }
 
 export function stopPlayback(): void {
-  activePlayback?.abort()
-  activePlayback = null
+  activeSession?.controller.abort()
 }
 
 function slugify(text: string): string {
@@ -44,16 +90,38 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-function isSpeechAvailable(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window
+function findIndonesianVoice(): SpeechSynthesisVoice | null {
+  return window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith('id')) ?? null
+}
+
+/** Voices load asynchronously in most browsers, so wait briefly for them before deciding. */
+function loadVoices(): Promise<SpeechSynthesisVoice[]> {
+  const synth = window.speechSynthesis
+  const loaded = synth.getVoices()
+  if (loaded.length > 0) return Promise.resolve(loaded)
+
+  return new Promise((resolve) => {
+    const finish = () => {
+      synth.removeEventListener('voiceschanged', finish)
+      window.clearTimeout(timeoutId)
+      resolve(synth.getVoices())
+    }
+    const timeoutId = window.setTimeout(finish, VOICE_WAIT_MS)
+    synth.addEventListener('voiceschanged', finish)
+  })
+}
+
+export async function checkSpeechSupport(): Promise<SpeechSupport> {
+  if (!isSpeechAvailable()) return 'unsupported'
+  const voices = await loadVoices()
+  return voices.some((voice) => voice.lang.toLowerCase().startsWith('id')) ? 'ready' : 'no-voice'
 }
 
 function createUtterance(text: string, rate: number): SpeechSynthesisUtterance {
   const utterance = new SpeechSynthesisUtterance(text)
-  const indonesianVoice = window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith('id'))
   utterance.lang = SPEECH_LANG
   utterance.rate = rate
-  utterance.voice = indonesianVoice ?? null
+  utterance.voice = findIndonesianVoice()
   return utterance
 }
 
@@ -71,16 +139,14 @@ function speakChunk(chunk: SpeechChunk, rate: number, onBoundary?: (charIndex: n
 
 /** Speaks sentence by sentence; browsers often cut off very long utterances. */
 async function speakChunks(
+  session: Session,
   chunks: SpeechChunk[],
   rate: number,
-  signal: AbortSignal,
   onBoundary?: (charIndex: number) => void,
 ): Promise<void> {
   if (!isSpeechAvailable()) return
-  signal.addEventListener('abort', () => window.speechSynthesis.cancel(), { once: true })
-
   for (const chunk of chunks) {
-    if (signal.aborted) return
+    if (session.controller.signal.aborted) return
     await speakChunk(chunk, rate, onBoundary)
   }
 }
@@ -92,23 +158,25 @@ function sentenceChunks(text: string): SpeechChunk[] {
   })
 }
 
-/** Resolves true when the file was handled (played or stopped), false when it could not be played. */
+/** Resolves true when the file was played or the session stopped, false when the file could not be played. */
 function playStaticFile(
+  session: Session,
   src: string,
   rate: number,
-  signal: AbortSignal,
   onTimeUpdate?: (ratio: number) => void,
 ): Promise<boolean> {
   return new Promise((resolve) => {
+    const { signal } = session.controller
     if (signal.aborted) return resolve(true)
 
     const audio = new Audio(src)
     audio.playbackRate = rate
-    audio.onended = () => resolve(true)
-    audio.onerror = () => resolve(false)
     audio.ontimeupdate = () => {
       if (audio.duration > 0) onTimeUpdate?.(audio.currentTime / audio.duration)
     }
+    audio.onended = () => resolve(true)
+    audio.onerror = () => resolve(false)
+    session.audio = audio
     signal.addEventListener(
       'abort',
       () => {
@@ -122,9 +190,9 @@ function playStaticFile(
 }
 
 async function playClip(staticPath: string, text: string, rate: number): Promise<void> {
-  const { signal } = startPlayback()
-  const played = await playStaticFile(staticPath, rate, signal)
-  if (!played && !signal.aborted) await speakChunks([{ text, offset: 0 }], rate, signal)
+  const session = beginSession()
+  const played = await playStaticFile(session, staticPath, rate)
+  if (!session.controller.signal.aborted && !played) await speakChunks(session, [{ text, offset: 0 }], rate)
 }
 
 export function playWord(word: string): Promise<void> {
@@ -141,8 +209,8 @@ export function playWordSlowly(
   syllableCount: number,
   onSyllable: (syllableIndex: number | null) => void,
 ): Playback {
-  const controller = startPlayback()
-  const { signal } = controller
+  const session = beginSession()
+  const { signal } = session.controller
   let syllableIndex = 0
   onSyllable(0)
 
@@ -153,24 +221,25 @@ export function playWordSlowly(
   signal.addEventListener('abort', () => window.clearInterval(timer), { once: true })
 
   const run = async () => {
-    const played = await playStaticFile(`/audio/words/${slugify(word)}.mp3`, SLOW_RATE, signal)
-    if (!played && !signal.aborted) await speakChunks([{ text: word, offset: 0 }], SLOW_RATE, signal)
+    const played = await playStaticFile(session, `/audio/words/${slugify(word)}.mp3`, SLOW_RATE)
+    if (!signal.aborted && !played) await speakChunks(session, [{ text: word, offset: 0 }], SLOW_RATE)
     if (signal.aborted) return
     window.clearInterval(timer)
     onSyllable(null)
   }
   void run()
 
-  return { stop: () => controller.abort() }
+  return controlsFor(session)
 }
 
 export function playPassage(passageId: string, handlers: PassageHandlers = {}): Playback {
   const passage = PASSAGES.find((item) => item.id === passageId)
-  const controller = startPlayback()
-  const { signal } = controller
+  const session = beginSession()
+  const { signal } = session.controller
+  const playback = controlsFor(session)
   if (!passage) {
     handlers.onEnd?.()
-    return { stop: () => controller.abort() }
+    return playback
   }
 
   const tokens = tokenize(passage.text)
@@ -191,34 +260,35 @@ export function playPassage(passageId: string, handlers: PassageHandlers = {}): 
   const finish = () => {
     if (finished || signal.aborted) return
     finished = true
-    clearInterval(fallbackTimer)
+    window.clearInterval(fallbackTimer)
     handlers.onEnd?.()
   }
 
   /** Highlights words on a timer until the browser reports real word boundaries. */
   const startFallbackTimer = () => {
     fallbackTimer = window.setInterval(() => {
-      if (sawBoundary) return
+      if (sawBoundary || session.paused) return
       if (currentIndex < total - 1) {
         showWord(currentIndex + 1)
         return
       }
       window.clearInterval(fallbackTimer)
-      if (!isSpeechAvailable()) finish()
     }, FALLBACK_WORD_MS)
   }
 
   const run = async () => {
-    const playedFile = await playStaticFile(`/audio/passages/${passage.id}.mp3`, PASSAGE_RATE, signal, (ratio) =>
+    const playedFile = await playStaticFile(session, `/audio/passages/${passage.id}.mp3`, PASSAGE_RATE, (ratio) =>
       showWord(Math.min(total - 1, Math.floor(ratio * total))),
     )
     if (signal.aborted) return
     if (playedFile) return finish()
 
-    startFallbackTimer()
-    if (!isSpeechAvailable()) return
+    const support = await checkSpeechSupport()
+    if (signal.aborted) return
+    if (support !== 'ready') return handlers.onUnavailable?.(support)
 
-    await speakChunks(sentenceChunks(passage.text), PASSAGE_RATE, signal, (charIndex) => {
+    startFallbackTimer()
+    await speakChunks(session, sentenceChunks(passage.text), PASSAGE_RATE, (charIndex) => {
       sawBoundary = true
       showWord(tokenIndexAt(tokens, charIndex))
     })
@@ -226,5 +296,5 @@ export function playPassage(passageId: string, handlers: PassageHandlers = {}): 
   }
   void run()
 
-  return { stop: () => controller.abort() }
+  return playback
 }

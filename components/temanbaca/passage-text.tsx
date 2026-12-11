@@ -64,7 +64,7 @@ export function PassageText({
                 aria-current={isHighlighted ? 'true' : undefined}
                 className={
                   isHighlighted
-                    ? 'rounded-md bg-primary px-0.5 text-primary-foreground box-decoration-clone transition-colors duration-150'
+                    ? 'rounded-md bg-primary/50 px-1 text-foreground box-decoration-clone transition-colors duration-150'
                     : undefined
                 }
               >

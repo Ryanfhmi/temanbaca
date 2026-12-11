@@ -6,12 +6,9 @@ export type ReadingPreferences = {
   background: string
 }
 
-export const FONT_SIZE_OPTIONS = [
-  { label: 'Kecil', value: 22 },
-  { label: 'Sedang', value: 26 },
-  { label: 'Besar', value: 30 },
-  { label: 'Sangat besar', value: 34 },
-]
+export const FONT_SIZE_MIN = 22
+export const FONT_SIZE_MAX = 34
+export const FONT_SIZE_STEP = 2
 
 export const LETTER_SPACING_OPTIONS = [
   { label: 'Biasa', value: 0.12 },
@@ -37,4 +34,16 @@ export function readingTextStyle({ fontSize, letterSpacing }: ReadingPreferences
     letterSpacing: `${letterSpacing}em`,
     lineHeight: 1.7,
   }
+}
+
+export function isReadingPreferences(value: unknown): value is ReadingPreferences {
+  if (typeof value !== 'object' || value === null) return false
+  const candidate = value as Record<string, unknown>
+  return (
+    typeof candidate.fontSize === 'number' &&
+    candidate.fontSize >= FONT_SIZE_MIN &&
+    candidate.fontSize <= FONT_SIZE_MAX &&
+    LETTER_SPACING_OPTIONS.some((option) => option.value === candidate.letterSpacing) &&
+    BACKGROUND_OPTIONS.some((option) => option.value === candidate.background)
+  )
 }

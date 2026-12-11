@@ -1,11 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 import { getPassages } from '@/lib/api'
+import { loadLastReadPassageId } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
+import { useOnlineStatus } from '@/hooks/use-online-status'
 import { GreetingHeader } from './greeting-header'
 import { InstallPrompt } from './install-prompt'
+import { LastReadCard } from './last-read-card'
 import { LevelChips, type LevelFilter } from './level-chips'
 import { OnboardingSteps } from './onboarding-steps'
 import { PassageCard } from './passage-card'
@@ -19,13 +22,29 @@ const SKELETON_COUNT = 6
 
 export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
   const [levelFilter, setLevelFilter] = useState<LevelFilter>('semua')
+  const [lastReadId, setLastReadId] = useState<string | null>(null)
+  const isOnline = useOnlineStatus()
   const { data: passages, error, isLoading, mutate } = useSWR('/passages', () => getPassages())
 
+  useEffect(() => {
+    setLastReadId(loadLastReadPassageId())
+  }, [])
+
   const visiblePassages = passages?.filter((passage) => levelFilter === 'semua' || passage.level === levelFilter)
+  const lastReadPassage = passages?.find((passage) => passage.id === lastReadId)
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-6 px-5 pb-12 pt-6 sm:px-8">
       <GreetingHeader onOpenSettings={onOpenSettings} />
+
+      {lastReadPassage && <LastReadCard passage={lastReadPassage} onResume={onSelect} />}
+
+      {!isOnline && (
+        <p role="status" className="rounded-2xl bg-card p-4 text-base leading-relaxed shadow-sm">
+          Kamu sedang offline. Bacaan yang sudah dibuka tetap bisa dibaca.
+        </p>
+      )}
+
       <OnboardingSteps />
 
       <section aria-labelledby="level-heading" className="flex flex-col gap-3">
