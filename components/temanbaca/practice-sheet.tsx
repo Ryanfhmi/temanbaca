@@ -12,6 +12,7 @@ import { buttonClass } from '@/components/ui/button'
 import { BottomSheet } from './bottom-sheet'
 import { Cil, type CilMood } from './cil'
 import { MicrophoneNotice } from './microphone-notice'
+import { SpeakerWaves } from './speaker-waves'
 
 const MIN_RECORDING_MS = 800
 const PRACTICE_DEMO_MS = 3000
@@ -86,6 +87,7 @@ export function PracticeSheet({
   const slowPlaybackRef = useRef<Playback | null>(null)
   const wordRef = useRef<HTMLHeadingElement>(null)
   const [slowSyllable, setSlowSyllable] = useState<number | null>(null)
+  const [tappedSyllable, setTappedSyllable] = useState<number | null>(null)
   const [feedback, setFeedback] = useState<PracticeFeedback>('idle')
   const [attempts, setAttempts] = useState(0)
   const [burst, setBurst] = useState<Burst | null>(null)
@@ -156,6 +158,7 @@ export function PracticeSheet({
     const clamped = Math.min(Math.max(nextOrder, 0), total - 1)
     if (clamped === order || recorder.isRecording) return
     stopSlowPlayback()
+    setTappedSyllable(null)
     setFeedback('idle')
     setAttempts(0)
     setBurst(null)
@@ -167,8 +170,11 @@ export function PracticeSheet({
     else if (info.offset.x > SWIPE_DISTANCE_PX || info.velocity.x > SWIPE_VELOCITY) goTo(order - 1)
   }
 
-  const speakSyllable = (event: MouseEvent<HTMLButtonElement>, syllable: string) => {
-    void playSyllable(syllable)
+  const speakSyllable = (event: MouseEvent<HTMLButtonElement>, syllable: string, index: number) => {
+    setTappedSyllable(index)
+    void playSyllable(syllable).finally(() =>
+      setTappedSyllable((current) => (current === index ? null : current)),
+    )
     if (!reduceMotion) void animateValue(event.currentTarget, { scale: [1, 1.12, 1] }, { duration: 0.35, ease: EASE_OUT })
   }
 
@@ -256,13 +262,17 @@ export function PracticeSheet({
               >
                 <button
                   type="button"
-                  onClick={(event) => speakSyllable(event, syllable)}
+                  onClick={(event) => speakSyllable(event, syllable, index)}
                   aria-label={`Dengar suku kata ${syllable}`}
-                  className={`min-h-12 min-w-14 rounded-2xl px-4 text-2xl font-semibold transition focus-visible:outline-offset-4 ${
+                  className={`flex min-h-12 min-w-14 items-center justify-center gap-1.5 rounded-2xl px-4 text-2xl font-semibold transition focus-visible:outline-offset-4 ${
                     slowSyllable === index ? 'bg-primary text-primary-foreground' : 'bg-secondary hover:bg-muted'
                   }`}
                 >
                   {syllable}
+                  <SpeakerWaves
+                    playing={slowSyllable === index || tappedSyllable === index}
+                    className="size-4 opacity-60"
+                  />
                 </button>
               </motion.li>
             ))}
@@ -272,9 +282,9 @@ export function PracticeSheet({
             type="button"
             onClick={toggleSlowPlayback}
             aria-pressed={isSlowPlaying}
-            className="mx-auto flex min-h-12 items-center justify-center gap-2 rounded-full bg-secondary px-6 text-lg font-semibold transition hover:bg-muted focus-visible:outline-offset-4"
+            className={buttonClass('secondary', 'pill', 'mx-auto focus-visible:outline-offset-4')}
           >
-            {isSlowPlaying ? <Square aria-hidden="true" className="size-5 fill-current" /> : null}
+            <SpeakerWaves playing={isSlowPlaying} />
             {isSlowPlaying ? 'Berhenti' : 'Dengar pelan'}
           </button>
         </motion.div>

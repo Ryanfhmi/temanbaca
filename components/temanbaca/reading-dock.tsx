@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { Mic, Pause, Play, RotateCcw, Square, Volume2 } from 'lucide-react'
+import { Mic, Play, RotateCcw, Square } from 'lucide-react'
 import { Cil } from './cil'
 import { buttonClass } from '@/components/ui/button'
-import { SoundWave } from './sound-wave'
+import { SpeakerWaves } from './speaker-waves'
 
 export type KaraokeState = 'idle' | 'playing' | 'paused'
 
@@ -122,7 +122,7 @@ export function ReadingDock({
               disabled={isRecording}
               className={buttonClass('secondary', 'pill', 'px-4 text-base focus-visible:outline-offset-4')}
             >
-              <Volume2 aria-hidden="true" className="size-5 shrink-0" />
+              <SpeakerWaves playing={false} />
               Dengar contoh
             </button>
           ) : (
@@ -133,7 +133,7 @@ export function ReadingDock({
                 className={buttonClass('secondary', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
               >
                 {karaoke === 'playing' ? (
-                  <SoundWave active />
+                  <SpeakerWaves playing />
                 ) : (
                   <Play aria-hidden="true" className="size-5 shrink-0 fill-current" />
                 )}
