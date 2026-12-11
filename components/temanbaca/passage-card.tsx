@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { estimateMinutes } from '@/lib/passage-tokens'
 import { LEVEL_LABELS, type Level, type Passage } from '@/lib/mock-data'
 
@@ -33,10 +34,11 @@ export function PassageCard({ passage, onSelect }: PassageCardProps) {
       type="button"
       onClick={() => onSelect(passage)}
       aria-label={`Baca ${passage.title}, tingkat ${levelLabel}, sekitar ${minutes} menit`}
-      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-card text-left shadow-sm transition duration-200 hover:shadow-md focus-visible:outline-offset-4 motion-safe:hover:-translate-y-0.5"
+      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-card text-left shadow-sm transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md focus-visible:outline-offset-4 motion-safe:hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:active:scale-100"
     >
       <span className="aspect-video w-full overflow-hidden bg-secondary">
-        <img
+        <motion.img
+          layoutId={`passage-art-${passage.id}`}
           src={passage.illustration}
           alt=""
           loading="lazy"

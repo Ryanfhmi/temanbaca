@@ -1,5 +1,6 @@
 import { useMemo, type CSSProperties } from 'react'
 import { Check } from 'lucide-react'
+import { motion } from 'motion/react'
 import { tokenize, type PassageToken } from '@/lib/passage-tokens'
 
 type PassageTextProps = {
@@ -12,6 +13,7 @@ type PassageTextProps = {
 }
 
 const UNDERLINE_STAGGER_MS = 150
+const PILL_SPRING = { type: 'spring', stiffness: 420, damping: 36 } as const
 
 export function PassageText({
   text,
@@ -60,15 +62,16 @@ export function PassageText({
             {isPracticeWord ? (
               renderPracticeWord(token)
             ) : (
-              <span
-                aria-current={isHighlighted ? 'true' : undefined}
-                className={
-                  isHighlighted
-                    ? 'rounded-md bg-primary/50 px-1 text-foreground box-decoration-clone transition-colors duration-150'
-                    : undefined
-                }
-              >
+              <span aria-current={isHighlighted ? 'true' : undefined} className="relative isolate rounded-md">
                 {token.raw}
+                {isHighlighted && (
+                  <motion.span
+                    layoutId="karaoke-pill"
+                    aria-hidden="true"
+                    transition={PILL_SPRING}
+                    className="absolute -inset-x-1 inset-y-0 -z-10 rounded-md bg-primary/50"
+                  />
+                )}
               </span>
             )}
           </span>

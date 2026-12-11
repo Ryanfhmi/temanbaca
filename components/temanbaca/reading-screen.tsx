@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { motion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { analyzePassage, type AnalyzeResponse } from '@/lib/api'
 import { saveLastReadPassageId } from '@/lib/app-storage'
@@ -146,7 +147,7 @@ export function ReadingScreen({ passage, preferences, onBack, onOpenSettings, on
           <ListeningCard />
         ) : (
           <article className="flex flex-col gap-5 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-            <img src={passage.illustration} alt="" className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48" />
+            <motion.img layoutId={`passage-art-${passage.id}`} src={passage.illustration} alt="" className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48" />
             <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
             <PassageText
               text={passage.text}

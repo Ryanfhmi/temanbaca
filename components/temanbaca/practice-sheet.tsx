@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
-import { motion, type PanInfo } from 'motion/react'
-import { ChevronLeft, ChevronRight, LoaderCircle, Mic, Square } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
+import { animate as animateValue, motion, useReducedMotion, type PanInfo } from 'motion/react'
+import { ChevronLeft, ChevronRight, LoaderCircle, Mic, Square, Star } from 'lucide-react'
 import { practiceWord, type AnalyzedWord } from '@/lib/api'
 import { playSyllable, playWordSlowly, type Playback } from '@/lib/audio'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
@@ -13,6 +13,13 @@ import { MicrophoneNotice } from './microphone-notice'
 const MIN_RECORDING_MS = 800
 const SWIPE_DISTANCE_PX = 60
 const SWIPE_VELOCITY = 500
+const POP_SPRING = { type: 'spring', stiffness: 420, damping: 22 } as const
+const STAR_OFFSETS = [
+  { x: -40, y: -26 },
+  { x: -14, y: -48 },
+  { x: 14, y: -46 },
+  { x: 40, y: -24 },
+]
 
 type PracticeSheetProps = {
   passageId: string
@@ -25,6 +32,7 @@ type PracticeSheetProps = {
 }
 
 type PracticeFeedback = 'idle' | 'recording' | 'checking' | 'retry' | 'success' | 'short'
+type Burst = { wordIndex: number; id: number }
 
 const FEEDBACK_TEXT: Record<Exclude<PracticeFeedback, 'idle'>, string> = {
   recording: 'Sedang mendengarkanmu. Tekan Selesai bicara kalau sudah.',
@@ -32,6 +40,25 @@ const FEEDBACK_TEXT: Record<Exclude<PracticeFeedback, 'idle'>, string> = {
   retry: 'Hampir! Dengar sekali lagi',
   success: 'Sudah pas! ⭐',
   short: 'Coba ucapkan lebih lama, ya.',
+}
+
+/** Small stars float up once and fade out (under 1.2s). */
+function StarBurst() {
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      {STAR_OFFSETS.map((offset, index) => (
+        <motion.span
+          key={index}
+          className="absolute"
+          initial={{ x: 0, y: 0, opacity: 1, scale: 0.6 }}
+          animate={{ x: offset.x, y: offset.y, opacity: 0, scale: 1 }}
+          transition={{ duration: 0.9, ease: EASE_OUT, delay: index * 0.03 }}
+        >
+          <Star className="size-5 fill-primary stroke-foreground" strokeWidth={1.5} />
+        </motion.span>
+      ))}
+    </span>
+  )
 }
 
 export function PracticeSheet({
@@ -44,13 +71,23 @@ export function PracticeSheet({
   onClose,
 }: PracticeSheetProps) {
   const titleId = useId()
+  const reduceMotion = useReducedMotion()
   const word = words[order]
   const total = words.length
   const isPracticed = practicedIndexes.has(word.i)
   const slowPlaybackRef = useRef<Playback | null>(null)
+  const wordRef = useRef<HTMLHeadingElement>(null)
   const [slowSyllable, setSlowSyllable] = useState<number | null>(null)
   const [feedback, setFeedback] = useState<PracticeFeedback>('idle')
   const [attempts, setAttempts] = useState(0)
+  const [burst, setBurst] = useState<Burst | null>(null)
+
+  const celebrate = () => {
+    setBurst({ wordIndex: word.i, id: Date.now() })
+    if (wordRef.current && !reduceMotion) {
+      void animateValue(wordRef.current, { scale: [1, 1.08, 1] }, { duration: 0.5, ease: EASE_OUT })
+    }
+  }
 
   const handleRecordingStopped = async (result: RecordingResult) => {
     if (result.blob === null || result.durationMs < MIN_RECORDING_MS) {
@@ -59,6 +96,7 @@ export function PracticeSheet({
     }
     if (isPracticed) {
       setFeedback('success')
+      celebrate()
       return
     }
     setFeedback('checking')
@@ -67,6 +105,7 @@ export function PracticeSheet({
     const response = await practiceWord({ passage_id: passageId, word_index: word.i, attempt: nextAttempt })
     if (response.ok) {
       setFeedback('success')
+      celebrate()
       onPracticed(word.i)
       return
     }
@@ -90,12 +129,18 @@ export function PracticeSheet({
     stopSlowPlayback()
     setFeedback('idle')
     setAttempts(0)
+    setBurst(null)
     onOrderChange(clamped)
   }
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x < -SWIPE_DISTANCE_PX || info.velocity.x < -SWIPE_VELOCITY) goTo(order + 1)
     else if (info.offset.x > SWIPE_DISTANCE_PX || info.velocity.x > SWIPE_VELOCITY) goTo(order - 1)
+  }
+
+  const speakSyllable = (event: MouseEvent<HTMLButtonElement>, syllable: string) => {
+    void playSyllable(syllable)
+    if (!reduceMotion) void animateValue(event.currentTarget, { scale: [1, 1.12, 1] }, { duration: 0.35, ease: EASE_OUT })
   }
 
   const toggleSlowPlayback = () => {
@@ -150,16 +195,28 @@ export function PracticeSheet({
           transition={{ duration: DURATION.base, ease: EASE_OUT }}
           className="flex flex-col gap-6"
         >
-          <h2 id={titleId} className="text-center text-5xl font-semibold leading-tight tracking-[0.12em]">
-            {word.text}
-          </h2>
+          <div className="relative">
+            <h2
+              id={titleId}
+              ref={wordRef}
+              className="text-center text-5xl font-semibold leading-tight tracking-[0.12em]"
+            >
+              {word.text}
+            </h2>
+            {burst && burst.wordIndex === word.i && !reduceMotion && <StarBurst key={burst.id} />}
+          </div>
 
           <ul aria-label="Suku kata" className="flex flex-wrap items-center justify-center gap-2">
             {word.syllables.map((syllable, index) => (
-              <li key={`${syllable}-${index}`}>
+              <motion.li
+                key={`${syllable}-${index}`}
+                initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ ...POP_SPRING, delay: index * 0.06 }}
+              >
                 <button
                   type="button"
-                  onClick={() => void playSyllable(syllable)}
+                  onClick={(event) => speakSyllable(event, syllable)}
                   aria-label={`Dengar suku kata ${syllable}`}
                   className={`min-h-12 min-w-14 rounded-2xl px-4 text-2xl font-semibold transition focus-visible:outline-offset-4 ${
                     slowSyllable === index ? 'bg-primary text-primary-foreground' : 'bg-secondary hover:bg-muted'
@@ -167,7 +224,7 @@ export function PracticeSheet({
                 >
                   {syllable}
                 </button>
-              </li>
+              </motion.li>
             ))}
           </ul>
 

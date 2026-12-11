@@ -81,7 +81,7 @@
 }
 
 .practice-word-draw {
-  animation: draw-underline 0.7s ease-out both;
+  animation: draw-underline 0.4s ease-out both;
   animation-delay: var(--draw-delay, 0ms);
 }
 

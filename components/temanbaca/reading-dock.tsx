@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { Mic, Pause, Play, RotateCcw, Square, Volume2 } from 'lucide-react'
 
 export type KaraokeState = 'idle' | 'playing' | 'paused'
@@ -19,6 +20,7 @@ type ReadingDockProps = {
 
 const LEVEL_FACTORS = [0.5, 0.9, 0.7, 1, 0.6]
 const BAR_MAX_PX = 24
+const RIPPLE_DELAYS = [0, 0.8]
 
 function formatTime(ms: number): string {
   const totalSeconds = Math.floor(ms / 1000)
@@ -115,15 +117,25 @@ export function ReadingDock({
           </div>
 
           <div className="flex flex-col items-center gap-1">
-            <button
+            <motion.button
               type="button"
               onClick={isRecording ? onStopRecording : onStartRecording}
               aria-label={isRecording ? 'Selesai baca' : 'Mulai baca'}
-              className="relative flex size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition hover:brightness-95 focus-visible:outline-offset-4"
+              animate={isRecording ? { scale: 1 } : { scale: [1, 1.04, 1] }}
+              transition={isRecording ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative flex size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition-[filter] hover:brightness-95 focus-visible:outline-offset-4"
             >
-              {isRecording && (
-                <span aria-hidden="true" className="absolute inset-0 rounded-full bg-primary motion-safe:animate-pulse-ring" />
-              )}
+              {isRecording &&
+                RIPPLE_DELAYS.map((delay) => (
+                  <motion.span
+                    key={delay}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full border-2 border-primary"
+                    initial={{ scale: 1, opacity: 0.7 }}
+                    animate={{ scale: 1.6, opacity: 0 }}
+                    transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut', delay }}
+                  />
+                ))}
               <span className="relative flex items-center justify-center">
                 {isRecording ? (
                   <Square aria-hidden="true" className="size-7 fill-current" />
@@ -131,7 +143,7 @@ export function ReadingDock({
                   <Mic aria-hidden="true" className="size-9" />
                 )}
               </span>
-            </button>
+            </motion.button>
             <span className="text-base font-semibold">{isRecording ? 'Berhenti' : 'Mulai baca'}</span>
           </div>
         </div>

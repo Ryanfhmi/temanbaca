@@ -1,10 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
 import useSWR from 'swr'
 import { getPassages } from '@/lib/api'
 import { loadLastReadPassageId } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
+import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { GreetingHeader } from './greeting-header'
 import { InstallPrompt } from './install-prompt'
@@ -19,6 +21,7 @@ type HomeScreenProps = {
 }
 
 const SKELETON_COUNT = 6
+const CARD_STAGGER_S = 0.04
 
 export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
   const [levelFilter, setLevelFilter] = useState<LevelFilter>('semua')
@@ -82,10 +85,15 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
 
         {visiblePassages && (
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visiblePassages.map((passage) => (
-              <li key={passage.id}>
+            {visiblePassages.map((passage, index) => (
+              <motion.li
+                key={passage.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: DURATION.base, ease: EASE_OUT, delay: index * CARD_STAGGER_S }}
+              >
                 <PassageCard passage={passage} onSelect={onSelect} />
-              </li>
+              </motion.li>
             ))}
           </ul>
         )}

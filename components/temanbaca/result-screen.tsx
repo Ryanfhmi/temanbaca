@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { AnimatePresence } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, Check } from 'lucide-react'
 import type { AnalyzeResponse } from '@/lib/api'
 import { recordPracticedWord } from '@/lib/app-storage'
@@ -77,7 +77,7 @@ export function ResultScreen({
         </header>
 
         <section aria-labelledby="result-heading" className="flex flex-col gap-4 rounded-3xl bg-card p-6 shadow-sm">
-          <h2 id="result-heading" className="text-2xl font-semibold leading-snug">
+          <h2 id="result-heading" aria-live="polite" className="text-2xl font-semibold leading-snug">
             {headlineFor(practiceWords.length, allPracticed)}
           </h2>
 
@@ -134,7 +134,7 @@ export function ResultScreen({
         </section>
 
         <article className="flex flex-col gap-5 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-          <img src={passage.illustration} alt="" className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48" />
+          <motion.img layoutId={`passage-art-${passage.id}`} src={passage.illustration} alt="" className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48" />
           <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
           <PassageText
             text={passage.text}

@@ -1,10 +1,11 @@
 'use client'
 
 import { Activity, useEffect, useState } from 'react'
-import { MotionConfig } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import type { AnalyzeResponse } from '@/lib/api'
 import { hasCompletedOnboarding, loadPreferences, markOnboardingComplete, savePreferences } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
+import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { DEFAULT_PREFERENCES, type ReadingPreferences } from '@/lib/reading-preferences'
 import { CompletionScreen } from './completion-screen'
 import { HomeScreen } from './home-screen'
@@ -22,6 +23,11 @@ type MainScreen =
   | { name: 'completion'; passage: Passage }
 
 type Screen = MainScreen | { name: 'settings'; returnTo: MainScreen }
+
+/** Reading, result and completion are separate pages per passage, so each passage gets its own key. */
+function pageKey(page: MainScreen): string {
+  return page.name === 'home' || page.name === 'onboarding' ? page.name : `${page.name}-${page.passage.id}`
+}
 
 export function TemanBacaApp() {
   const [screen, setScreen] = useState<Screen | null>(null)
@@ -109,7 +115,19 @@ export function TemanBacaApp() {
       >
         <ServiceWorkerRegistration />
 
-        <Activity mode={isSettingsOpen ? 'hidden' : 'visible'}>{renderPage(page)}</Activity>
+        <Activity mode={isSettingsOpen ? 'hidden' : 'visible'}>
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={pageKey(page)}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: DURATION.base, ease: EASE_OUT }}
+            >
+              {renderPage(page)}
+            </motion.div>
+          </AnimatePresence>
+        </Activity>
 
         {isSettingsOpen && (
           <SettingsScreen preferences={preferences} onChange={updatePreferences} onBack={closeSettings} />

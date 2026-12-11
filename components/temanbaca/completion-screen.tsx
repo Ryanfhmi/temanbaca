@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Check, Star } from 'lucide-react'
 import { loadTodayPractice } from '@/lib/app-storage'
+import { Confetti } from './confetti'
 
 type CompletionScreenProps = {
   onRestart: () => void
@@ -21,8 +22,9 @@ export function CompletionScreen({ onRestart, onHome }: CompletionScreenProps) {
     <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-5 pb-12 pt-10 sm:px-8">
       <section
         aria-labelledby="completion-heading"
-        className="flex flex-col items-center gap-5 rounded-3xl bg-card p-8 text-center shadow-sm"
+        className="relative flex flex-col items-center gap-5 overflow-hidden rounded-3xl bg-card p-8 text-center shadow-sm"
       >
+        <Confetti />
         <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full bg-primary">
           <Star className="size-8" />
         </span>
