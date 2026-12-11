@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
-import { animate as animateValue, motion, useReducedMotion, type PanInfo } from 'motion/react'
+import { animate as animateValue, motion, stagger, useReducedMotion, type PanInfo } from 'motion/react'
 import { ChevronLeft, ChevronRight, LoaderCircle, Mic, Square, Star } from 'lucide-react'
 import { practiceWord, type AnalyzedWord } from '@/lib/api'
 import { playSyllable, playWordSlowly, type Playback } from '@/lib/audio'
@@ -9,6 +9,7 @@ import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
 import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
 import { BottomSheet } from './bottom-sheet'
+import { Cil, type CilMood } from './cil'
 import { MicrophoneNotice } from './microphone-notice'
 
 const MIN_RECORDING_MS = 800
@@ -87,6 +88,8 @@ export function PracticeSheet({
   const [feedback, setFeedback] = useState<PracticeFeedback>('idle')
   const [attempts, setAttempts] = useState(0)
   const [burst, setBurst] = useState<Burst | null>(null)
+  const syllableListRef = useRef<HTMLUListElement>(null)
+  const wasSlowPlayingRef = useRef(false)
 
   const celebrate = () => {
     setBurst({ wordIndex: word.i, id: Date.now() })
@@ -124,6 +127,23 @@ export function PracticeSheet({
   const recorder = demoMode ? simulated : microphone
 
   useEffect(() => () => slowPlaybackRef.current?.stop(), [])
+
+  /* When "Dengar pelan" finishes, the syllable pieces click back together. */
+  useEffect(() => {
+    if (slowSyllable !== null) {
+      wasSlowPlayingRef.current = true
+      return
+    }
+    if (!wasSlowPlayingRef.current) return
+    wasSlowPlayingRef.current = false
+    const pieces = syllableListRef.current?.querySelectorAll('li')
+    if (!pieces || reduceMotion) return
+    void animateValue(
+      Array.from(pieces),
+      { x: [-10, 0], scale: [0.92, 1] },
+      { duration: 0.4, ease: EASE_OUT, delay: stagger(0.06) },
+    )
+  }, [slowSyllable, reduceMotion])
 
   const stopSlowPlayback = () => {
     slowPlaybackRef.current?.stop()
@@ -171,6 +191,15 @@ export function PracticeSheet({
 
   const isSlowPlaying = slowSyllable !== null
   const isChecking = feedback === 'checking'
+  const cilMood: CilMood = recorder.isRecording
+    ? 'listening'
+    : isChecking
+      ? 'thinking'
+      : feedback === 'success'
+        ? 'cheer'
+        : feedback === 'retry'
+          ? 'encourage'
+          : 'idle'
   const micUnavailable = !demoMode && (microphone.status === 'denied' || microphone.status === 'unsupported')
   const feedbackText = recorder.isRecording
     ? FEEDBACK_TEXT.recording
@@ -203,19 +232,20 @@ export function PracticeSheet({
           transition={{ duration: DURATION.base, ease: EASE_OUT }}
           className="flex flex-col gap-6"
         >
+          <Cil mood={cilMood} size={88} className="mx-auto" />
           <div className="relative">
             <h2
               id={titleId}
               ref={wordRef}
               tabIndex={-1}
-              className="text-center text-5xl font-semibold leading-tight tracking-[0.12em] focus:outline-none"
+              className="text-center text-[2.5rem] font-semibold leading-tight tracking-[0.12em] focus:outline-none"
             >
               {word.text}
             </h2>
             {burst && burst.wordIndex === word.i && !reduceMotion && <StarBurst key={burst.id} />}
           </div>
 
-          <ul aria-label="Suku kata" className="flex flex-wrap items-center justify-center gap-2">
+          <ul ref={syllableListRef} aria-label="Suku kata" className="flex flex-wrap items-center justify-center gap-2">
             {word.syllables.map((syllable, index) => (
               <motion.li
                 key={`${syllable}-${index}`}

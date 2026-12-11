@@ -80,32 +80,13 @@ export function ResultScreen({
           </button>
         </header>
 
-        <section aria-labelledby="result-heading" className="flex flex-col gap-4 rounded-3xl bg-card p-6 shadow-sm">
+        <section
+          aria-labelledby="result-heading"
+          className="flex flex-col gap-4 rounded-3xl border border-warm-border bg-card p-6 shadow-sm"
+        >
           <h2 id="result-heading" aria-live="polite" className="text-2xl font-semibold leading-snug">
             {headlineFor(practiceWords.length, allPracticed)}
           </h2>
-
-          {practiceWords.length > 0 && (
-            <ul aria-label="Kata untuk dilatih" className="flex flex-wrap gap-2">
-              {practiceWords.map((word) => {
-                const isDone = practicedIndexes.has(word.i)
-                return (
-                  <li key={word.i}>
-                    <button
-                      type="button"
-                      onClick={() => openPracticeAt(word.i)}
-                      className={`flex min-h-12 items-center gap-2 rounded-full px-4 text-lg font-semibold transition focus-visible:outline-offset-4 ${
-                        isDone ? 'bg-secondary' : 'bg-background ring-2 ring-accent'
-                      }`}
-                    >
-                      {word.text}
-                      {isDone && <Check aria-label="sudah lancar" className="size-5 text-accent" strokeWidth={3} />}
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
 
           <div className="flex flex-col gap-3 sm:flex-row">
             {practiceWords.length > 0 && (
@@ -137,7 +118,36 @@ export function ResultScreen({
           )}
         </section>
 
-        <article className="flex flex-col gap-5 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
+        {practiceWords.length > 0 && (
+          <ul
+            aria-label="Kata untuk dilatih"
+            className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 [scrollbar-width:none]"
+          >
+            {practiceWords.map((word, order) => {
+              const isDone = practicedIndexes.has(word.i)
+              return (
+                <li key={word.i} className="shrink-0 snap-start">
+                  <button
+                    type="button"
+                    onClick={() => setActiveOrder(order)}
+                    aria-label={`${word.text}, ${isDone ? 'sudah lancar' : 'kata untuk dilatih'}`}
+                    className={`flex h-28 w-40 flex-col justify-between rounded-3xl border p-4 text-left shadow-soft transition focus-visible:outline-offset-4 ${
+                      isDone ? 'border-warm-border bg-secondary' : 'border-accent-soft bg-card'
+                    }`}
+                  >
+                    <span className="flex items-center justify-between text-sm font-semibold text-muted-foreground">
+                      Kata {order + 1}
+                      {isDone && <Check aria-hidden="true" className="size-5 text-accent" strokeWidth={3} />}
+                    </span>
+                    <span className="text-2xl font-semibold leading-tight">{word.text}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+
+        <article className="flex flex-col gap-5 rounded-3xl border border-warm-border bg-card p-6 shadow-sm sm:p-8">
           <motion.img
             layoutId={`passage-art-${passage.id}`}
             src={passage.illustration}

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { analyzePassage, type AnalyzeResponse } from '@/lib/api'
-import { saveLastReadPassageId } from '@/lib/app-storage'
+import { markPassageOpened, saveLastReadPassageId } from '@/lib/app-storage'
 import { playPassage, type Playback, type SpeechSupport } from '@/lib/audio'
 import type { Passage } from '@/lib/mock-data'
 import { tokenize } from '@/lib/passage-tokens'
@@ -79,6 +79,7 @@ export function ReadingScreen({
 
   useEffect(() => {
     saveLastReadPassageId(passage.id)
+    markPassageOpened(passage.id)
   }, [passage.id])
 
   useEffect(() => () => playbackRef.current?.stop(), [])
