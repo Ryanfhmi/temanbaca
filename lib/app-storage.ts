@@ -88,6 +88,19 @@ export function recordPracticedWord(entry: { passageId: string; wordIndex: numbe
   writeJson(PRACTICE_LOG_KEY, [...log, { ...entry, date }].slice(-MAX_PRACTICE_ENTRIES))
 }
 
+const OPENED_KEY = 'temanbaca.opened'
+
+export function loadOpenedPassageIds(): string[] {
+  const value = readJson(OPENED_KEY)
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
+}
+
+export function markPassageOpened(passageId: string): void {
+  const opened = loadOpenedPassageIds()
+  if (opened.includes(passageId)) return
+  writeJson(OPENED_KEY, [...opened, passageId])
+}
+
 export function loadDemoMode(): boolean {
   return readFlag(DEMO_MODE_KEY) === 'true'
 }

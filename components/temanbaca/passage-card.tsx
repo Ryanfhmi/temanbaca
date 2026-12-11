@@ -4,6 +4,7 @@ import { LEVEL_LABELS, type Level, type Passage } from '@/lib/mock-data'
 
 type PassageCardProps = {
   passage: Passage
+  isNew: boolean
   onSelect: (passage: Passage) => void
 }
 
@@ -25,7 +26,7 @@ function LevelDots({ level }: { level: Level }) {
   )
 }
 
-export function PassageCard({ passage, onSelect }: PassageCardProps) {
+export function PassageCard({ passage, isNew, onSelect }: PassageCardProps) {
   const levelLabel = LEVEL_LABELS[passage.level]
   const minutes = estimateMinutes(passage.text)
 
@@ -33,9 +34,17 @@ export function PassageCard({ passage, onSelect }: PassageCardProps) {
     <button
       type="button"
       onClick={() => onSelect(passage)}
-      aria-label={`Baca ${passage.title}, tingkat ${levelLabel}, sekitar ${minutes} menit`}
-      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-card text-left shadow-sm transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md focus-visible:outline-offset-4 motion-safe:hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:active:scale-100"
+      aria-label={`Baca ${passage.title}, tingkat ${levelLabel}, sekitar ${minutes} menit${isNew ? ', baru' : ''}`}
+      className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-warm-border bg-card text-left shadow-sm transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md focus-visible:outline-offset-4 motion-safe:hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:active:scale-100"
     >
+      {isNew && (
+        <span
+          aria-hidden="true"
+          className="absolute left-3 top-3 z-10 rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground shadow-sm"
+        >
+          Baru
+        </span>
+      )}
       <span className="aspect-video w-full overflow-hidden bg-secondary">
         <motion.img
           layoutId={`passage-art-${passage.id}`}

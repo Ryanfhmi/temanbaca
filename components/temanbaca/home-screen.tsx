@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import useSWR from 'swr'
 import { getPassages } from '@/lib/api'
-import { loadLastReadPassageId } from '@/lib/app-storage'
+import { loadLastReadPassageId, loadOpenedPassageIds } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { useOnlineStatus } from '@/hooks/use-online-status'
@@ -26,11 +26,13 @@ const CARD_STAGGER_S = 0.04
 export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
   const [levelFilter, setLevelFilter] = useState<LevelFilter>('semua')
   const [lastReadId, setLastReadId] = useState<string | null>(null)
+  const [openedIds, setOpenedIds] = useState<string[]>([])
   const isOnline = useOnlineStatus()
   const { data: passages, error, isLoading, mutate } = useSWR('/passages', () => getPassages())
 
   useEffect(() => {
     setLastReadId(loadLastReadPassageId())
+    setOpenedIds(loadOpenedPassageIds())
   }, [])
 
   const visiblePassages = passages?.filter((passage) => levelFilter === 'semua' || passage.level === levelFilter)
@@ -78,7 +80,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
         {isLoading && (
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-              <li key={index} className="h-64 animate-pulse rounded-3xl bg-card shadow-sm motion-reduce:animate-none" />
+              <li key={index} className="skeleton-shimmer h-64 rounded-3xl border border-warm-border shadow-sm motion-reduce:animate-none" />
             ))}
           </ul>
         )}
@@ -92,7 +94,11 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: DURATION.base, ease: EASE_OUT, delay: index * CARD_STAGGER_S }}
               >
-                <PassageCard passage={passage} onSelect={onSelect} />
+                <PassageCard
+                  passage={passage}
+                  isNew={!openedIds.includes(passage.id)}
+                  onSelect={onSelect}
+                />
               </motion.li>
             ))}
           </ul>

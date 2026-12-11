@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { animate, motion, useReducedMotion } from 'motion/react'
+import type { CilMood } from '@/components/temanbaca/cil'
 import { DURATION, EASE_OUT, SHEET_SPRING } from '@/lib/motion-tokens'
 
 const SENTENCE_BEFORE = 'Ayam kecil pergi ke kebun dan melihat '
@@ -12,11 +13,20 @@ const SYLLABLES = 'ma · ta · ha · ri'
 
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
 
-/** Loops every ~6s: the practice underline draws in, then the syllable sheet rises and falls. */
-export function PhoneMockup() {
+type PhoneMockupProps = {
+  onPhaseChange?: (mood: CilMood) => void
+}
+
+/** Loops every ~6s: the practice underline draws in, the syllable sheet rises, then Cil cheers as it falls. */
+export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
   const reduceMotion = useReducedMotion()
   const underlineRef = useRef<HTMLSpanElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
+  const phaseRef = useRef(onPhaseChange)
+
+  useEffect(() => {
+    phaseRef.current = onPhaseChange
+  })
 
   useEffect(() => {
     const underline = underlineRef.current
@@ -26,16 +36,20 @@ export function PhoneMockup() {
     let isActive = true
     const playCycle = async () => {
       while (isActive) {
+        phaseRef.current?.('idle')
         animate(underline, { scaleX: 0 }, { duration: 0 })
         animate(sheet, { y: '100%' }, { duration: 0 })
         await wait(500)
         if (!isActive) return
+        phaseRef.current?.('listening')
         await animate(underline, { scaleX: 1 }, { duration: DURATION.slow, ease: EASE_OUT })
         await wait(800)
         if (!isActive) return
+        phaseRef.current?.('thinking')
         await animate(sheet, { y: '0%' }, SHEET_SPRING)
         await wait(2400)
         if (!isActive) return
+        phaseRef.current?.('cheer')
         await animate(sheet, { y: '100%' }, SHEET_SPRING)
         await wait(800)
       }
