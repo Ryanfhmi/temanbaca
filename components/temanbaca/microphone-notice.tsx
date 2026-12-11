@@ -1,0 +1,30 @@
+type MicrophoneNoticeProps = {
+  status: 'denied' | 'unsupported'
+  onEnableDemo?: () => void
+}
+
+export function MicrophoneNotice({ status, onEnableDemo }: MicrophoneNoticeProps) {
+  return (
+    <div role="alert" className="flex flex-col gap-3 rounded-2xl bg-card p-4 text-base leading-relaxed shadow-sm">
+      {status === 'unsupported' ? (
+        <p>Perangkat ini belum bisa merekam suara. Kamu tetap bisa membaca dan mendengar contoh.</p>
+      ) : (
+        <>
+          <p className="font-semibold">Mikrofon belum diizinkan.</p>
+          <p>
+            Klik ikon gembok di alamat browser, pilih Mikrofon, lalu pilih Izinkan. Setelah itu tekan Mulai baca lagi.
+          </p>
+        </>
+      )}
+      {onEnableDemo && (
+        <button
+          type="button"
+          onClick={onEnableDemo}
+          className="min-h-12 self-start rounded-full bg-secondary px-5 font-semibold transition hover:bg-muted focus-visible:outline-offset-4"
+        >
+          Coba mode demo (tanpa mikrofon)
+        </button>
+      )}
+    </div>
+  )
+}

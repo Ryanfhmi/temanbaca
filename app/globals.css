@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-leaf: var(--leaf);
+  --color-border: var(--border);
+  --color-warm-border: var(--warm-border);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 1.8);
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+  --shadow-soft: 0 8px 24px rgba(31, 41, 51, 0.08);
+}
+
+:root {
+  color-scheme: light;
+  --background: #fbf7ee;
+  --foreground: #1f2933;
+  --card: #ffffff;
+  --card-foreground: #1f2933;
+  --primary: #ffc83d;
+  --primary-foreground: #1f2933;
+  --primary-pressed: #f2a900;
+  --secondary: #f3eee2;
+  --secondary-foreground: #1f2933;
+  --muted: #efe9dc;
+  --muted-foreground: #5b6472;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+  --accent-soft: #bfd4f8;
+  --leaf: #8bc34a;
+  --border: #e7e0d0;
+  --warm-border: #e9d9bd;
+  --ring: #1f2933;
+  --radius: 1.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Practice words: a thick blue underline that draws in, then a soft blue once practiced. */
+.practice-word {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.18em;
+}
+
+.practice-word-draw {
+  animation: draw-underline 0.4s ease-out both;
+  animation-delay: var(--draw-delay, 0ms);
+}
+
+.practice-word-done {
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+}
+
+@keyframes draw-underline {
+  from {
+    background-size: 0% 0.18em;
+  }
+  to {
+    background-size: 100% 0.18em;
+  }
+}
+
+/* Subtle paper grain for the landing sky. */
+.paper-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.16 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Warm cream shimmer for loading cards. */
+.skeleton-shimmer {
+  background-image: linear-gradient(90deg, var(--card) 0%, #f5ecd9 50%, var(--card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Rounded, slightly lighter icon strokes across the app. */
+svg.lucide {
+  stroke-width: 1.75px;
+}
+
+/* Haptic-like press feedback for buttons. */
+@media (prefers-reduced-motion: no-preference) {
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
