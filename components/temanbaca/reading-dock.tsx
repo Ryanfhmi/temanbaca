@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Mic, Pause, Play, RotateCcw, Square, Volume2 } from 'lucide-react'
 import { Cil } from './cil'
+import { buttonClass } from '@/components/ui/button'
 import { SoundWave } from './sound-wave'
 
 export type KaraokeState = 'idle' | 'playing' | 'paused'
@@ -92,13 +93,15 @@ export function ReadingDock({
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
         <div className="relative">
           {isHelpOpen && (
-            <button
-              type="button"
-              onClick={askCilForHelp}
-              className="absolute bottom-full left-0 mb-3 min-h-12 whitespace-nowrap rounded-full bg-primary px-5 font-semibold text-primary-foreground shadow-md transition hover:brightness-95 focus-visible:outline-offset-4"
-            >
-              Bantu aku
-            </button>
+            <div className="absolute bottom-full left-0 mb-3">
+              <button
+                type="button"
+                onClick={askCilForHelp}
+                className={buttonClass('default', 'pill', 'px-5 shadow-md focus-visible:outline-offset-4')}
+              >
+                Bantu aku
+              </button>
+            </div>
           )}
           <button
             type="button"
@@ -117,7 +120,7 @@ export function ReadingDock({
               type="button"
               onClick={onPlay}
               disabled={isRecording}
-              className="flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-secondary px-4 text-base font-semibold transition hover:bg-muted focus-visible:outline-offset-4 disabled:opacity-50"
+              className={buttonClass('secondary', 'pill', 'px-4 text-base focus-visible:outline-offset-4')}
             >
               <Volume2 aria-hidden="true" className="size-5 shrink-0" />
               Dengar contoh
@@ -127,7 +130,7 @@ export function ReadingDock({
               <button
                 type="button"
                 onClick={karaoke === 'playing' ? onPause : onResume}
-                className="flex min-h-12 items-center gap-2 rounded-full bg-secondary px-5 text-base font-semibold transition hover:bg-muted focus-visible:outline-offset-4"
+                className={buttonClass('secondary', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
               >
                 {karaoke === 'playing' ? (
                   <SoundWave active />
@@ -140,7 +143,7 @@ export function ReadingDock({
                 type="button"
                 onClick={onReplay}
                 aria-label="Ulang dari awal"
-                className="flex size-12 items-center justify-center rounded-full bg-secondary transition hover:bg-muted focus-visible:outline-offset-4"
+                className={buttonClass('secondary', 'pill', 'w-12 px-0 focus-visible:outline-offset-4')}
               >
                 <RotateCcw aria-hidden="true" className="size-5" />
               </button>

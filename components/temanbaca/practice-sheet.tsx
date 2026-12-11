@@ -8,6 +8,7 @@ import { playSyllable, playWordSlowly, type Playback } from '@/lib/audio'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
 import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
+import { buttonClass } from '@/components/ui/button'
 import { BottomSheet } from './bottom-sheet'
 import { Cil, type CilMood } from './cil'
 import { MicrophoneNotice } from './microphone-notice'
@@ -296,7 +297,7 @@ export function PracticeSheet({
             type="button"
             onClick={toggleRecording}
             disabled={isChecking}
-            className="flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-8 text-lg font-semibold text-primary-foreground shadow-md transition hover:brightness-95 focus-visible:outline-offset-4 disabled:opacity-70"
+            className={buttonClass('default', 'pill-lg', 'focus-visible:outline-offset-4 disabled:opacity-70')}
           >
             {isChecking ? (
               <LoaderCircle aria-hidden="true" className="size-6 motion-safe:animate-spin" />
@@ -355,7 +356,7 @@ export function PracticeSheet({
       <button
         type="button"
         onClick={onClose}
-        className="min-h-12 rounded-full bg-card px-6 text-lg font-semibold shadow-sm ring-1 ring-border transition hover:bg-secondary focus-visible:outline-offset-4"
+        className={buttonClass('secondary', 'pill', 'focus-visible:outline-offset-4')}
       >
         Tutup
       </button>

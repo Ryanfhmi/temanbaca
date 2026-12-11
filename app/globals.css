@@ -131,9 +131,9 @@ svg.lucide {
   stroke-width: 1.75px;
 }
 
-/* Haptic-like press feedback for buttons. */
+/* Haptic-like press feedback for buttons. Tactile (.press-3d) buttons press down instead. */
 @media (prefers-reduced-motion: no-preference) {
-  button:active:not(:disabled) {
+  button:active:not(:disabled):not(.press-3d) {
     transform: scale(0.97);
   }
 }

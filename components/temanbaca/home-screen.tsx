@@ -8,6 +8,7 @@ import { loadLastReadPassageId, loadOpenedPassageIds } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { useOnlineStatus } from '@/hooks/use-online-status'
+import { buttonClass } from '@/components/ui/button'
 import { GreetingHeader } from './greeting-header'
 import { InstallPrompt } from './install-prompt'
 import { LastReadCard } from './last-read-card'
@@ -70,7 +71,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
             <button
               type="button"
               onClick={() => mutate()}
-              className="min-h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition hover:brightness-95 focus-visible:outline-offset-4"
+              className={buttonClass('default', 'pill', 'focus-visible:outline-offset-4')}
             >
               Coba lagi
             </button>

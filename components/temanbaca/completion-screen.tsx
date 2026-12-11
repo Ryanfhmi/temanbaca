@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Check } from 'lucide-react'
 import { loadTodayPractice } from '@/lib/app-storage'
 import { EASE_OUT } from '@/lib/motion-tokens'
+import { buttonClass } from '@/components/ui/button'
 import { Cil } from './cil'
 import { Confetti } from './confetti'
 
@@ -67,14 +68,14 @@ export function CompletionScreen({ onRestart, onHome }: CompletionScreenProps) {
         <button
           type="button"
           onClick={onRestart}
-          className="min-h-12 flex-1 rounded-full bg-primary px-6 text-lg font-semibold text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4"
+          className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
         >
           Baca ulang dari awal
         </button>
         <button
           type="button"
           onClick={onHome}
-          className="min-h-12 flex-1 rounded-full bg-card px-6 text-lg font-semibold shadow-sm ring-1 ring-border transition hover:bg-secondary focus-visible:outline-offset-4"
+          className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
         >
           Pilih bacaan lain
         </button>

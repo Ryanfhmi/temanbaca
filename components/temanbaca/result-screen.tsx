@@ -7,6 +7,7 @@ import type { AnalyzeResponse } from '@/lib/api'
 import { recordPracticedWord } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
+import { buttonClass } from '@/components/ui/button'
 import { PassageText } from './passage-text'
 import { PracticeSheet } from './practice-sheet'
 
@@ -93,7 +94,7 @@ export function ResultScreen({
               <button
                 type="button"
                 onClick={() => setActiveOrder(0)}
-                className="min-h-12 flex-1 rounded-full bg-primary px-6 text-lg font-semibold text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4"
+                className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
               >
                 Latih kata
               </button>
@@ -101,7 +102,7 @@ export function ResultScreen({
             <button
               type="button"
               onClick={onReread}
-              className="min-h-12 flex-1 rounded-full bg-card px-6 text-lg font-semibold shadow-sm ring-1 ring-border transition hover:bg-secondary focus-visible:outline-offset-4"
+              className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
             >
               Baca ulang paragraf
             </button>
