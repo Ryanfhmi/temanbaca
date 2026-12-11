@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from 'react'
 import { Headphones, Mic, Pencil, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { readFlag, writeFlag } from '@/lib/local-storage'
+import { buttonClass } from '@/components/ui/button'
 
 const COLLAPSED_KEY = 'temanbaca.stepsCollapsed'
 const COLLAPSED = 'collapsed'
@@ -46,7 +47,7 @@ export function OnboardingSteps() {
           aria-expanded={!isCollapsed}
           aria-controls={contentId}
           onClick={toggle}
-          className="min-h-12 rounded-full bg-secondary px-5 text-base font-semibold transition hover:bg-muted focus-visible:outline-offset-4"
+          className={buttonClass('secondary', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
         >
           {isCollapsed ? 'Lihat' : 'Sembunyikan'}
         </button>

@@ -1,4 +1,5 @@
 import type { Passage } from '@/lib/mock-data'
+import { buttonClass } from '@/components/ui/button'
 
 type LastReadCardProps = {
   passage: Passage
@@ -18,7 +19,7 @@ export function LastReadCard({ passage, onResume }: LastReadCardProps) {
       <button
         type="button"
         onClick={() => onResume(passage)}
-        className="min-h-12 shrink-0 rounded-full bg-primary px-5 font-semibold text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4"
+        className={buttonClass('default', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
       >
         Lanjut baca
       </button>

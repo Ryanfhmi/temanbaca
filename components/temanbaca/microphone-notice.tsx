@@ -1,3 +1,5 @@
+import { buttonClass } from '@/components/ui/button'
+
 type MicrophoneNoticeProps = {
   status: 'denied' | 'unsupported'
   onEnableDemo?: () => void
@@ -20,7 +22,7 @@ export function MicrophoneNotice({ status, onEnableDemo }: MicrophoneNoticeProps
         <button
           type="button"
           onClick={onEnableDemo}
-          className="min-h-12 self-start rounded-full bg-secondary px-5 font-semibold transition hover:bg-muted focus-visible:outline-offset-4"
+          className={buttonClass('secondary', 'pill', 'self-start px-5 text-base focus-visible:outline-offset-4')}
         >
           Coba mode demo (tanpa mikrofon)
         </button>

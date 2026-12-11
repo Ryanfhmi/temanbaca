@@ -11,6 +11,7 @@ import {
 } from '@/lib/reading-preferences'
 import { FontSizeSlider } from './font-size-slider'
 import { OptionGroup } from './option-group'
+import { buttonClass } from '@/components/ui/button'
 
 type SettingsScreenProps = {
   preferences: ReadingPreferences
@@ -110,14 +111,14 @@ export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChan
         <button
           type="button"
           onClick={onBack}
-          className="min-h-12 flex-1 rounded-full bg-primary px-6 text-lg font-semibold text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4"
+          className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
         >
           Selesai
         </button>
         <button
           type="button"
           onClick={() => onChange(DEFAULT_PREFERENCES)}
-          className="min-h-12 flex-1 rounded-full bg-card px-6 text-lg font-semibold shadow-sm transition hover:bg-secondary focus-visible:outline-offset-4"
+          className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
         >
           Kembalikan ke awal
         </button>

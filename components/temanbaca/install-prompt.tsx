@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from 'react'
 import { readFlag, writeFlag } from '@/lib/local-storage'
+import { buttonClass } from '@/components/ui/button'
 
 const DISMISSED_KEY = 'temanbaca.installPromptDismissed'
 
@@ -72,7 +73,7 @@ export function InstallPrompt() {
           <button
             type="button"
             onClick={install}
-            className="min-h-12 flex-1 rounded-full bg-primary px-6 text-lg font-semibold text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4"
+            className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
           >
             Pasang
           </button>
@@ -80,7 +81,7 @@ export function InstallPrompt() {
           <button
             type="button"
             onClick={dismiss}
-            className="min-h-12 flex-1 rounded-full bg-primary px-6 text-lg font-semibold text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4"
+            className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
           >
             Mengerti
           </button>
@@ -88,7 +89,7 @@ export function InstallPrompt() {
         <button
           type="button"
           onClick={dismiss}
-          className="min-h-12 flex-1 rounded-full bg-secondary px-6 text-lg font-semibold transition hover:bg-muted focus-visible:outline-offset-4"
+          className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
         >
           Nanti saja
         </button>

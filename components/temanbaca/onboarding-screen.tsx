@@ -7,6 +7,7 @@ import {
   type ReadingPreferences,
 } from '@/lib/reading-preferences'
 import { FontSizeSlider } from './font-size-slider'
+import { buttonClass } from '@/components/ui/button'
 
 const PREVIEW_SENTENCE = 'Budi membaca buku di taman.'
 
@@ -65,14 +66,14 @@ export function OnboardingScreen({ initialPreferences, onDone, onSkip }: Onboard
         <button
           type="button"
           onClick={() => onDone(draft)}
-          className="min-h-12 flex-1 rounded-full bg-primary px-6 text-lg font-semibold text-primary-foreground shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4"
+          className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
         >
           Pakai tampilan ini
         </button>
         <button
           type="button"
           onClick={onSkip}
-          className="min-h-12 rounded-full bg-card px-6 text-lg font-semibold shadow-sm ring-1 ring-border transition hover:bg-secondary focus-visible:outline-offset-4"
+          className={buttonClass('secondary', 'pill', 'focus-visible:outline-offset-4')}
         >
           Lewati
         </button>
