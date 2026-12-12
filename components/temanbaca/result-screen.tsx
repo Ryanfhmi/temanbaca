@@ -10,6 +10,7 @@ import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-prefere
 import { buttonClass } from '@/components/ui/button'
 import { PassageText } from './passage-text'
 import { PracticeSheet } from './practice-sheet'
+import { SessionSteps } from './session-steps'
 
 type ResultScreenProps = {
   passage: Passage
@@ -80,6 +81,8 @@ export function ResultScreen({
             Aa
           </button>
         </header>
+
+        <SessionSteps current={allPracticed || practiceWords.length === 0 ? 'selesai' : 'latih'} />
 
         <section
           aria-labelledby="result-heading"

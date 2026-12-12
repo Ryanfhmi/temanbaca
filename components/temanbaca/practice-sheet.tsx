@@ -12,6 +12,7 @@ import { buttonClass } from '@/components/ui/button'
 import { BottomSheet } from './bottom-sheet'
 import { Cil, type CilState } from './cil'
 import { MicrophoneNotice } from './microphone-notice'
+import { SessionSteps } from './session-steps'
 import { SpeakerWaves } from './speaker-waves'
 
 const MIN_RECORDING_MS = 800
@@ -218,6 +219,7 @@ export function PracticeSheet({
 
   return (
     <BottomSheet labelledBy={titleId} onClose={onClose}>
+      <SessionSteps current="latih" />
       <div className="flex items-center justify-between gap-3">
         <p className="text-base font-medium text-muted-foreground">Kartu latihan</p>
         <p className="text-base font-medium text-muted-foreground">

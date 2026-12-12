@@ -15,6 +15,7 @@ import { ListeningCard } from './listening-card'
 import { MicrophoneNotice } from './microphone-notice'
 import { PassageText } from './passage-text'
 import { ReadingDock, type KaraokeState } from './reading-dock'
+import { SessionSteps } from './session-steps'
 
 const MIN_RECORDING_MS = 1500
 
@@ -56,6 +57,7 @@ export function ReadingScreen({
   const [progress, setProgress] = useState(0)
   const [speechNotice, setSpeechNotice] = useState<UnavailableSpeech | null>(null)
   const [readingNotice, setReadingNotice] = useState<ReadingNotice | null>(null)
+  const [hasListened, setHasListened] = useState(false)
   const playbackRef = useRef<Playback | null>(null)
 
   const finishRecording = async (result: RecordingResult) => {
@@ -95,6 +97,7 @@ export function ReadingScreen({
   const startKaraoke = () => {
     playbackRef.current?.stop()
     setSpeechNotice(null)
+    setHasListened(true)
     setKaraoke('playing')
     setProgress(0)
     playbackRef.current = playPassage(passage.id, {
@@ -164,6 +167,8 @@ export function ReadingScreen({
             Aa
           </button>
         </header>
+
+        <SessionSteps current={hasListened || recorder.isRecording || isListening ? 'baca' : 'dengar'} />
 
         {isListening ? (
           <ListeningCard />
