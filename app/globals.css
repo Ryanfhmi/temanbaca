@@ -4,6 +4,8 @@
 @import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
+/* Tactile press: :active, or data-pressed from <PressState> (iOS Safari skips :active on tap). */
+@custom-variant pressed (&:not(:disabled):is(:active, [data-pressed]));
 
 @theme inline {
   --text-display: 2.5rem;
@@ -134,6 +136,12 @@ svg.lucide {
 }
 
 /* Haptic-like press feedback for buttons. Tactile (.press-3d) buttons press down instead. */
+/* Tactile buttons: no double-tap-zoom delay and no grey tap flash, so the press shows at once. */
+.press-3d {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   button:active:not(:disabled):not(.press-3d) {
     transform: scale(0.97);
