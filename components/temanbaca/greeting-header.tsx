@@ -15,7 +15,7 @@ export function GreetingHeader({ onOpenSettings }: GreetingHeaderProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-14 -left-8 size-32 rounded-[58%_42%_55%_45%/44%_56%_44%_56%] bg-leaf/50"
+        className="pointer-events-none absolute -bottom-14 -left-8 size-32 rounded-[58%_42%_55%_45%/44%_56%_44%_56%] bg-leaf/30"
       />
       <CardContent className="relative flex flex-col gap-2">
         <div className="flex justify-end">
@@ -28,9 +28,7 @@ export function GreetingHeader({ onOpenSettings }: GreetingHeaderProps) {
             Aa
           </button>
         </div>
-        <h1 className="max-w-[22ch] text-balance text-3xl font-semibold leading-tight">
-          Halo! Mau baca apa hari ini?
-        </h1>
+        <h1 className="max-w-[22ch] text-balance text-3xl font-semibold leading-tight">Halo! Mau baca apa hari ini?</h1>
         <p className="max-w-[30ch] pr-20 text-lg leading-relaxed text-muted-foreground sm:pr-0">
           Pilih satu bacaan. Tekan Dengar contoh untuk mendengarkannya dulu.
         </p>

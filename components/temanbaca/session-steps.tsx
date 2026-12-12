@@ -12,7 +12,6 @@ const STEPS: { id: SessionStep; label: string }[] = [
 ]
 
 const FILL_SPRING = { type: 'spring', stiffness: 170, damping: 20 } as const
-const DONE_OPACITY = 0.4
 
 type SessionStepsProps = {
   current: SessionStep
@@ -30,30 +29,33 @@ export function SessionSteps({ current, className = '' }: SessionStepsProps) {
         {STEPS.map((step, index) => {
           const status = index < currentIndex ? 'done' : index === currentIndex ? 'current' : 'upcoming'
           const filled = status !== 'upcoming'
-          const opacity = status === 'done' ? DONE_OPACITY : 1
 
           return (
             <li key={step.id} aria-current={status === 'current' ? 'step' : undefined} className="flex flex-col gap-1">
-              <span aria-hidden="true" className="relative h-2 overflow-hidden rounded-full bg-muted">
+              <span aria-hidden="true" className="relative h-2 overflow-hidden rounded-full bg-border">
                 {reduceMotion ? (
                   <motion.span
-                    className="absolute inset-0 rounded-full bg-primary"
+                    className="absolute inset-0 rounded-full bg-primary-pressed"
                     initial={status === 'current' ? { opacity: 0 } : false}
-                    animate={{ opacity: filled ? opacity : 0 }}
+                    animate={{ opacity: filled ? 1 : 0 }}
                     transition={{ duration: 0.3 }}
                   />
                 ) : (
                   <motion.span
-                    className="absolute inset-0 origin-left rounded-full bg-primary"
+                    className="absolute inset-0 origin-left rounded-full bg-primary-pressed"
                     initial={status === 'current' ? { scaleX: 0, opacity: 1 } : false}
-                    animate={{ scaleX: filled ? 1 : 0, opacity }}
-                    transition={{ scaleX: FILL_SPRING, opacity: { duration: 0.3 } }}
+                    animate={{ scaleX: filled ? 1 : 0 }}
+                    transition={{ scaleX: FILL_SPRING }}
                   />
                 )}
               </span>
               <span
                 className={`text-base leading-tight ${
-                  status === 'current' ? 'font-semibold text-foreground' : 'font-medium text-muted-foreground'
+                  status === 'current'
+                    ? 'font-semibold text-foreground'
+                    : status === 'done'
+                      ? 'font-medium text-foreground'
+                      : 'font-medium text-muted-foreground'
                 }`}
               >
                 {step.label}
