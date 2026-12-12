@@ -7,13 +7,15 @@ import { EASE_OUT } from '@/lib/motion-tokens'
 type CountUpProps = {
   to: number
   suffix?: string
+  /** BCP 47 locale for digit grouping, e.g. 'id-ID' gives 18.654 and 'en-GB' gives 18,654. */
+  locale: string
 }
 
 /**
  * Shows the final number by default (server render, no JavaScript, reduced motion). After hydration,
  * a number still below the fold resets to 0 and counts up once it scrolls into view.
  */
-export function CountUp({ to, suffix = '' }: CountUpProps) {
+export function CountUp({ to, suffix = '', locale }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const isInView = useInView(ref, { once: true, margin: '0px 0px -64px 0px' })
   const reduceMotion = useReducedMotion()
@@ -39,7 +41,7 @@ export function CountUp({ to, suffix = '' }: CountUpProps) {
 
   return (
     <span ref={ref}>
-      {counted ?? to}
+      {new Intl.NumberFormat(locale).format(counted ?? to)}
       {suffix}
     </span>
   )

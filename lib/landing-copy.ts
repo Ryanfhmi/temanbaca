@@ -1,5 +1,11 @@
 export type Lang = 'id' | 'en'
 
+// Sources for the landing stats, shared by both languages.
+const PISA_2022_INDONESIA =
+  'https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/indonesia_c2e1ae0e-en.html'
+const UNESA_DYSLEXIA = 'https://ejournal.unesa.ac.id/index.php/jurnal-pendidikan-khusus/article/view/63244/48005'
+const UNARS_GPK = 'https://www.unars.ac.id/ojs/index.php/SENADIKA/article/download/5869/4422'
+
 const copyId = {
   nav: {
     how: 'Cara kerja',
@@ -14,13 +20,30 @@ const copyId = {
     primary: 'Coba sekarang',
     secondary: 'Lihat cara kerja',
   },
-  // PLACEHOLDER: replace these values and captions with sourced figures before launch.
   stats: {
     label: 'Fakta singkat',
+    locale: 'id-ID',
+    sourcePrefix: 'Sumber:',
+    newTab: '(membuka tab baru)',
     items: [
-      { value: 10, suffix: '%', caption: 'Placeholder: fakta pertama' },
-      { value: 3, suffix: '', caption: 'Placeholder: fakta kedua' },
-      { value: 7, suffix: '', caption: 'Placeholder: fakta ketiga' },
+      {
+        value: 25,
+        suffix: '%',
+        caption: 'siswa Indonesia mencapai level 2+ membaca (rata-rata OECD 74%)',
+        source: { label: 'OECD PISA 2022', href: PISA_2022_INDONESIA },
+      },
+      {
+        value: 5,
+        suffix: ' juta',
+        caption: 'perkiraan anak sekolah dengan disleksia di Indonesia',
+        source: { label: 'Asosiasi Disleksia Indonesia, via Jurnal Unesa', href: UNESA_DYSLEXIA },
+      },
+      {
+        value: 18654,
+        suffix: '',
+        caption: 'kekurangan guru pendamping khusus di sekolah inklusif (2024)',
+        source: { label: 'Dapodik Kemdikbud, via Jurnal Unars', href: UNARS_GPK },
+      },
     ],
   },
   how: {
@@ -97,13 +120,30 @@ const copyEn: LandingCopy = {
     primary: 'Try it now',
     secondary: 'See how it works',
   },
-  // PLACEHOLDER: replace these values and captions with sourced figures before launch.
   stats: {
     label: 'Quick facts',
+    locale: 'en-GB',
+    sourcePrefix: 'Source:',
+    newTab: '(opens in a new tab)',
     items: [
-      { value: 10, suffix: '%', caption: 'Placeholder: first fact' },
-      { value: 3, suffix: '', caption: 'Placeholder: second fact' },
-      { value: 7, suffix: '', caption: 'Placeholder: third fact' },
+      {
+        value: 25,
+        suffix: '%',
+        caption: 'of Indonesian students reach reading level 2+ (OECD average 74%)',
+        source: { label: 'OECD PISA 2022', href: PISA_2022_INDONESIA },
+      },
+      {
+        value: 5,
+        suffix: ' million',
+        caption: 'estimated school children with dyslexia in Indonesia',
+        source: { label: 'Asosiasi Disleksia Indonesia, via Jurnal Unesa', href: UNESA_DYSLEXIA },
+      },
+      {
+        value: 18654,
+        suffix: '',
+        caption: 'shortage of special-needs support teachers in inclusive schools (2024)',
+        source: { label: 'Dapodik Kemdikbud, via Jurnal Unars', href: UNARS_GPK },
+      },
     ],
   },
   how: {
