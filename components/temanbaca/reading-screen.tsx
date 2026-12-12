@@ -11,6 +11,9 @@ import { tokenize } from '@/lib/passage-tokens'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
 import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
 import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
+import { Badge } from '@/components/ui/badge'
+import { buttonClass } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
 import { ListeningCard } from './listening-card'
 import { MicrophoneNotice } from './microphone-notice'
 import { PassageText } from './passage-text'
@@ -146,23 +149,19 @@ export function ReadingScreen({
             type="button"
             onClick={onBack}
             aria-label="Kembali ke daftar bacaan"
-            className="flex size-12 items-center justify-center rounded-full bg-card shadow-sm transition hover:bg-secondary focus-visible:outline-offset-4"
+            className={buttonClass('secondary', 'icon-lg', 'focus-visible:outline-offset-4')}
           >
             <ArrowLeft aria-hidden="true" className="size-6" />
           </button>
           <p className="flex items-center gap-2 text-lg font-semibold">
             Membaca
-            {demoMode && (
-              <span className="rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">
-                Mode demo
-              </span>
-            )}
+            {demoMode && <Badge>Mode demo</Badge>}
           </p>
           <button
             type="button"
             onClick={onOpenSettings}
             aria-label="Pengaturan tampilan"
-            className="flex size-12 items-center justify-center rounded-full bg-card text-lg font-semibold shadow-sm transition hover:bg-secondary focus-visible:outline-offset-4"
+            className={buttonClass('secondary', 'icon-lg', 'focus-visible:outline-offset-4')}
           >
             Aa
           </button>
@@ -173,20 +172,22 @@ export function ReadingScreen({
         {isListening ? (
           <ListeningCard />
         ) : (
-          <article className="flex flex-col gap-5 rounded-3xl bg-card p-6 shadow-sm sm:p-8">
-            <motion.img
-              layoutId={`passage-art-${passage.id}`}
-              src={passage.illustration}
-              alt=""
-              className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"
-            />
-            <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
-            <PassageText
-              text={passage.text}
-              style={readingTextStyle(preferences)}
-              highlightedIndex={highlightedIndex}
-            />
-          </article>
+          <Card as="article" className="sm:[--card-spacing:--spacing(8)]">
+            <CardContent className="flex flex-col gap-5">
+              <motion.img
+                layoutId={`passage-art-${passage.id}`}
+                src={passage.illustration}
+                alt=""
+                className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"
+              />
+              <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
+              <PassageText
+                text={passage.text}
+                style={readingTextStyle(preferences)}
+                highlightedIndex={highlightedIndex}
+              />
+            </CardContent>
+          </Card>
         )}
 
         <p aria-live="polite" className="sr-only">
@@ -202,14 +203,14 @@ export function ReadingScreen({
               />
             )}
             {speechNotice && (
-              <p role="status" className="rounded-2xl bg-card p-4 text-base leading-relaxed shadow-sm">
-                {SPEECH_NOTICES[speechNotice]}
-              </p>
+              <Card size="sm" role="status">
+                <CardContent className="leading-relaxed">{SPEECH_NOTICES[speechNotice]}</CardContent>
+              </Card>
             )}
             {readingNotice && (
-              <p role="alert" className="rounded-2xl bg-card p-4 text-base leading-relaxed shadow-sm">
-                {READING_NOTICES[readingNotice]}
-              </p>
+              <Card size="sm" role="alert">
+                <CardContent className="leading-relaxed">{READING_NOTICES[readingNotice]}</CardContent>
+              </Card>
             )}
           </div>
         )}

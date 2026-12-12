@@ -1,13 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import {
-  BACKGROUND_OPTIONS,
-  readingTextStyle,
-  type ReadingPreferences,
-} from '@/lib/reading-preferences'
+import { BACKGROUND_OPTIONS, readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
 import { FontSizeSlider } from './font-size-slider'
 import { buttonClass } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 const PREVIEW_SENTENCE = 'Budi membaca buku di taman.'
 
@@ -31,36 +29,38 @@ export function OnboardingScreen({ initialPreferences, onDone, onSkip }: Onboard
 
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-3 text-lg font-semibold">Warna latar</legend>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {BACKGROUND_OPTIONS.map((option) => {
-            const isSelected = option.value === draft.background
-            return (
-              <button
-                key={option.value}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setDraft({ ...draft, background: option.value })}
-                className={`flex flex-col gap-3 rounded-3xl bg-card p-4 text-left shadow-sm ring-2 transition focus-visible:outline-offset-4 ${
-                  isSelected ? 'ring-foreground' : 'ring-transparent hover:ring-border'
-                }`}
+        <ToggleGroup
+          aria-label="Warna latar"
+          value={[draft.background]}
+          onValueChange={(next) => {
+            if (next[0]) setDraft({ ...draft, background: next[0] })
+          }}
+          className="grid gap-3 sm:grid-cols-3"
+        >
+          {BACKGROUND_OPTIONS.map((option) => (
+            <ToggleGroupItem
+              key={option.value}
+              value={option.value}
+              className="h-auto flex-col items-stretch gap-3 rounded-3xl border-2 border-warm-border bg-card p-4 text-left whitespace-normal shadow-soft hover:border-foreground/40 hover:bg-card data-pressed:border-foreground data-pressed:bg-card data-pressed:text-foreground"
+            >
+              <span
+                lang="id"
+                className="rounded-2xl p-4 text-foreground"
+                style={{ ...readingTextStyle(draft), backgroundColor: option.value }}
               >
-                <span
-                  lang="id"
-                  className="rounded-2xl p-4 text-foreground"
-                  style={{ ...readingTextStyle(draft), backgroundColor: option.value }}
-                >
-                  {PREVIEW_SENTENCE}
-                </span>
-                <span className="text-base font-semibold">{option.label}</span>
-              </button>
-            )
-          })}
-        </div>
+                {PREVIEW_SENTENCE}
+              </span>
+              <span className="text-base font-semibold">{option.label}</span>
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </fieldset>
 
-      <section className="rounded-3xl bg-card p-6 shadow-sm">
-        <FontSizeSlider value={draft.fontSize} onChange={(fontSize) => setDraft({ ...draft, fontSize })} />
-      </section>
+      <Card as="section">
+        <CardContent>
+          <FontSizeSlider value={draft.fontSize} onChange={(fontSize) => setDraft({ ...draft, fontSize })} />
+        </CardContent>
+      </Card>
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <button

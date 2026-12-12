@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from 'react'
 import { readFlag, writeFlag } from '@/lib/local-storage'
 import { buttonClass } from '@/components/ui/button'
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 
 const DISMISSED_KEY = 'temanbaca.installPromptDismissed'
 
@@ -59,16 +60,16 @@ export function InstallPrompt() {
   if (!isVisible) return null
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-4 rounded-3xl bg-card p-5 shadow-sm md:hidden">
-      <h2 id={headingId} className="text-lg font-semibold">
-        Pasang di layar utama
-      </h2>
-      <p className="text-base leading-relaxed text-muted-foreground">
-        {installEvent
-          ? 'Buka TemanBaca dari layar utama, seperti aplikasi biasa.'
-          : 'Ketuk ikon Bagikan di Safari, lalu pilih Tambahkan ke Layar Utama.'}
-      </p>
-      <div className="flex flex-col gap-3 sm:flex-row">
+    <Card as="section" aria-labelledby={headingId} className="md:hidden">
+      <CardHeader>
+        <CardTitle id={headingId}>Pasang di layar utama</CardTitle>
+        <CardDescription>
+          {installEvent
+            ? 'Buka TemanBaca dari layar utama, seperti aplikasi biasa.'
+            : 'Ketuk ikon Bagikan di Safari, lalu pilih Tambahkan ke Layar Utama.'}
+        </CardDescription>
+      </CardHeader>
+      <CardFooter className="flex-col sm:flex-row">
         {installEvent ? (
           <button
             type="button"
@@ -93,7 +94,7 @@ export function InstallPrompt() {
         >
           Nanti saja
         </button>
-      </div>
-    </section>
+      </CardFooter>
+    </Card>
   )
 }

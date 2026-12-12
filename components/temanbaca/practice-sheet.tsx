@@ -174,10 +174,9 @@ export function PracticeSheet({
 
   const speakSyllable = (event: MouseEvent<HTMLButtonElement>, syllable: string, index: number) => {
     setTappedSyllable(index)
-    void playSyllable(syllable).finally(() =>
-      setTappedSyllable((current) => (current === index ? null : current)),
-    )
-    if (!reduceMotion) void animateValue(event.currentTarget, { scale: [1, 1.12, 1] }, { duration: 0.35, ease: EASE_OUT })
+    void playSyllable(syllable).finally(() => setTappedSyllable((current) => (current === index ? null : current)))
+    if (!reduceMotion)
+      void animateValue(event.currentTarget, { scale: [1, 1.12, 1] }, { duration: 0.35, ease: EASE_OUT })
   }
 
   const toggleSlowPlayback = () => {
@@ -338,7 +337,7 @@ export function PracticeSheet({
           onClick={() => goTo(order - 1)}
           disabled={order === 0 || recorder.isRecording}
           aria-label="Kata sebelumnya"
-          className="flex size-12 items-center justify-center rounded-full bg-secondary transition hover:bg-muted focus-visible:outline-offset-4 disabled:opacity-40"
+          className={buttonClass('secondary', 'icon-lg', 'focus-visible:outline-offset-4 disabled:opacity-40')}
         >
           <ChevronLeft aria-hidden="true" className="size-6" />
         </button>
@@ -365,7 +364,7 @@ export function PracticeSheet({
           onClick={() => goTo(order + 1)}
           disabled={order === total - 1 || recorder.isRecording}
           aria-label="Kata berikutnya"
-          className="flex size-12 items-center justify-center rounded-full bg-secondary transition hover:bg-muted focus-visible:outline-offset-4 disabled:opacity-40"
+          className={buttonClass('secondary', 'icon-lg', 'focus-visible:outline-offset-4 disabled:opacity-40')}
         >
           <ChevronRight aria-hidden="true" className="size-6" />
         </button>

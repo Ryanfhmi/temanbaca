@@ -8,6 +8,7 @@ import { recordPracticedWord } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
 import { buttonClass } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PassageText } from './passage-text'
 import { PracticeSheet } from './practice-sheet'
 import { SessionSteps } from './session-steps'
@@ -67,7 +68,7 @@ export function ResultScreen({
             type="button"
             onClick={onHome}
             aria-label="Kembali ke beranda"
-            className="flex size-12 items-center justify-center rounded-full bg-card shadow-sm transition hover:bg-secondary focus-visible:outline-offset-4"
+            className={buttonClass('secondary', 'icon-lg', 'focus-visible:outline-offset-4')}
           >
             <ArrowLeft aria-hidden="true" className="size-6" />
           </button>
@@ -76,7 +77,7 @@ export function ResultScreen({
             type="button"
             onClick={onOpenSettings}
             aria-label="Pengaturan tampilan"
-            className="flex size-12 items-center justify-center rounded-full bg-card text-lg font-semibold shadow-sm transition hover:bg-secondary focus-visible:outline-offset-4"
+            className={buttonClass('secondary', 'icon-lg', 'focus-visible:outline-offset-4')}
           >
             Aa
           </button>
@@ -84,43 +85,43 @@ export function ResultScreen({
 
         <SessionSteps current={allPracticed || practiceWords.length === 0 ? 'selesai' : 'latih'} />
 
-        <section
-          aria-labelledby="result-heading"
-          className="flex flex-col gap-4 rounded-3xl border border-warm-border bg-card p-6 shadow-sm"
-        >
-          <h2 id="result-heading" aria-live="polite" className="text-2xl font-semibold leading-snug">
-            {headlineFor(practiceWords.length, allPracticed)}
-          </h2>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            {practiceWords.length > 0 && (
+        <Card as="section" aria-labelledby="result-heading">
+          <CardHeader>
+            <CardTitle id="result-heading" aria-live="polite" className="text-2xl">
+              {headlineFor(practiceWords.length, allPracticed)}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              {practiceWords.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setActiveOrder(0)}
+                  className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
+                >
+                  Latih kata
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => setActiveOrder(0)}
-                className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
+                onClick={onReread}
+                className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
               >
-                Latih kata
+                Baca ulang paragraf
+              </button>
+            </div>
+
+            {allPracticed && (
+              <button
+                type="button"
+                onClick={onComplete}
+                className="min-h-12 rounded-full bg-foreground px-6 text-lg font-semibold text-background shadow-sm transition hover:brightness-110 focus-visible:outline-offset-4"
+              >
+                Selesai
               </button>
             )}
-            <button
-              type="button"
-              onClick={onReread}
-              className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
-            >
-              Baca ulang paragraf
-            </button>
-          </div>
-
-          {allPracticed && (
-            <button
-              type="button"
-              onClick={onComplete}
-              className="min-h-12 rounded-full bg-foreground px-6 text-lg font-semibold text-background shadow-sm transition hover:brightness-110 focus-visible:outline-offset-4"
-            >
-              Selesai
-            </button>
-          )}
-        </section>
+          </CardContent>
+        </Card>
 
         {practiceWords.length > 0 && (
           <ul
@@ -151,22 +152,24 @@ export function ResultScreen({
           </ul>
         )}
 
-        <article className="flex flex-col gap-5 rounded-3xl border border-warm-border bg-card p-6 shadow-sm sm:p-8">
-          <motion.img
-            layoutId={`passage-art-${passage.id}`}
-            src={passage.illustration}
-            alt=""
-            className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"
-          />
-          <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
-          <PassageText
-            text={passage.text}
-            style={readingTextStyle(preferences)}
-            practiceIndexes={practiceIndexes}
-            practicedIndexes={practicedIndexes}
-            onPracticeSelect={openPracticeAt}
-          />
-        </article>
+        <Card as="article" className="sm:[--card-spacing:--spacing(8)]">
+          <CardContent className="flex flex-col gap-5">
+            <motion.img
+              layoutId={`passage-art-${passage.id}`}
+              src={passage.illustration}
+              alt=""
+              className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"
+            />
+            <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
+            <PassageText
+              text={passage.text}
+              style={readingTextStyle(preferences)}
+              practiceIndexes={practiceIndexes}
+              practicedIndexes={practicedIndexes}
+              onPracticeSelect={openPracticeAt}
+            />
+          </CardContent>
+        </Card>
       </div>
 
       <AnimatePresence>

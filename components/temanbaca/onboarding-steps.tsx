@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from 'react'
 import { Headphones, Mic, Pencil, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { readFlag, writeFlag } from '@/lib/local-storage'
 import { buttonClass } from '@/components/ui/button'
+import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 
 const COLLAPSED_KEY = 'temanbaca.stepsCollapsed'
 const COLLAPSED = 'collapsed'
@@ -37,29 +38,32 @@ export function OnboardingSteps() {
   }
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-4 rounded-3xl bg-card p-5 shadow-sm">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id={headingId} className="text-lg font-semibold">
-          Cara membaca
-        </h2>
-        <button
-          type="button"
-          aria-expanded={!isCollapsed}
-          aria-controls={contentId}
-          onClick={toggle}
-          className={buttonClass('secondary', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
-        >
-          {isCollapsed ? 'Lihat' : 'Sembunyikan'}
-        </button>
-      </div>
+    <Card as="section" aria-labelledby={headingId}>
+      <CardHeader>
+        <CardTitle id={headingId}>Cara membaca</CardTitle>
+        <CardAction>
+          <button
+            type="button"
+            aria-expanded={!isCollapsed}
+            aria-controls={contentId}
+            onClick={toggle}
+            className={buttonClass('secondary', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
+          >
+            {isCollapsed ? 'Lihat' : 'Sembunyikan'}
+          </button>
+        </CardAction>
+      </CardHeader>
 
-      <div id={contentId} hidden={isCollapsed}>
+      <CardContent id={contentId} hidden={isCollapsed}>
         <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {STEPS.map((step, index) => {
             const Icon = step.icon
             return (
               <li key={step.title} className="flex items-start gap-3 rounded-2xl bg-background p-4">
-                <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <span
+                  aria-hidden="true"
+                  className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                >
                   <Icon className="size-6" />
                 </span>
                 <span className="flex flex-col gap-1">
@@ -72,12 +76,14 @@ export function OnboardingSteps() {
             )
           })}
         </ol>
-      </div>
+      </CardContent>
 
-      <p className="flex items-center gap-2 text-base text-muted-foreground">
-        <ShieldCheck aria-hidden="true" className="size-5 shrink-0" />
-        Suaramu tidak disimpan.
-      </p>
-    </section>
+      <CardFooter>
+        <p className="flex items-center gap-2 text-base text-muted-foreground">
+          <ShieldCheck aria-hidden="true" className="size-5 shrink-0" />
+          Suaramu tidak disimpan.
+        </p>
+      </CardFooter>
+    </Card>
   )
 }

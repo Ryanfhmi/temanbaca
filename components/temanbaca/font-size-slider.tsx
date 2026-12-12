@@ -2,6 +2,7 @@
 
 import { useId } from 'react'
 import { FONT_SIZE_MAX, FONT_SIZE_MIN, FONT_SIZE_STEP } from '@/lib/reading-preferences'
+import { Slider } from '@/components/ui/slider'
 
 type FontSizeSliderProps = {
   value: number
@@ -9,23 +10,24 @@ type FontSizeSliderProps = {
 }
 
 export function FontSizeSlider({ value, onChange }: FontSizeSliderProps) {
-  const inputId = useId()
+  const labelId = useId()
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={inputId} className="flex items-center justify-between text-base font-semibold">
-        <span>Ukuran huruf</span>
-        <span className="tabular-nums">{value}</span>
-      </label>
-      <input
-        id={inputId}
-        type="range"
+      <p className="flex items-center justify-between text-base font-semibold">
+        <span id={labelId}>Ukuran huruf</span>
+        <span className="tabular-nums" aria-hidden="true">
+          {value}
+        </span>
+      </p>
+      <Slider
+        aria-labelledby={labelId}
+        thumbLabel="Ukuran huruf"
         min={FONT_SIZE_MIN}
         max={FONT_SIZE_MAX}
         step={FONT_SIZE_STEP}
         value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="h-12 w-full cursor-pointer accent-primary"
+        onValueChange={(next) => onChange(Array.isArray(next) ? next[0] : next)}
       />
     </div>
   )

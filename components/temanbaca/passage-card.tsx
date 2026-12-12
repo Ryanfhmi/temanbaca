@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { estimateMinutes } from '@/lib/passage-tokens'
 import { LEVEL_LABELS, type Level, type Passage } from '@/lib/mock-data'
+import { Badge } from '@/components/ui/badge'
 
 type PassageCardProps = {
   passage: Passage
@@ -38,12 +39,9 @@ export function PassageCard({ passage, isNew, onSelect }: PassageCardProps) {
       className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-warm-border bg-card text-left shadow-sm transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md focus-visible:outline-offset-4 motion-safe:hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:active:scale-100"
     >
       {isNew && (
-        <span
-          aria-hidden="true"
-          className="absolute left-3 top-3 z-10 rounded-full bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground shadow-sm"
-        >
+        <Badge aria-hidden="true" className="absolute left-4 top-4 z-10 shadow-soft">
           Baru
-        </span>
+        </Badge>
       )}
       <span className="aspect-video w-full overflow-hidden bg-secondary">
         <motion.img

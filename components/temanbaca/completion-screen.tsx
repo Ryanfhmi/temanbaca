@@ -8,6 +8,7 @@ import { STICKERS_ENABLED } from '@/lib/feature-flags'
 import { EASE_OUT } from '@/lib/motion-tokens'
 import { unlockSticker } from '@/lib/stickers'
 import { buttonClass } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
 import { Cil } from './cil'
 import { Confetti } from './confetti'
 import { Sticker, stickerFor } from './sticker'
@@ -41,53 +42,52 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-5 pb-12 pt-10 sm:px-8">
-      <section
-        aria-labelledby="completion-heading"
-        className="relative flex flex-col items-center gap-5 overflow-hidden rounded-3xl border border-warm-border bg-card p-8 text-center shadow-sm"
-      >
-        <Confetti />
-        <Cil state="cheer" size={150} />
-        <h1 id="completion-heading" className="text-3xl font-semibold leading-tight">
-          {headlineFor(entries.length)}
-        </h1>
+      <Card as="section" aria-labelledby="completion-heading" className="relative sm:[--card-spacing:--spacing(8)]">
+        <CardContent className="flex flex-col items-center gap-5 text-center">
+          <Confetti />
+          <Cil state="cheer" size={150} />
+          <h1 id="completion-heading" className="text-3xl font-semibold leading-tight">
+            {headlineFor(entries.length)}
+          </h1>
 
-        {entries.length > 0 && (
-          <ul aria-label="Kata yang sudah dilatih" className="flex flex-wrap justify-center gap-2">
-            {entries.map((entry, index) => {
-              const offset = orbitOffset(index, entries.length)
-              return (
-                <motion.li
-                  key={`${entry.passageId}-${entry.wordIndex}`}
-                  initial={reduceMotion ? false : { x: offset.x, y: offset.y, scale: 0.5, opacity: 0 }}
-                  animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.4 + index * 0.15 }}
-                  className="flex min-h-12 items-center gap-2 rounded-full border border-warm-border bg-secondary px-4 text-lg font-semibold"
-                >
-                  <Check aria-hidden="true" className="size-5 text-accent" strokeWidth={3} />
-                  {entry.text}
-                </motion.li>
-              )
-            })}
-          </ul>
-        )}
+          {entries.length > 0 && (
+            <ul aria-label="Kata yang sudah dilatih" className="flex flex-wrap justify-center gap-2">
+              {entries.map((entry, index) => {
+                const offset = orbitOffset(index, entries.length)
+                return (
+                  <motion.li
+                    key={`${entry.passageId}-${entry.wordIndex}`}
+                    initial={reduceMotion ? false : { x: offset.x, y: offset.y, scale: 0.5, opacity: 0 }}
+                    animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.4 + index * 0.15 }}
+                    className="flex min-h-12 items-center gap-2 rounded-full border border-warm-border bg-secondary px-4 text-lg font-semibold"
+                  >
+                    <Check aria-hidden="true" className="size-5 text-accent" strokeWidth={3} />
+                    {entry.text}
+                  </motion.li>
+                )
+              })}
+            </ul>
+          )}
 
-        {STICKERS_ENABLED && (
-          <figure className="flex flex-col items-center gap-2">
-            <motion.div
-              initial={reduceMotion ? { opacity: 0 } : { scale: 0.3, rotate: -30, opacity: 0 }}
-              animate={reduceMotion ? { opacity: 1 } : { scale: 1, rotate: 0, opacity: 1 }}
-              transition={
-                reduceMotion
-                  ? { duration: 0.3, delay: 0.4 }
-                  : { type: 'spring', stiffness: 300, damping: 14, delay: 0.6 }
-              }
-            >
-              <Sticker passageId={passageId} size="lg" />
-            </motion.div>
-            <figcaption className="text-lg font-semibold">Stiker {stickerFor(passageId).name} untukmu</figcaption>
-          </figure>
-        )}
-      </section>
+          {STICKERS_ENABLED && (
+            <figure className="flex flex-col items-center gap-2">
+              <motion.div
+                initial={reduceMotion ? { opacity: 0 } : { scale: 0.3, rotate: -30, opacity: 0 }}
+                animate={reduceMotion ? { opacity: 1 } : { scale: 1, rotate: 0, opacity: 1 }}
+                transition={
+                  reduceMotion
+                    ? { duration: 0.3, delay: 0.4 }
+                    : { type: 'spring', stiffness: 300, damping: 14, delay: 0.6 }
+                }
+              >
+                <Sticker passageId={passageId} size="lg" />
+              </motion.div>
+              <figcaption className="text-lg font-semibold">Stiker {stickerFor(passageId).name} untukmu</figcaption>
+            </figure>
+          )}
+        </CardContent>
+      </Card>
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <button

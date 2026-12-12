@@ -1,3 +1,5 @@
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
 type OptionGroupProps<T extends string | number> = {
   legend: string
   options: { label: string; value: T }[]
@@ -5,28 +7,25 @@ type OptionGroupProps<T extends string | number> = {
   onSelect: (value: T) => void
 }
 
+/** A labelled single-choice row of chips. Pressing the chosen chip again keeps it chosen. */
 export function OptionGroup<T extends string | number>({ legend, options, selected, onSelect }: OptionGroupProps<T>) {
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-2 text-base font-semibold text-foreground">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
-          const isSelected = option.value === selected
-          return (
-            <button
-              key={String(option.value)}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => onSelect(option.value)}
-              className={`min-h-12 rounded-full px-4 text-base font-medium transition focus-visible:outline-offset-4 ${
-                isSelected ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground hover:bg-muted'
-              }`}
-            >
-              {option.label}
-            </button>
-          )
-        })}
-      </div>
+      <ToggleGroup
+        aria-label={legend}
+        value={[String(selected)]}
+        onValueChange={(next) => {
+          const picked = options.find((option) => String(option.value) === next[0])
+          if (picked) onSelect(picked.value)
+        }}
+      >
+        {options.map((option) => (
+          <ToggleGroupItem key={String(option.value)} value={String(option.value)}>
+            {option.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
     </fieldset>
   )
 }

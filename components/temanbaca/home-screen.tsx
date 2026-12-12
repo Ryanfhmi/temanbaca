@@ -9,6 +9,7 @@ import type { Passage } from '@/lib/mock-data'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { buttonClass } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
 import { GreetingHeader } from './greeting-header'
 import { InstallPrompt } from './install-prompt'
 import { LastReadCard } from './last-read-card'
@@ -69,22 +70,27 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
         </h2>
 
         {error && (
-          <div role="alert" className="flex flex-col items-start gap-3 rounded-3xl bg-card p-6 shadow-sm">
-            <p className="text-lg">Daftar bacaan belum bisa dimuat.</p>
-            <button
-              type="button"
-              onClick={() => mutate()}
-              className={buttonClass('default', 'pill', 'focus-visible:outline-offset-4')}
-            >
-              Coba lagi
-            </button>
-          </div>
+          <Card role="alert">
+            <CardContent className="flex flex-col items-start gap-4">
+              <p className="text-lg">Daftar bacaan belum bisa dimuat.</p>
+              <button
+                type="button"
+                onClick={() => mutate()}
+                className={buttonClass('default', 'pill', 'focus-visible:outline-offset-4')}
+              >
+                Coba lagi
+              </button>
+            </CardContent>
+          </Card>
         )}
 
         {isLoading && (
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-              <li key={index} className="skeleton-shimmer h-64 rounded-3xl border border-warm-border shadow-sm motion-reduce:animate-none" />
+              <li
+                key={index}
+                className="skeleton-shimmer h-64 rounded-3xl border border-warm-border shadow-sm motion-reduce:animate-none"
+              />
             ))}
           </ul>
         )}
@@ -98,11 +104,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: DURATION.base, ease: EASE_OUT, delay: index * CARD_STAGGER_S }}
               >
-                <PassageCard
-                  passage={passage}
-                  isNew={!openedIds.includes(passage.id)}
-                  onSelect={onSelect}
-                />
+                <PassageCard passage={passage} isNew={!openedIds.includes(passage.id)} onSelect={onSelect} />
               </motion.li>
             ))}
           </ul>
