@@ -10,18 +10,18 @@ type LastReadCardProps = {
 export function LastReadCard({ passage, onResume }: LastReadCardProps) {
   return (
     <Card as="section" size="sm" aria-labelledby="last-read-heading">
-      <CardContent className="flex items-center gap-4">
+      <CardContent className="flex flex-wrap items-center gap-4">
         <img src={passage.illustration} alt="" className="size-20 shrink-0 rounded-2xl object-cover" />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 basis-40 flex-col gap-1">
           <h2 id="last-read-heading" className="text-base font-semibold text-muted-foreground">
             Terakhir dibaca
           </h2>
-          <p className="truncate text-lg font-semibold">{passage.title}</p>
+          <p className="line-clamp-2 text-lg font-semibold">{passage.title}</p>
         </div>
         <button
           type="button"
           onClick={() => onResume(passage)}
-          className={buttonClass('default', 'pill', 'text-base focus-visible:outline-offset-4')}
+          className={buttonClass('default', 'pill', 'grow text-base focus-visible:outline-offset-4 sm:grow-0')}
         >
           Lanjut baca
         </button>

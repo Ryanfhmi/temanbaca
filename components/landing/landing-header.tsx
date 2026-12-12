@@ -53,7 +53,7 @@ export function LandingHeader({ copy, lang, onLanguageChange }: LandingHeaderPro
             })}
           </div>
           <div className="hidden sm:block">
-            <LinkButton href="/app" size="sm">
+            <LinkButton href="/app" variant="secondary" size="sm">
               {copy.tryNow}
             </LinkButton>
           </div>

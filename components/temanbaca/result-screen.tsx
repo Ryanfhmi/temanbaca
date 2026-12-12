@@ -97,7 +97,11 @@ export function ResultScreen({
                 <button
                   type="button"
                   onClick={() => setActiveOrder(0)}
-                  className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
+                  className={buttonClass(
+                    allPracticed ? 'secondary' : 'default',
+                    'pill',
+                    'flex-1 focus-visible:outline-offset-4',
+                  )}
                 >
                   Latih kata
                 </button>
@@ -115,7 +119,7 @@ export function ResultScreen({
               <button
                 type="button"
                 onClick={onComplete}
-                className="min-h-12 rounded-full bg-foreground px-6 text-lg font-semibold text-background shadow-soft transition hover:brightness-110 focus-visible:outline-offset-4"
+                className={buttonClass('default', 'pill', 'focus-visible:outline-offset-4')}
               >
                 Selesai
               </button>

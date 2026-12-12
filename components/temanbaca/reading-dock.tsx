@@ -97,7 +97,7 @@ export function ReadingDock({
               <button
                 type="button"
                 onClick={askCilForHelp}
-                className={buttonClass('default', 'pill', 'shadow-soft focus-visible:outline-offset-4')}
+                className={buttonClass('secondary', 'pill', 'shadow-soft focus-visible:outline-offset-4')}
               >
                 Bantu aku
               </button>

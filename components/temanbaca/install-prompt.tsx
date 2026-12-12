@@ -74,7 +74,7 @@ export function InstallPrompt() {
           <button
             type="button"
             onClick={install}
-            className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
+            className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
           >
             Pasang
           </button>
@@ -82,7 +82,7 @@ export function InstallPrompt() {
           <button
             type="button"
             onClick={dismiss}
-            className={buttonClass('default', 'pill', 'flex-1 focus-visible:outline-offset-4')}
+            className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
           >
             Mengerti
           </button>
@@ -90,7 +90,7 @@ export function InstallPrompt() {
         <button
           type="button"
           onClick={dismiss}
-          className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
+          className={buttonClass('ghost', 'pill', 'flex-1 focus-visible:outline-offset-4')}
         >
           Nanti saja
         </button>
