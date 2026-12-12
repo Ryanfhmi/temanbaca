@@ -10,6 +10,7 @@ import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
 import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
 import { buttonClass } from '@/components/ui/button'
 import { BottomSheet } from './bottom-sheet'
+import { KataHidup } from './kata-hidup'
 import { Cil, type CilState } from './cil'
 import { MicrophoneNotice } from './microphone-notice'
 import { SessionSteps } from './session-steps'
@@ -242,15 +243,20 @@ export function PracticeSheet({
           className="flex flex-col gap-6"
         >
           <Cil state={cilState} size={88} className="mx-auto" />
-          <div className="relative">
-            <h2
-              id={titleId}
-              ref={wordRef}
-              tabIndex={-1}
-              className="text-center text-[2.5rem] font-semibold leading-tight tracking-[0.12em] focus:outline-none"
-            >
-              {word.text}
-            </h2>
+          <div className="relative flex justify-center">
+            <div className="relative">
+              <h2
+                id={titleId}
+                ref={wordRef}
+                tabIndex={-1}
+                className="text-center text-[2.5rem] font-semibold leading-tight tracking-[0.12em] focus:outline-none"
+              >
+                {word.text}
+              </h2>
+              {burst && burst.wordIndex === word.i && (
+                <KataHidup key={burst.id} word={word.text} className="absolute -right-3 -top-9" />
+              )}
+            </div>
             {burst && burst.wordIndex === word.i && !reduceMotion && <StarBurst key={burst.id} />}
           </div>
 
