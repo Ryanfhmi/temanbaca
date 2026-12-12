@@ -1,15 +1,19 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Check } from 'lucide-react'
 import { loadTodayPractice } from '@/lib/app-storage'
+import { STICKERS_ENABLED } from '@/lib/feature-flags'
 import { EASE_OUT } from '@/lib/motion-tokens'
+import { unlockSticker } from '@/lib/stickers'
 import { buttonClass } from '@/components/ui/button'
 import { Cil } from './cil'
 import { Confetti } from './confetti'
+import { Sticker, stickerFor } from './sticker'
 
 type CompletionScreenProps = {
+  passageId: string
   onRestart: () => void
   onHome: () => void
 }
@@ -27,9 +31,13 @@ function orbitOffset(index: number, count: number): { x: number; y: number } {
   return { x: Math.cos(angle) * ORBIT_RADIUS_PX, y: Math.sin(angle) * ORBIT_RADIUS_PX }
 }
 
-export function CompletionScreen({ onRestart, onHome }: CompletionScreenProps) {
+export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScreenProps) {
   const [entries] = useState(() => loadTodayPractice())
   const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (STICKERS_ENABLED) unlockSticker(passageId)
+  }, [passageId])
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-5 pb-12 pt-10 sm:px-8">
@@ -61,6 +69,23 @@ export function CompletionScreen({ onRestart, onHome }: CompletionScreenProps) {
               )
             })}
           </ul>
+        )}
+
+        {STICKERS_ENABLED && (
+          <figure className="flex flex-col items-center gap-2">
+            <motion.div
+              initial={reduceMotion ? { opacity: 0 } : { scale: 0.3, rotate: -30, opacity: 0 }}
+              animate={reduceMotion ? { opacity: 1 } : { scale: 1, rotate: 0, opacity: 1 }}
+              transition={
+                reduceMotion
+                  ? { duration: 0.3, delay: 0.4 }
+                  : { type: 'spring', stiffness: 300, damping: 14, delay: 0.6 }
+              }
+            >
+              <Sticker passageId={passageId} size="lg" />
+            </motion.div>
+            <figcaption className="text-lg font-semibold">Stiker {stickerFor(passageId).name} untukmu</figcaption>
+          </figure>
         )}
       </section>
 

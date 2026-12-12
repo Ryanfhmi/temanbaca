@@ -15,6 +15,7 @@ import { LastReadCard } from './last-read-card'
 import { LevelChips, type LevelFilter } from './level-chips'
 import { OnboardingSteps } from './onboarding-steps'
 import { PassageCard } from './passage-card'
+import { StickerShelf } from './sticker-shelf'
 
 type HomeScreenProps = {
   onSelect: (passage: Passage) => void
@@ -44,6 +45,8 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
       <GreetingHeader onOpenSettings={onOpenSettings} />
 
       {lastReadPassage && <LastReadCard passage={lastReadPassage} onResume={onSelect} />}
+
+      <StickerShelf />
 
       {!isOnline && (
         <p role="status" className="rounded-2xl bg-card p-4 text-base leading-relaxed shadow-sm">

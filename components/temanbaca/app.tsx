@@ -118,6 +118,7 @@ export function TemanBacaApp() {
       case 'completion':
         return (
           <CompletionScreen
+            passageId={current.passage.id}
             onRestart={() => setScreen({ name: 'reading', passage: current.passage })}
             onHome={() => setScreen({ name: 'home' })}
           />
