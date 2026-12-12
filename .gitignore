@@ -4,3 +4,6 @@ node_modules/
 .env*
 next-env.d.ts
 .playwright-mcp/
+
+# Claude Code local settings
+.claude/settings.local.json
