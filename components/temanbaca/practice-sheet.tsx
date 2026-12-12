@@ -47,7 +47,7 @@ const FEEDBACK_TEXT: Record<Exclude<PracticeFeedback, 'idle'>, string> = {
   recording: 'Sedang mendengarkanmu. Tekan Selesai bicara kalau sudah.',
   checking: 'Sebentar, kami cek dulu',
   retry: 'Hampir! Dengar sekali lagi',
-  success: 'Sudah pas! ⭐',
+  success: 'Sudah pas!',
   short: 'Coba ucapkan lebih lama, ya.',
 }
 
@@ -63,7 +63,7 @@ function StarBurst() {
           animate={{ x: offset.x, y: offset.y, opacity: 0, scale: 1 }}
           transition={{ duration: 0.9, ease: EASE_OUT, delay: index * 0.03 }}
         >
-          <Star className="size-5 fill-primary stroke-foreground" strokeWidth={1.5} />
+          <Star className="size-5 fill-primary stroke-foreground" />
         </motion.span>
       ))}
     </span>
@@ -213,9 +213,10 @@ export function PracticeSheet({
     ? FEEDBACK_TEXT.recording
     : feedback === 'idle'
       ? isPracticed
-        ? 'Sudah pas! ⭐'
+        ? 'Sudah pas!'
         : 'Tekan Ucapkan katanya, lalu ucapkan kata itu.'
       : FEEDBACK_TEXT[feedback]
+  const showStar = !recorder.isRecording && (feedback === 'success' || (feedback === 'idle' && isPracticed))
 
   return (
     <BottomSheet labelledBy={titleId} onClose={onClose}>
@@ -326,8 +327,13 @@ export function PracticeSheet({
             {recorder.isRecording ? 'Selesai bicara' : 'Ucapkan katanya'}
           </button>
         )}
-        <p role="status" aria-live="polite" className="text-center text-lg leading-relaxed">
+        <p
+          role="status"
+          aria-live="polite"
+          className="flex items-center justify-center gap-2 text-center text-lg leading-relaxed"
+        >
           {feedbackText}
+          {showStar && <Star aria-hidden="true" className="size-5 shrink-0 fill-primary" />}
         </p>
       </section>
 

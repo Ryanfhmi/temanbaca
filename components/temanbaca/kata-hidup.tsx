@@ -44,7 +44,7 @@ export function KataHidup({ word, className = '' }: KataHidupProps) {
       transition={{ duration: SHOW_MS / 1000, times: [0, 0.15, 0.8, 1] }}
     >
       <motion.span className="flex" animate={reduceMotion ? undefined : PRESETS[preset]}>
-        <Icon className="size-6" strokeWidth={2} />
+        <Icon className="size-6" />
       </motion.span>
     </motion.span>
   )

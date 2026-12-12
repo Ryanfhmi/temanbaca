@@ -44,7 +44,7 @@ export function PassageText({
         className={`practice-word ${underlineClass} inline-flex min-h-12 items-center gap-1 rounded-md px-0.5 align-middle focus-visible:outline-offset-4`}
       >
         {token.raw}
-        {isPracticed && <Check aria-hidden="true" strokeWidth={3} className="size-5 shrink-0 text-accent" />}
+        {isPracticed && <Check aria-hidden="true" className="size-5 shrink-0 text-accent" />}
       </button>
     )
   }

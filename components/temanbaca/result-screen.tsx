@@ -146,7 +146,7 @@ export function ResultScreen({
                   >
                     <span className="flex items-center justify-between text-base font-semibold text-muted-foreground">
                       Kata {order + 1}
-                      {isDone && <Check aria-hidden="true" className="size-5 text-accent" strokeWidth={3} />}
+                      {isDone && <Check aria-hidden="true" className="size-5 text-accent" />}
                     </span>
                     <span className="text-2xl font-semibold leading-tight">{word.text}</span>
                   </button>

@@ -62,7 +62,7 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
                     transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.4 + index * 0.15 }}
                     className="flex min-h-12 items-center gap-2 rounded-full border border-warm-border bg-secondary px-4 text-lg font-semibold"
                   >
-                    <Check aria-hidden="true" className="size-5 text-accent" strokeWidth={3} />
+                    <Check aria-hidden="true" className="size-5 text-accent" />
                     {entry.text}
                   </motion.li>
                 )

@@ -1,15 +1,4 @@
-import {
-  BookOpen,
-  Bike,
-  Carrot,
-  Egg,
-  Fish,
-  Mountain,
-  Sailboat,
-  Sun,
-  Umbrella,
-  type LucideIcon,
-} from 'lucide-react'
+import { BookOpen, Bike, Carrot, Egg, Fish, Mountain, Sailboat, Sun, Umbrella, type LucideIcon } from 'lucide-react'
 
 type StickerDesign = { name: string; Icon: LucideIcon; color: string }
 
@@ -54,7 +43,7 @@ export function Sticker({ passageId, size = 'sm', tilt = -6 }: StickerProps) {
       className={`flex shrink-0 items-center justify-center rounded-full border-white text-foreground shadow-soft ${classes.box}`}
       style={{ backgroundColor: color, rotate: `${tilt}deg` }}
     >
-      <Icon className={classes.icon} strokeWidth={1.75} />
+      <Icon className={classes.icon} />
     </span>
   )
 }
