@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { animate, motion, useReducedMotion } from 'motion/react'
-import type { CilMood } from '@/components/temanbaca/cil'
+import type { CilState } from '@/components/temanbaca/cil'
 import { DURATION, EASE_OUT, SHEET_SPRING } from '@/lib/motion-tokens'
 
 const SENTENCE_BEFORE = 'Ayam kecil pergi ke kebun dan melihat '
@@ -14,7 +14,7 @@ const SYLLABLES = 'ma · ta · ha · ri'
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
 
 type PhoneMockupProps = {
-  onPhaseChange?: (mood: CilMood) => void
+  onPhaseChange?: (mood: CilState) => void
 }
 
 /** Loops every ~6s: the practice underline draws in, the syllable sheet rises, then Cil cheers as it falls. */

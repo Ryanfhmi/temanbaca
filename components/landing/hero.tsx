@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { Cil, type CilMood } from '@/components/temanbaca/cil'
+import { Cil, type CilState } from '@/components/temanbaca/cil'
 import type { LandingCopy } from '@/lib/landing-copy'
 import { LinkButton } from './link-button'
 import { PhoneMockup } from './phone-mockup'
@@ -30,7 +30,7 @@ function BlobField() {
 }
 
 export function Hero({ copy }: HeroProps) {
-  const [catMood, setCatMood] = useState<CilMood>('idle')
+  const [cilState, setCilState] = useState<CilState>('idle')
 
   return (
     <section className="paper-grain relative overflow-hidden bg-linear-to-b from-background to-primary/25 pb-12">
@@ -47,8 +47,8 @@ export function Hero({ copy }: HeroProps) {
           </div>
         </div>
         <div className="flex items-end justify-center gap-3 md:justify-end">
-          <PhoneMockup onPhaseChange={setCatMood} />
-          <Cil mood={catMood} size={112} className="mb-6 shrink-0 md:size-32" />
+          <PhoneMockup onPhaseChange={setCilState} />
+          <Cil state={cilState} facing="left" size={112} className="mb-6 shrink-0 md:size-32" />
         </div>
       </div>
       <WaveDivider className="absolute inset-x-0 bottom-0" />

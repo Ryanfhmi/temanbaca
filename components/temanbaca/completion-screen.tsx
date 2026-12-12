@@ -38,7 +38,7 @@ export function CompletionScreen({ onRestart, onHome }: CompletionScreenProps) {
         className="relative flex flex-col items-center gap-5 overflow-hidden rounded-3xl border border-warm-border bg-card p-8 text-center shadow-sm"
       >
         <Confetti />
-        <Cil mood="cheer" size={150} />
+        <Cil state="cheer" size={150} />
         <h1 id="completion-heading" className="text-3xl font-semibold leading-tight">
           {headlineFor(entries.length)}
         </h1>

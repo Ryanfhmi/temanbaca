@@ -10,7 +10,7 @@ import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
 import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
 import { buttonClass } from '@/components/ui/button'
 import { BottomSheet } from './bottom-sheet'
-import { Cil, type CilMood } from './cil'
+import { Cil, type CilState } from './cil'
 import { MicrophoneNotice } from './microphone-notice'
 import { SpeakerWaves } from './speaker-waves'
 
@@ -198,7 +198,7 @@ export function PracticeSheet({
 
   const isSlowPlaying = slowSyllable !== null
   const isChecking = feedback === 'checking'
-  const cilMood: CilMood = recorder.isRecording
+  const cilState: CilState = recorder.isRecording
     ? 'listening'
     : isChecking
       ? 'thinking'
@@ -239,7 +239,7 @@ export function PracticeSheet({
           transition={{ duration: DURATION.base, ease: EASE_OUT }}
           className="flex flex-col gap-6"
         >
-          <Cil mood={cilMood} size={88} className="mx-auto" />
+          <Cil state={cilState} size={88} className="mx-auto" />
           <div className="relative">
             <h2
               id={titleId}

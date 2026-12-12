@@ -33,7 +33,7 @@ export function GreetingHeader({ onOpenSettings }: GreetingHeaderProps) {
           Pilih satu bacaan. Tekan Dengar contoh untuk mendengarkannya dulu.
         </p>
       </div>
-      <Cil mood="wave" size={104} className="absolute -bottom-1 right-4 sm:right-10" />
+      <Cil state="wave" facing="left" size={104} className="absolute -bottom-1 right-4 sm:right-10" />
     </header>
   )
 }

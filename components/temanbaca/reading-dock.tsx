@@ -110,7 +110,7 @@ export function ReadingDock({
             aria-label="Cil, teman latihanmu. Tekan untuk minta bantuan"
             className="flex size-12 items-center justify-center rounded-full bg-secondary transition hover:bg-muted focus-visible:outline-offset-4"
           >
-            <Cil mood={isRecording ? 'listening' : 'idle'} size={40} />
+            <Cil state={isRecording ? 'listening' : 'idle'} size={40} />
           </button>
         </div>
 
