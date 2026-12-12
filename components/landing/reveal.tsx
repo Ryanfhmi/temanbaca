@@ -1,7 +1,7 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { motion, useInView, useReducedMotion } from 'motion/react'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 
 type RevealProps = {
@@ -10,17 +10,33 @@ type RevealProps = {
   className?: string
 }
 
-/** Fades in and rises 16px the first time it scrolls into view. */
+/**
+ * Fades in and rises 16px the first time it scrolls into view. Content is visible by default: the
+ * server renders it at full opacity, so it shows without JavaScript. After hydration, and only when
+ * reduced motion is off, an element still below the fold is hidden and revealed on scroll; anything
+ * already on screen stays put, so nothing flickers.
+ */
 export function Reveal({ children, delay = 0, className }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
+  const isInView = useInView(ref, { once: true, margin: '0px 0px -64px 0px' })
+  const [armed, setArmed] = useState(false)
+
+  useEffect(() => {
+    const element = ref.current
+    if (reduceMotion !== false || !element) return
+    if (element.getBoundingClientRect().top > window.innerHeight) setArmed(true)
+  }, [reduceMotion])
+
+  const hidden = armed && !isInView
 
   return (
     <motion.div
+      ref={ref}
       className={className}
-      initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-64px' }}
-      transition={{ duration: DURATION.slow, ease: EASE_OUT, delay }}
+      initial={false}
+      animate={hidden ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
+      transition={hidden ? { duration: 0 } : { duration: DURATION.slow, ease: EASE_OUT, delay }}
     >
       {children}
     </motion.div>

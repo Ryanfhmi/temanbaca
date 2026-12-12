@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { animate, motion, useReducedMotion } from 'motion/react'
+import { animate, useReducedMotion } from 'motion/react'
 import type { CilState } from '@/components/temanbaca/cil'
 import { DURATION, EASE_OUT, SHEET_SPRING } from '@/lib/motion-tokens'
 
@@ -17,7 +17,11 @@ type PhoneMockupProps = {
   onPhaseChange?: (mood: CilState) => void
 }
 
-/** Loops every ~6s: the practice underline draws in, the syllable sheet rises, then Cil cheers as it falls. */
+/**
+ * Server-rendered in its finished state (underline drawn, syllable sheet up), so it reads without
+ * JavaScript and with reduced motion. After hydration it loops every ~6s: the practice underline
+ * draws in, the syllable sheet rises, then Cil cheers as it falls.
+ */
 export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
   const reduceMotion = useReducedMotion()
   const underlineRef = useRef<HTMLSpanElement>(null)
@@ -79,9 +83,8 @@ export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
             {SENTENCE_BEFORE}
             <span className="relative inline-block">
               {UNDERLINED_WORD}
-              <motion.span
+              <span
                 ref={underlineRef}
-                initial={{ scaleX: reduceMotion ? 1 : 0 }}
                 className="absolute inset-x-0 -bottom-1 h-[0.18em] origin-left rounded-full bg-accent"
               />
             </span>
@@ -89,14 +92,10 @@ export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
           </p>
         </div>
 
-        <motion.div
-          ref={sheetRef}
-          initial={{ y: reduceMotion ? '0%' : '100%' }}
-          className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-card px-6 pb-8 pt-4 shadow-soft"
-        >
+        <div ref={sheetRef} className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-card px-6 pb-8 pt-4 shadow-soft">
           <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-muted" />
           <p className="text-center text-2xl font-semibold">{SYLLABLES}</p>
-        </motion.div>
+        </div>
       </div>
     </div>
   )

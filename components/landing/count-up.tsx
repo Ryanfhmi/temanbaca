@@ -9,26 +9,37 @@ type CountUpProps = {
   suffix?: string
 }
 
+/**
+ * Shows the final number by default (server render, no JavaScript, reduced motion). After hydration,
+ * a number still below the fold resets to 0 and counts up once it scrolls into view.
+ */
 export function CountUp({ to, suffix = '' }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-64px' })
+  const isInView = useInView(ref, { once: true, margin: '0px 0px -64px 0px' })
   const reduceMotion = useReducedMotion()
-  const [counted, setCounted] = useState(0)
-  const shown = reduceMotion ? to : counted
+  const [counted, setCounted] = useState<number | null>(null)
 
   useEffect(() => {
-    if (!isInView || reduceMotion) return
+    const element = ref.current
+    if (reduceMotion !== false || !element) return
+    if (element.getBoundingClientRect().top > window.innerHeight) setCounted(0)
+  }, [reduceMotion])
+
+  const armed = counted !== null
+
+  useEffect(() => {
+    if (!armed || !isInView || reduceMotion !== false) return
     const controls = animate(0, to, {
       duration: 1.2,
       ease: EASE_OUT,
       onUpdate: (latest) => setCounted(Math.round(latest)),
     })
     return () => controls.stop()
-  }, [isInView, reduceMotion, to])
+  }, [armed, isInView, reduceMotion, to])
 
   return (
     <span ref={ref}>
-      {shown}
+      {counted ?? to}
       {suffix}
     </span>
   )
