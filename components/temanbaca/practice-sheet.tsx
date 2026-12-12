@@ -242,7 +242,7 @@ export function PracticeSheet({
           transition={{ duration: DURATION.base, ease: EASE_OUT }}
           className="flex flex-col gap-6"
         >
-          <Cil state={cilState} size={88} className="mx-auto" />
+          <Cil state={cilState} size="md" className="mx-auto" />
           <div className="relative flex justify-center">
             <div className="relative">
               <h2

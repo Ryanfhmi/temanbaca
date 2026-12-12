@@ -108,9 +108,9 @@ export function ReadingDock({
             onClick={() => setHelpOpen((open) => !open)}
             aria-expanded={isHelpOpen}
             aria-label="Cil, teman latihanmu. Tekan untuk minta bantuan"
-            className={buttonClass('secondary', 'icon-lg', 'focus-visible:outline-offset-4')}
+            className={buttonClass('secondary', 'icon-lg', 'items-end overflow-hidden focus-visible:outline-offset-4')}
           >
-            <Cil state={isRecording ? 'listening' : 'idle'} size={40} />
+            <Cil state={isRecording ? 'listening' : 'idle'} size="sm" className="size-10" />
           </button>
         </div>
 

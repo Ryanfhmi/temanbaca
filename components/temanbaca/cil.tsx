@@ -1,23 +1,27 @@
 'use client'
 
-import { useEffect, useState, type CSSProperties } from 'react'
-import { motion, useReducedMotion, type Transition } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { motion, useReducedMotion, type MotionStyle, type Transition } from 'motion/react'
 
 export type CilState = 'idle' | 'listening' | 'thinking' | 'cheer' | 'encourage' | 'wave'
+export type CilSize = 'sm' | 'md' | 'lg'
+export type CilLook = 'left' | 'right' | 'center'
 
 type CilProps = {
   state?: CilState
-  size?: number
-  /** Which way Cil looks. Turn Cil toward the content it sits next to. */
-  facing?: 'left' | 'right'
+  /** sm 40px (reading dock), md 96px (home, practice sheet), lg 180px (landing hero, completion). */
+  size?: CilSize
+  /** Where Cil's eyes point when the state does not set a gaze. Eyes only; the head stays front-on. */
+  look?: CilLook
   className?: string
 }
 
+const SIZE_PX: Record<CilSize, number> = { sm: 40, md: 96, lg: 180 }
+
 const COAT = '#C8875A'
-const COAT_SHADE = '#AD6F45'
-const BELLY = '#F6E7D2'
+const CREAM = '#F6E7D2'
 const INK = '#1F2933'
-const BLUSH = '#F2A900'
+const CHEEK = '#F2A9A0'
 const SPARKLE = '#FFC83D'
 
 const BLINK_MIN_MS = 4000
@@ -27,21 +31,51 @@ const BLINK_CLOSED_MS = 140
 const POSE_SPRING: Transition = { type: 'spring', stiffness: 260, damping: 18 }
 const STILL: Transition = { duration: 0 }
 
+/** Eye offsets in viewBox units. A state gaze wins over the `look` prop. */
+const LOOK_OFFSET: Record<CilLook, { x: number; y: number }> = {
+  left: { x: -3, y: 0 },
+  right: { x: 3, y: 0 },
+  center: { x: 0, y: 0 },
+}
+const STATE_GAZE: Partial<Record<CilState, { x: number; y: number }>> = {
+  listening: { x: 2, y: 3 },
+  thinking: { x: 3, y: -3.5 },
+}
+
+/** How far a hoof travels up from below the bottom edge. */
+const HOOF_RAISE = -38
+const WAVE_RAISE = -44
+
+const EYES = [
+  { part: 'eye-left', cx: 46 },
+  { part: 'eye-right', cx: 74 },
+] as const
+const EYE_Y = 58
+
 const THINKING_DOTS = [
-  { x: 101, y: 20, r: 2.2 },
-  { x: 108, y: 13, r: 2.7 },
-  { x: 115.5, y: 6.5, r: 3.2 },
+  { x: 99, y: 46, r: 2.2 },
+  { x: 106, y: 39, r: 2.8 },
+  { x: 113, y: 31, r: 3.4 },
 ]
 const SPARKLES = [
-  { x: 14, y: 44, scale: 1 },
-  { x: 30, y: 16, scale: 0.8 },
-  { x: 110, y: 24, scale: 1.1 },
+  { x: 14, y: 50, scale: 1 },
+  { x: 106, y: 52, scale: 1.1 },
+  { x: 60, y: 10, scale: 0.8 },
 ]
+/** Leaf-shaped ear drawn upright around x 40, base at y 38, then turned outward. */
+const EAR_OUTER = 'M40 3 C50 12 50 34 40 41 C30 34 30 12 40 3 Z'
+const EAR_INNER = 'M40 10 C45.5 16 45.5 30 40 35 C34.5 30 34.5 16 40 10 Z'
+const EAR_TURN = 35
 const STAR_PATH = 'M0 -5 L1.4 -1.4 L5 0 L1.4 1.4 L0 5 L-1.4 1.4 L-5 0 L-1.4 -1.4 Z'
 
-/** Rotate and scale SVG parts around a point in viewBox units. */
-function pivot(x: number, y: number): CSSProperties {
-  return { transformBox: 'view-box', transformOrigin: `${x}px ${y}px` }
+const VIEWBOX = 120
+
+/**
+ * Rotate and scale SVG parts around a point in viewBox units. Motion writes transform-origin itself
+ * (overriding a plain transformOrigin), so the point goes in as originX/originY fractions of the view box.
+ */
+function pivot(x: number, y: number): MotionStyle {
+  return { transformBox: 'view-box', originX: x / VIEWBOX, originY: y / VIEWBOX }
 }
 
 /** Blinks once every 4-6 seconds, at a random moment each time. */
@@ -73,38 +107,51 @@ function useBlink(enabled: boolean): boolean {
   return closed
 }
 
-function Leg({ x, fill }: { x: number; fill: string }) {
+/** A foreleg that rises from below the bottom edge; the dark cap with a cleft is the hoof. */
+function Hoof({ x }: { x: number }) {
   return (
-    <g>
-      <rect x={x} y={86} width={5.5} height={26} rx={2.75} fill={fill} />
-      <rect x={x} y={107} width={5.5} height={5} rx={2} fill={INK} opacity={0.75} />
-    </g>
+    <>
+      <rect x={x - 5.5} y={124} width={11} height={40} rx={5.5} fill={COAT} />
+      <path
+        d={`M${x - 6.5} 130 V124.5 Q${x - 6.5} 120 ${x - 3.2} 120 Q${x - 0.6} 120 ${x - 0.4} 123 L${x + 0.4} 123 Q${x + 0.6} 120 ${x + 3.2} 120 Q${x + 6.5} 120 ${x + 6.5} 124.5 V130 Z`}
+        fill={INK}
+      />
+    </>
   )
 }
 
 function Mouth({ state }: { state: CilState }) {
   switch (state) {
     case 'cheer':
-      return <path d="M97.5 55.5 Q102.5 62.5 107.5 55.5 Z" fill={INK} />
+      return (
+        <>
+          <path d="M51 77 Q60 90 69 77 Q60 80 51 77 Z" fill={INK} />
+          <ellipse cx={60} cy={81.8} rx={3.5} ry={1.6} fill={CHEEK} />
+        </>
+      )
     case 'listening':
-      return <ellipse cx={102.5} cy={57.5} rx={1.6} ry={2} fill={INK} />
+      return <ellipse cx={60} cy={80} rx={2} ry={2.4} fill={INK} />
+    case 'thinking':
+      return <path d="M55 79.5 Q60 82 65 79 Q60 80.8 55 79.5 Z" fill={INK} />
     case 'encourage':
-      return <path d="M99.5 57.5 Q102.5 59.5 105.5 57" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+      return <path d="M54.5 78.5 Q60 83 65.5 78.5 Q60 81 54.5 78.5 Z" fill={INK} />
     default:
-      return <path d="M99 56.5 Q102.5 60 106 56.5" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
+      return <path d="M53 78 Q60 85 67 78 Q60 81.5 53 78 Z" fill={INK} />
   }
 }
 
 /**
- * Cil, an original kancil (mouse-deer): slim legs with little hooves, a long snout, big eyes and
- * cream throat chevrons. Body, tail, head, ears and eyes are separate groups so each can move alone.
- * Under reduced motion every state is a still pose.
+ * Cil, an original kancil (mouse-deer) drawn front-on as a head-and-shoulders bust: a round head,
+ * two tall ears, solid dark eyes with two highlights, a cream muzzle and peach cheeks. Every part
+ * is its own group so it can move alone; all motion is transforms only. The hooves sit below the
+ * bottom edge and only rise for cheer and wave. Under reduced motion each state is a still pose.
  */
-export function Cil({ state = 'idle', size = 120, facing = 'right', className }: CilProps) {
+export function Cil({ state = 'idle', size = 'md', look = 'center', className }: CilProps) {
   const reduceMotion = useReducedMotion() ?? false
   const animated = !reduceMotion
   const pose = animated ? POSE_SPRING : STILL
   const isBlinking = useBlink(animated)
+  const px = SIZE_PX[size]
 
   const isListening = state === 'listening'
   const isThinking = state === 'thinking'
@@ -112,150 +159,169 @@ export function Cil({ state = 'idle', size = 120, facing = 'right', className }:
   const isEncouraging = state === 'encourage'
   const isWaving = state === 'wave'
 
-  const headPose = isListening
-    ? { rotate: 7, x: 3 }
-    : isEncouraging
-      ? { rotate: -9, x: 0 }
-      : isThinking
-        ? { rotate: -5, x: 0 }
-        : { rotate: 0, x: 0 }
-  const earsUp = isListening || isCheering
-  const pupilOffset = isThinking ? { x: -0.8, y: -2.6 } : { x: 0, y: 0 }
+  const gaze = STATE_GAZE[state] ?? LOOK_OFFSET[look]
+  const browLift = isEncouraging ? -3.5 : isThinking ? -2 : isListening ? -1.5 : 0
+  const earPerk = isListening ? -2 : 0
 
   return (
-    <svg viewBox="0 0 120 120" width={size} height={size} aria-hidden="true" className={className}>
-      <g transform={facing === 'left' ? 'translate(120 0) scale(-1 1)' : undefined}>
-        <ellipse cx={58} cy={113} rx={34} ry={3.5} fill={INK} opacity={0.08} />
+    <svg viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`} width={px} height={px} aria-hidden="true" className={className}>
+      {/* Shoulders and cream chest, cut off by the bottom edge. Idle breathes slowly. */}
+      <motion.g
+        data-part="shoulders"
+        initial={{ scale: 1 }}
+        animate={animated && state === 'idle' ? { scale: [1, 1.025, 1] } : { scale: 1 }}
+        transition={animated && state === 'idle' ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' } : pose}
+        style={pivot(60, 120)}
+      >
+        <path d="M10 120 C12 100 30 92 60 92 C90 92 108 100 110 120 Z" fill={COAT} />
+        <ellipse cx={60} cy={110} rx={17} ry={13} fill={CREAM} />
+      </motion.g>
 
-        {/* Whole-body hop for cheer. */}
+      {/* Everything above the neck tilts together for encourage. */}
+      <motion.g
+        data-part="face"
+        initial={{ rotate: 0 }}
+        animate={{ rotate: isEncouraging ? -8 : 0 }}
+        transition={pose}
+        style={pivot(60, 92)}
+      >
         <motion.g
-          animate={animated && isCheering ? { y: [0, -9, 0] } : { y: 0 }}
-          transition={
-            animated && isCheering
-              ? { duration: 0.55, repeat: Infinity, repeatDelay: 0.9, ease: 'easeOut' }
-              : { duration: 0.2 }
-          }
+          data-part="ear-left"
+          initial={{ rotate: 0, y: 0 }}
+          animate={isCheering && animated ? { rotate: 0, y: [0, -5, 0] } : { rotate: isListening ? 18 : 0, y: earPerk }}
+          transition={isCheering && animated ? { duration: 0.5, ease: 'easeOut' } : pose}
+          style={pivot(42, 38)}
         >
-          {/* Body: legs, torso and belly, breathing slowly. */}
-          <motion.g
-            data-part="body"
-            animate={animated && !isCheering ? { scaleY: [1, 1.03, 1] } : { scaleY: 1 }}
-            transition={animated && !isCheering ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' } : STILL}
-            style={pivot(58, 112)}
-          >
-            <Leg x={44} fill={COAT_SHADE} />
-            <Leg x={77} fill={COAT_SHADE} />
-
-            <motion.g
-              data-part="tail"
-              animate={animated && isCheering ? { rotate: [0, -22, 0] } : { rotate: 0 }}
-              transition={animated && isCheering ? { duration: 0.4, repeat: Infinity, repeatDelay: 1 } : pose}
-              style={pivot(26, 72)}
-            >
-              <ellipse cx={21} cy={65} rx={4} ry={7.5} transform="rotate(-35 21 65)" fill={COAT} />
-              <ellipse cx={20} cy={66.5} rx={2} ry={5} transform="rotate(-35 20 66.5)" fill={BELLY} />
-            </motion.g>
-
-            <circle cx={38} cy={77} r={16} fill={COAT} />
-            <ellipse cx={58} cy={80} rx={28} ry={16} fill={COAT} />
-            <circle cx={76} cy={77} r={13} fill={COAT} />
-            <ellipse cx={58} cy={90} rx={19} ry={5.5} fill={BELLY} />
-
-            <Leg x={31} fill={COAT} />
-            <motion.g
-              data-part="wave-leg"
-              initial={{ rotate: 0 }}
-              animate={
-                isWaving ? (animated ? { rotate: [0, -58, -38, -58, 0] } : { rotate: -48 }) : { rotate: 0 }
-              }
-              transition={
-                animated && isWaving ? { duration: 1.6, repeat: Infinity, repeatDelay: 1.4, ease: 'easeInOut' } : pose
-              }
-              style={pivot(70.75, 88)}
-            >
-              <Leg x={68} fill={COAT} />
-            </motion.g>
-          </motion.g>
-
-          {/* Head on its neck: leans in to listen, tilts to encourage, looks up to think. */}
-          <motion.g data-part="head" animate={headPose} transition={pose} style={pivot(78, 72)}>
-            <ellipse cx={80} cy={61} rx={9} ry={15} transform="rotate(25 80 61)" fill={COAT} />
-            <path d="M80.5 62 Q84.5 59 88 62" fill="none" stroke={BELLY} strokeWidth={2.2} strokeLinecap="round" />
-            <path d="M78.5 68 Q82.5 65 86 68" fill="none" stroke={BELLY} strokeWidth={2.2} strokeLinecap="round" />
-
-            <motion.g data-part="ears">
-              <motion.g animate={{ rotate: earsUp ? -6 : -34 }} transition={pose} style={pivot(75, 32)}>
-                <ellipse cx={74} cy={22} rx={5} ry={10.5} fill={COAT_SHADE} />
-              </motion.g>
-              <motion.g animate={{ rotate: earsUp ? 6 : -24 }} transition={pose} style={pivot(84, 31)}>
-                <ellipse cx={83} cy={20} rx={5.5} ry={11.5} fill={COAT} />
-                <ellipse cx={83} cy={21.5} rx={2.6} ry={7.5} fill={BELLY} />
-              </motion.g>
-            </motion.g>
-
-            <ellipse cx={86} cy={42} rx={16} ry={14} fill={COAT} />
-            <ellipse cx={100.5} cy={49} rx={10.5} ry={7} transform="rotate(18 100.5 49)" fill={COAT} />
-            <ellipse cx={102.5} cy={51.5} rx={7} ry={4.4} transform="rotate(18 102.5 51.5)" fill={BELLY} />
-            <ellipse cx={109} cy={51.5} rx={2.9} ry={2.3} fill={INK} />
-            <circle cx={91.5} cy={50} r={3.4} fill={BLUSH} opacity={0.35} />
-
-            <motion.g
-              data-part="eyes"
-              animate={{ scaleY: isBlinking ? 0.1 : 1 }}
-              transition={{ duration: 0.07 }}
-              style={pivot(84, 40)}
-            >
-              <circle cx={90} cy={39.5} r={6.4} fill={BELLY} />
-              <circle cx={77} cy={39.5} r={5} fill={BELLY} />
-              <motion.g animate={pupilOffset} transition={pose}>
-                <circle cx={91} cy={40.5} r={4.6} fill={INK} />
-                <circle cx={92.6} cy={38.8} r={1.5} fill="#FFFFFF" />
-                <circle cx={77.8} cy={40.5} r={3.6} fill={INK} />
-                <circle cx={79} cy={39.2} r={1.1} fill="#FFFFFF" />
-              </motion.g>
-            </motion.g>
-
-            <Mouth state={state} />
-          </motion.g>
-
-          {THINKING_DOTS.map((dot, index) => (
-            <motion.circle
-              key={dot.x}
-              cx={dot.x}
-              cy={dot.y}
-              r={dot.r}
-              fill={INK}
-              initial={{ opacity: 0 }}
-              animate={isThinking ? (animated ? { opacity: [0.25, 1, 0.25] } : { opacity: 1 }) : { opacity: 0 }}
-              transition={
-                isThinking && animated ? { duration: 1.2, repeat: Infinity, delay: index * 0.2 } : { duration: 0.2 }
-              }
-            />
-          ))}
-
-          {SPARKLES.map((sparkle, index) => (
-            <g key={index} transform={`translate(${sparkle.x} ${sparkle.y}) scale(${sparkle.scale})`}>
-              <motion.path
-                d={STAR_PATH}
-                fill={SPARKLE}
-                initial={{ scale: 0, opacity: 0 }}
-                animate={
-                  isCheering
-                    ? animated
-                      ? { scale: [0, 1, 0], opacity: [0, 1, 0] }
-                      : { scale: 1, opacity: 1 }
-                    : { scale: 0, opacity: 0 }
-                }
-                transition={
-                  isCheering && animated
-                    ? { duration: 0.9, repeat: Infinity, repeatDelay: 0.6, delay: index * 0.2 }
-                    : STILL
-                }
-              />
-            </g>
-          ))}
+          <g transform={`rotate(${-EAR_TURN} 42 38)`}>
+            <path d={EAR_OUTER} fill={COAT} />
+            <path d={EAR_INNER} fill={CREAM} />
+          </g>
         </motion.g>
-      </g>
+        <motion.g
+          data-part="ear-right"
+          initial={{ rotate: 0, y: 0 }}
+          animate={isCheering && animated ? { rotate: 0, y: [0, -5, 0] } : { rotate: isListening ? 14 : 0, y: earPerk }}
+          transition={isCheering && animated ? { duration: 0.5, ease: 'easeOut', delay: 0.06 } : pose}
+          style={pivot(78, 38)}
+        >
+          <g transform={`translate(120 0) scale(-1 1) rotate(${-EAR_TURN} 42 38)`}>
+            <path d={EAR_OUTER} fill={COAT} />
+            <path d={EAR_INNER} fill={CREAM} />
+          </g>
+        </motion.g>
+
+        <g data-part="head">
+          <ellipse cx={60} cy={60} rx={33} ry={31} fill={COAT} />
+        </g>
+
+        <g data-part="cheeks">
+          <ellipse cx={37} cy={73} rx={5.5} ry={3.6} fill={CHEEK} />
+          <ellipse cx={83} cy={73} rx={5.5} ry={3.6} fill={CHEEK} />
+        </g>
+
+        <g data-part="muzzle">
+          <ellipse cx={60} cy={77} rx={14} ry={10} fill={CREAM} />
+          <ellipse cx={60} cy={71} rx={4} ry={2.8} fill={INK} />
+        </g>
+
+        {EYES.map(({ part, cx }) => (
+          <g key={part} data-part={part}>
+            {isCheering ? (
+              <path d={`M${cx - 8} 61 Q${cx} 50 ${cx + 8} 61 Q${cx} 55.5 ${cx - 8} 61 Z`} fill={INK} />
+            ) : (
+              <motion.g initial={{ x: 0, y: 0 }} animate={gaze} transition={pose}>
+                <motion.g
+                  initial={{ scaleY: 1 }}
+                  animate={{ scaleY: isBlinking ? 0.1 : 1 }}
+                  transition={{ duration: 0.07 }}
+                  style={pivot(cx, EYE_Y)}
+                >
+                  <circle cx={cx} cy={EYE_Y} r={8.5} fill={INK} />
+                  <circle cx={cx + 2.6} cy={EYE_Y - 2.8} r={2.8} fill="#FFFFFF" />
+                  <circle cx={cx - 2.8} cy={EYE_Y + 3} r={1.3} fill="#FFFFFF" />
+                </motion.g>
+              </motion.g>
+            )}
+          </g>
+        ))}
+
+        <motion.g data-part="brows" initial={{ y: 0 }} animate={{ y: browLift }} transition={pose}>
+          <path d="M39 47 Q46 42 53 46 Q46 44.5 39 47 Z" fill={INK} />
+          <path d="M81 47 Q74 42 67 46 Q74 44.5 81 47 Z" fill={INK} />
+        </motion.g>
+
+        <g data-part="mouth">
+          <Mouth state={state} />
+        </g>
+      </motion.g>
+
+      {THINKING_DOTS.map((dot, index) => (
+        <motion.circle
+          key={dot.x}
+          data-part="thinking-dot"
+          cx={dot.x}
+          cy={dot.y}
+          r={dot.r}
+          fill={INK}
+          initial={{ scale: 0 }}
+          animate={isThinking ? (animated ? { scale: [0.7, 1.1, 0.7] } : { scale: 1 }) : { scale: 0 }}
+          transition={
+            isThinking && animated ? { duration: 1.2, repeat: Infinity, delay: index * 0.2 } : { duration: 0.2 }
+          }
+          style={pivot(dot.x, dot.y)}
+        />
+      ))}
+
+      {SPARKLES.map((sparkle, index) => (
+        <g key={index} transform={`translate(${sparkle.x} ${sparkle.y}) scale(${sparkle.scale})`}>
+          <motion.path
+            data-part="sparkle"
+            d={STAR_PATH}
+            fill={SPARKLE}
+            initial={{ scale: 0 }}
+            animate={isCheering ? (animated ? { scale: [0, 1.25, 1] } : { scale: 1 }) : { scale: 0 }}
+            transition={isCheering && animated ? { duration: 0.6, delay: 0.15 + index * 0.15 } : STILL}
+          />
+        </g>
+      ))}
+
+      {/* Hooves wait below the bottom edge: both rise briefly for cheer, the right one waves. */}
+      <motion.g
+        data-part="hoof-left"
+        initial={{ y: 0 }}
+        animate={isCheering ? (animated ? { y: [0, HOOF_RAISE, HOOF_RAISE, 0] } : { y: HOOF_RAISE }) : { y: 0 }}
+        transition={isCheering && animated ? { duration: 1.4, times: [0, 0.25, 0.75, 1] } : pose}
+      >
+        <Hoof x={22} />
+      </motion.g>
+      <motion.g
+        data-part="hoof-right"
+        initial={{ y: 0, rotate: 0 }}
+        animate={
+          isWaving
+            ? animated
+              ? {
+                  y: [0, WAVE_RAISE, WAVE_RAISE, WAVE_RAISE, WAVE_RAISE, WAVE_RAISE, 0],
+                  rotate: [0, 0, -15, 10, -15, 0, 0],
+                }
+              : { y: WAVE_RAISE, rotate: 0 }
+            : isCheering
+              ? animated
+                ? { y: [0, HOOF_RAISE, HOOF_RAISE, 0], rotate: 0 }
+                : { y: HOOF_RAISE, rotate: 0 }
+              : { y: 0, rotate: 0 }
+        }
+        transition={
+          isWaving && animated
+            ? { duration: 2.4, times: [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1], ease: 'easeInOut' }
+            : isCheering && animated
+              ? { duration: 1.4, times: [0, 0.25, 0.75, 1], delay: 0.08 }
+              : pose
+        }
+        style={pivot(98, 164)}
+      >
+        <Hoof x={98} />
+      </motion.g>
     </svg>
   )
 }

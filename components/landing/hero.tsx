@@ -48,7 +48,7 @@ export function Hero({ copy }: HeroProps) {
         </div>
         <div className="flex items-end justify-center gap-4 md:justify-end">
           <PhoneMockup onPhaseChange={setCilState} />
-          <Cil state={cilState} facing="left" size={112} className="mb-6 shrink-0 md:size-32" />
+          <Cil state={cilState} look="left" size="lg" className="shrink-0 max-md:size-24" />
         </div>
       </div>
       <WaveDivider className="absolute inset-x-0 bottom-0" />

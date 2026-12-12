@@ -45,7 +45,7 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
       <Card as="section" aria-labelledby="completion-heading" className="relative sm:[--card-spacing:--spacing(8)]">
         <CardContent className="flex flex-col items-center gap-6 text-center">
           <Confetti />
-          <Cil state="cheer" size={150} />
+          <Cil state="cheer" size="lg" />
           <h1 id="completion-heading" className="text-3xl font-semibold leading-tight">
             {headlineFor(entries.length)}
           </h1>
