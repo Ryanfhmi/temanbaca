@@ -61,6 +61,30 @@ function pickPracticeWords(tokens: PassageToken[]): Map<number, number> {
   return new Map(candidates.map((candidate, rank) => [candidate.index, PRACTICE_CONFIDENCE[rank]]))
 }
 
+/**
+ * Recorded clips that exist under /public/audio: word and syllable slugs, and passage ids.
+ * Only listed clips are requested; everything else goes straight to speech synthesis.
+ */
+export type AudioManifest = { words: string[]; syllables: string[]; passages: string[] }
+
+const EMPTY_AUDIO_MANIFEST: AudioManifest = { words: [], syllables: [], passages: [] }
+
+function stringList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
+}
+
+/** GET /audio/manifest.json (a static file). A missing or broken manifest means no recorded clips. */
+export async function getAudioManifest(): Promise<AudioManifest> {
+  try {
+    const response = await fetch('/audio/manifest.json')
+    if (!response.ok) return EMPTY_AUDIO_MANIFEST
+    const data = (await response.json()) as Partial<Record<keyof AudioManifest, unknown>>
+    return { words: stringList(data.words), syllables: stringList(data.syllables), passages: stringList(data.passages) }
+  } catch {
+    return EMPTY_AUDIO_MANIFEST
+  }
+}
+
 export async function getPassages(): Promise<Passage[]> {
   await wait(300)
   return PASSAGES

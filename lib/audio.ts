@@ -1,9 +1,11 @@
+import { getAudioManifest, type AudioManifest } from './api'
 import { PASSAGES } from './mock-data'
 import { tokenize, tokenIndexAt } from './passage-tokens'
 
 /**
- * Speech for the reading practice. Each entry point first tries a recorded
- * file under /public/audio and falls back to speechSynthesis with an Indonesian voice.
+ * Speech for the reading practice. Each entry point plays a recorded file under /public/audio
+ * when /audio/manifest.json lists it, and otherwise goes straight to speechSynthesis with an
+ * Indonesian voice, so unrecorded clips are never requested (no 404s).
  */
 
 const SPEECH_LANG = 'id-ID'
@@ -81,6 +83,25 @@ function controlsFor(session: Session): Playback {
 
 export function stopPlayback(): void {
   activeSession?.controller.abort()
+}
+
+type ClipKind = keyof AudioManifest
+
+let audioManifest: AudioManifest | null = null
+let audioManifestRequest: Promise<AudioManifest> | null = null
+
+/** Loads the clip list once. Started at import so the first tap usually finds it ready. */
+function loadAudioManifest(): Promise<AudioManifest> {
+  audioManifestRequest ??= getAudioManifest().then((manifest) => (audioManifest = manifest))
+  return audioManifestRequest
+}
+
+if (typeof window !== 'undefined') void loadAudioManifest()
+
+/** The URL of a recorded clip listed in the manifest, or null to use speech instead. */
+async function clipUrl(kind: ClipKind, key: string): Promise<string | null> {
+  const manifest = audioManifest ?? (await loadAudioManifest())
+  return manifest[kind].includes(key) ? `/audio/${kind}/${key}.mp3` : null
 }
 
 function slugify(text: string): string {
@@ -189,18 +210,20 @@ function playStaticFile(
   })
 }
 
-async function playClip(staticPath: string, text: string, rate: number): Promise<void> {
+async function playClip(kind: ClipKind, text: string, rate: number): Promise<void> {
   const session = beginSession()
-  const played = await playStaticFile(session, staticPath, rate)
+  const src = await clipUrl(kind, slugify(text))
+  if (session.controller.signal.aborted) return
+  const played = src ? await playStaticFile(session, src, rate) : false
   if (!session.controller.signal.aborted && !played) await speakChunks(session, [{ text, offset: 0 }], rate)
 }
 
 export function playWord(word: string): Promise<void> {
-  return playClip(`/audio/words/${slugify(word)}.mp3`, word, WORD_RATE)
+  return playClip('words', word, WORD_RATE)
 }
 
 export function playSyllable(syllable: string): Promise<void> {
-  return playClip(`/audio/syllables/${slugify(syllable)}.mp3`, syllable, SYLLABLE_RATE)
+  return playClip('syllables', syllable, SYLLABLE_RATE)
 }
 
 /** Speaks the word slowly and reports which syllable is being said (null when finished). */
@@ -221,7 +244,9 @@ export function playWordSlowly(
   signal.addEventListener('abort', () => window.clearInterval(timer), { once: true })
 
   const run = async () => {
-    const played = await playStaticFile(session, `/audio/words/${slugify(word)}.mp3`, SLOW_RATE)
+    const src = await clipUrl('words', slugify(word))
+    if (signal.aborted) return
+    const played = src ? await playStaticFile(session, src, SLOW_RATE) : false
     if (!signal.aborted && !played) await speakChunks(session, [{ text: word, offset: 0 }], SLOW_RATE)
     if (signal.aborted) return
     window.clearInterval(timer)
@@ -277,9 +302,13 @@ export function playPassage(passageId: string, handlers: PassageHandlers = {}): 
   }
 
   const run = async () => {
-    const playedFile = await playStaticFile(session, `/audio/passages/${passage.id}.mp3`, PASSAGE_RATE, (ratio) =>
-      showWord(Math.min(total - 1, Math.floor(ratio * total))),
-    )
+    const src = await clipUrl('passages', passage.id)
+    if (signal.aborted) return
+    const playedFile = src
+      ? await playStaticFile(session, src, PASSAGE_RATE, (ratio) =>
+          showWord(Math.min(total - 1, Math.floor(ratio * total))),
+        )
+      : false
     if (signal.aborted) return
     if (playedFile) return finish()
 

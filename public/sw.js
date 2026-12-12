@@ -6,6 +6,8 @@ const SHELL_URLS = ['/', '/app', '/manifest.json', '/icons/icon-192.png', '/icon
 const PASSAGE_IMAGE_URLS = Array.from({ length: 9 }, (_, index) => `/illustrations/p0${index + 1}.png`)
 const CACHED_PATH_PREFIXES = ['/_next/static/', '/audio/']
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
+/** Lists which recorded clips exist; fetched network-first so new recordings show up. */
+const AUDIO_MANIFEST_PATH = '/audio/manifest.json'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -44,6 +46,11 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
+  if (isSameOrigin && url.pathname === AUDIO_MANIFEST_PATH) {
+    event.respondWith(networkFirstAsset(request))
+    return
+  }
+
   const isAppAsset =
     isSameOrigin && (SHELL_URLS.includes(url.pathname) || CACHED_PATH_PREFIXES.some((prefix) => url.pathname.startsWith(prefix)))
   const isFont = FONT_HOSTS.includes(url.hostname)
@@ -60,6 +67,17 @@ async function networkFirstPage(request) {
     return response
   } catch {
     return (await shell.match(request)) ?? (await shell.match('/app')) ?? Response.error()
+  }
+}
+
+async function networkFirstAsset(request) {
+  const assets = await caches.open(ASSET_CACHE)
+  try {
+    const response = await fetch(request)
+    if (response.ok) assets.put(request, response.clone()).catch(() => {})
+    return response
+  } catch {
+    return (await assets.match(request)) ?? Response.error()
   }
 }
 
