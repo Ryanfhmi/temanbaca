@@ -248,7 +248,7 @@ export function PracticeSheet({
                 id={titleId}
                 ref={wordRef}
                 tabIndex={-1}
-                className="text-center text-[2.5rem] font-semibold leading-tight tracking-[0.12em] focus:outline-none"
+                className="text-center text-display font-semibold tracking-[0.12em] focus:outline-none"
               >
                 {word.text}
               </h2>
@@ -301,7 +301,7 @@ export function PracticeSheet({
         aria-labelledby={`${titleId}-giliran`}
         className="flex flex-col items-center gap-4 border-t border-border pt-6"
       >
-        <h3 id={`${titleId}-giliran`} className="text-xl font-semibold">
+        <h3 id={`${titleId}-giliran`} className="text-lg font-semibold">
           Giliranmu
         </h3>
         {micUnavailable ? (

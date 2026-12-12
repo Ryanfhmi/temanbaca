@@ -21,7 +21,7 @@ export function ListeningCard() {
             />
           ))}
         </div>
-        <p className="text-xl font-semibold leading-relaxed">TemanBaca sedang mendengarkan bacaanmu…</p>
+        <p className="text-lg font-semibold leading-relaxed">TemanBaca sedang mendengarkan bacaanmu…</p>
       </CardContent>
     </Card>
   )

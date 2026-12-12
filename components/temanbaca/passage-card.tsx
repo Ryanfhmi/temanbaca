@@ -53,7 +53,7 @@ export function PassageCard({ passage, isNew, onSelect }: PassageCardProps) {
         />
       </span>
       <span className="flex flex-1 flex-col gap-2 p-6">
-        <span className="text-xl font-semibold leading-snug">{passage.title}</span>
+        <span className="text-lg font-semibold leading-snug">{passage.title}</span>
         <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             {levelLabel}

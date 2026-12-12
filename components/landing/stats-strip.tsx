@@ -13,7 +13,7 @@ export function StatsStrip({ copy }: StatsStripProps) {
         {copy.items.map((item, index) => (
           <li key={item.caption}>
             <Reveal delay={index * 0.06} className="flex flex-col gap-2">
-              <p className="text-[2.5rem] font-semibold leading-[3rem]">
+              <p className="text-display font-semibold">
                 <CountUp to={item.value} suffix={item.suffix} />
               </p>
               <p className="text-lg leading-relaxed text-muted-foreground">{item.caption}</p>

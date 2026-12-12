@@ -11,7 +11,7 @@ export function CtaBand({ copy }: CtaBandProps) {
     <section aria-labelledby="cta-heading" className="bg-primary text-primary-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-20 sm:px-8 md:flex-row md:items-center md:justify-between">
         <Reveal className="flex max-w-xl flex-col gap-4">
-          <h2 id="cta-heading" className="text-[2.5rem] font-semibold leading-[3rem]">
+          <h2 id="cta-heading" className="text-display font-semibold">
             {copy.title}
           </h2>
           <p className="text-lg leading-relaxed">{copy.body}</p>

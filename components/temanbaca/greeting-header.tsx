@@ -28,7 +28,7 @@ export function GreetingHeader({ onOpenSettings }: GreetingHeaderProps) {
             Aa
           </button>
         </div>
-        <h1 className="max-w-[22ch] text-balance text-3xl font-semibold leading-tight sm:text-4xl">
+        <h1 className="max-w-[22ch] text-balance text-3xl font-semibold leading-tight">
           Halo! Mau baca apa hari ini?
         </h1>
         <p className="max-w-[30ch] pr-20 text-lg leading-relaxed text-muted-foreground sm:pr-0">

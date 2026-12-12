@@ -37,7 +37,7 @@ export function Hero({ copy }: HeroProps) {
       <BlobField />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-8 md:grid-cols-2 md:py-24">
         <div className="flex flex-col items-start gap-8">
-          <h1 className="text-balance text-[2.5rem] font-semibold leading-[3rem]">{copy.title}</h1>
+          <h1 className="text-balance text-display font-semibold">{copy.title}</h1>
           <p className="max-w-[36ch] text-lg leading-relaxed text-muted-foreground">{copy.subtitle}</p>
           <div className="flex flex-col gap-4 sm:flex-row">
             <LinkButton href="/app">{copy.primary}</LinkButton>

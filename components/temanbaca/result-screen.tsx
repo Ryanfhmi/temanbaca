@@ -126,7 +126,7 @@ export function ResultScreen({
         {practiceWords.length > 0 && (
           <ul
             aria-label="Kata untuk dilatih"
-            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:px-8 [scrollbar-width:none]"
+            className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 [scrollbar-width:none]"
           >
             {practiceWords.map((word, order) => {
               const isDone = practicedIndexes.has(word.i)
@@ -140,7 +140,7 @@ export function ResultScreen({
                       isDone ? 'border-warm-border bg-secondary' : 'border-accent-soft bg-card'
                     }`}
                   >
-                    <span className="flex items-center justify-between text-sm font-semibold text-muted-foreground">
+                    <span className="flex items-center justify-between text-base font-semibold text-muted-foreground">
                       Kata {order + 1}
                       {isDone && <Check aria-hidden="true" className="size-5 text-accent" strokeWidth={3} />}
                     </span>

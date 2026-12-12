@@ -52,7 +52,7 @@ export function SessionSteps({ current, className = '' }: SessionStepsProps) {
                 )}
               </span>
               <span
-                className={`text-sm leading-tight ${
+                className={`text-base leading-tight ${
                   status === 'current' ? 'font-semibold text-foreground' : 'font-medium text-muted-foreground'
                 }`}
               >

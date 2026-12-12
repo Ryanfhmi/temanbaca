@@ -68,7 +68,7 @@ export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
           <span className="flex size-9 items-center justify-center rounded-full bg-card shadow-sm">
             <ArrowLeft className="size-4" />
           </span>
-          <span className="flex size-9 items-center justify-center rounded-full bg-card text-sm font-semibold shadow-sm">
+          <span className="flex size-9 items-center justify-center rounded-full bg-card text-base font-semibold shadow-sm">
             Aa
           </span>
         </div>
