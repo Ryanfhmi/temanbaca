@@ -23,7 +23,8 @@ const buttonVariants = cva(
       variant: {
         default: `${TACTILE_PRESS} border-primary border-b-primary-pressed bg-primary text-primary-foreground hover:brightness-[0.97]`,
         outline: `${FLAT_PRESS} border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50`,
-        secondary: `${TACTILE_PRESS} border-border bg-card text-foreground hover:bg-secondary aria-expanded:bg-secondary`,
+        // The bottom edge is translucent ink, so it tints with whichever reading background is behind it.
+        secondary: `${TACTILE_PRESS} border-border border-b-foreground/18 bg-card text-foreground hover:bg-secondary aria-expanded:bg-secondary`,
         ghost: `${FLAT_PRESS} hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50`,
         ink: `${FLAT_PRESS} bg-foreground text-background hover:brightness-110`,
       },
