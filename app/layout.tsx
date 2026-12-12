@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { PressState } from '@/components/press-state'
 import './globals.css'
@@ -48,7 +47,6 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         {children}
         <PressState />
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
