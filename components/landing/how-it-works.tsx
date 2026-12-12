@@ -10,7 +10,7 @@ export function HowItWorks({ copy }: HowItWorksProps) {
     <section
       id="cara-kerja"
       aria-labelledby="how-heading"
-      className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-10 px-5 py-20 sm:px-8"
+      className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-10 px-4 py-20 sm:px-8"
     >
       <Reveal>
         <h2 id="how-heading" className="text-2xl font-semibold">

@@ -143,8 +143,8 @@ export function ReadingScreen({
 
   return (
     <main className="min-h-dvh pb-72">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-5 pt-5 sm:px-8">
-        <header className="flex items-center justify-between gap-3">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pt-6 sm:px-8">
+        <header className="flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onBack}
@@ -153,7 +153,7 @@ export function ReadingScreen({
           >
             <ArrowLeft aria-hidden="true" className="size-6" />
           </button>
-          <p className="flex items-center gap-2 text-lg font-semibold">
+          <p className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-1 text-lg font-semibold">
             Membaca
             {demoMode && <Badge>Mode demo</Badge>}
           </p>
@@ -173,7 +173,7 @@ export function ReadingScreen({
           <ListeningCard />
         ) : (
           <Card as="article" className="sm:[--card-spacing:--spacing(8)]">
-            <CardContent className="flex flex-col gap-5">
+            <CardContent className="flex flex-col gap-6">
               <motion.img
                 layoutId={`passage-art-${passage.id}`}
                 src={passage.illustration}
@@ -195,7 +195,7 @@ export function ReadingScreen({
         </p>
 
         {!isListening && (
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {micUnavailable && (
               <MicrophoneNotice
                 status={microphone.status === 'denied' ? 'denied' : 'unsupported'}

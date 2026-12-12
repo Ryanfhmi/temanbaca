@@ -47,7 +47,7 @@ export function OnboardingSteps() {
             aria-expanded={!isCollapsed}
             aria-controls={contentId}
             onClick={toggle}
-            className={buttonClass('secondary', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
+            className={buttonClass('secondary', 'pill', 'text-base focus-visible:outline-offset-4')}
           >
             {isCollapsed ? 'Lihat' : 'Sembunyikan'}
           </button>
@@ -55,11 +55,11 @@ export function OnboardingSteps() {
       </CardHeader>
 
       <CardContent id={contentId} hidden={isCollapsed}>
-        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {STEPS.map((step, index) => {
             const Icon = step.icon
             return (
-              <li key={step.title} className="flex items-start gap-3 rounded-2xl bg-background p-4">
+              <li key={step.title} className="flex items-start gap-4 rounded-2xl bg-background p-4">
                 <span
                   aria-hidden="true"
                   className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"

@@ -21,7 +21,7 @@ export function LastReadCard({ passage, onResume }: LastReadCardProps) {
         <button
           type="button"
           onClick={() => onResume(passage)}
-          className={buttonClass('default', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
+          className={buttonClass('default', 'pill', 'text-base focus-visible:outline-offset-4')}
         >
           Lanjut baca
         </button>

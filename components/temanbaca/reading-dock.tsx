@@ -74,7 +74,7 @@ export function ReadingDock({
   return (
     <section
       aria-label="Dengar dan rekam"
-      className="fixed inset-x-3 bottom-3 z-10 mx-auto flex max-w-2xl flex-col gap-3 rounded-3xl border border-warm-border bg-card px-4 pb-4 pt-3 shadow-[0_12px_32px_rgba(31,41,51,0.14)] sm:inset-x-6 sm:bottom-6 sm:px-6"
+      className="fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-2xl flex-col gap-2 rounded-3xl border border-warm-border bg-card px-4 pb-4 pt-4 shadow-[0_12px_32px_rgba(31,41,51,0.14)] sm:inset-x-6 sm:bottom-6 sm:px-6"
     >
       <div
         role="progressbar"
@@ -90,14 +90,14 @@ export function ReadingDock({
         />
       </div>
 
-      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4">
         <div className="relative">
           {isHelpOpen && (
-            <div className="absolute bottom-full left-0 mb-3">
+            <div className="absolute bottom-full left-0 mb-4">
               <button
                 type="button"
                 onClick={askCilForHelp}
-                className={buttonClass('default', 'pill', 'px-5 shadow-md focus-visible:outline-offset-4')}
+                className={buttonClass('default', 'pill', 'shadow-md focus-visible:outline-offset-4')}
               >
                 Bantu aku
               </button>
@@ -120,7 +120,11 @@ export function ReadingDock({
               type="button"
               onClick={onPlay}
               disabled={isRecording}
-              className={buttonClass('secondary', 'pill', 'px-4 text-base focus-visible:outline-offset-4')}
+              className={buttonClass(
+                'secondary',
+                'pill',
+                'max-w-full px-4 text-base leading-tight whitespace-normal focus-visible:outline-offset-4',
+              )}
             >
               <SpeakerWaves playing={false} />
               Dengar contoh
@@ -130,7 +134,7 @@ export function ReadingDock({
               <button
                 type="button"
                 onClick={karaoke === 'playing' ? onPause : onResume}
-                className={buttonClass('secondary', 'pill', 'px-5 text-base focus-visible:outline-offset-4')}
+                className={buttonClass('secondary', 'pill', 'text-base focus-visible:outline-offset-4')}
               >
                 {karaoke === 'playing' ? (
                   <SpeakerWaves playing />
@@ -151,7 +155,7 @@ export function ReadingDock({
           )}
         </div>
 
-        <div className="flex flex-col items-center gap-1">
+        <div className="flex w-16 flex-col items-center gap-1 sm:w-20">
           <motion.button
             type="button"
             onClick={isRecording ? onStopRecording : onStartRecording}
@@ -183,7 +187,7 @@ export function ReadingDock({
         </div>
       </div>
 
-      <div className="flex min-h-6 items-center justify-center gap-3">
+      <div className="flex min-h-6 items-center justify-center gap-2">
         {isRecording && (
           <>
             <MicLevelBars level={level} />

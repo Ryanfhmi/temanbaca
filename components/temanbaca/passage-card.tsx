@@ -36,7 +36,7 @@ export function PassageCard({ passage, isNew, onSelect }: PassageCardProps) {
       type="button"
       onClick={() => onSelect(passage)}
       aria-label={`Baca ${passage.title}, tingkat ${levelLabel}, sekitar ${minutes} menit${isNew ? ', baru' : ''}`}
-      className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-warm-border bg-card text-left shadow-sm transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md focus-visible:outline-offset-4 motion-safe:hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:active:scale-100"
+      className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-warm-border bg-card text-left shadow-sm transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md focus-visible:outline-offset-4 motion-safe:hover:-translate-y-1 active:scale-[0.98] motion-reduce:active:scale-100"
     >
       {isNew && (
         <Badge aria-hidden="true" className="absolute left-4 top-4 z-10 shadow-soft">
@@ -52,9 +52,9 @@ export function PassageCard({ passage, isNew, onSelect }: PassageCardProps) {
           className="size-full object-cover object-center transition duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
         />
       </span>
-      <span className="flex flex-1 flex-col gap-2 p-5">
+      <span className="flex flex-1 flex-col gap-2 p-6">
         <span className="text-xl font-semibold leading-snug">{passage.title}</span>
-        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground">
+        <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             {levelLabel}
             <LevelDots level={passage.level} />

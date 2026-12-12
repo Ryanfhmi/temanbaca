@@ -62,8 +62,8 @@ export function ResultScreen({
 
   return (
     <main className="min-h-dvh pb-12">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-5 pt-5 sm:px-8">
-        <header className="flex items-center justify-between gap-3">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pt-6 sm:px-8">
+        <header className="flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onHome}
@@ -92,7 +92,7 @@ export function ResultScreen({
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-4 sm:flex-row">
               {practiceWords.length > 0 && (
                 <button
                   type="button"
@@ -126,7 +126,7 @@ export function ResultScreen({
         {practiceWords.length > 0 && (
           <ul
             aria-label="Kata untuk dilatih"
-            className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 [scrollbar-width:none]"
+            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:px-8 [scrollbar-width:none]"
           >
             {practiceWords.map((word, order) => {
               const isDone = practicedIndexes.has(word.i)
@@ -153,7 +153,7 @@ export function ResultScreen({
         )}
 
         <Card as="article" className="sm:[--card-spacing:--spacing(8)]">
-          <CardContent className="flex flex-col gap-5">
+          <CardContent className="flex flex-col gap-6">
             <motion.img
               layoutId={`passage-art-${passage.id}`}
               src={passage.illustration}

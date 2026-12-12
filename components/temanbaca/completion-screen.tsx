@@ -41,9 +41,9 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
   }, [passageId])
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-5 pb-12 pt-10 sm:px-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-12 pt-10 sm:px-8">
       <Card as="section" aria-labelledby="completion-heading" className="relative sm:[--card-spacing:--spacing(8)]">
-        <CardContent className="flex flex-col items-center gap-5 text-center">
+        <CardContent className="flex flex-col items-center gap-6 text-center">
           <Confetti />
           <Cil state="cheer" size={150} />
           <h1 id="completion-heading" className="text-3xl font-semibold leading-tight">
@@ -89,7 +89,7 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
         </CardContent>
       </Card>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-4 sm:flex-row">
         <button
           type="button"
           onClick={onRestart}

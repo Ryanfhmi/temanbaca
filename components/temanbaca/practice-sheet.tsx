@@ -220,7 +220,7 @@ export function PracticeSheet({
   return (
     <BottomSheet labelledBy={titleId} onClose={onClose}>
       <SessionSteps current="latih" />
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-4">
         <p className="text-base font-medium text-muted-foreground">Kartu latihan</p>
         <p className="text-base font-medium text-muted-foreground">
           Kata {order + 1} dari {total}
@@ -253,7 +253,7 @@ export function PracticeSheet({
                 {word.text}
               </h2>
               {burst && burst.wordIndex === word.i && (
-                <KataHidup key={burst.id} word={word.text} className="absolute -right-3 -top-9" />
+                <KataHidup key={burst.id} word={word.text} className="absolute -right-4 -top-10" />
               )}
             </div>
             {burst && burst.wordIndex === word.i && !reduceMotion && <StarBurst key={burst.id} />}
@@ -271,7 +271,7 @@ export function PracticeSheet({
                   type="button"
                   onClick={(event) => speakSyllable(event, syllable, index)}
                   aria-label={`Dengar suku kata ${syllable}`}
-                  className={`flex min-h-12 min-w-14 items-center justify-center gap-1.5 rounded-2xl px-4 text-2xl font-semibold transition focus-visible:outline-offset-4 ${
+                  className={`flex min-h-12 min-w-14 items-center justify-center gap-2 rounded-2xl px-4 text-2xl font-semibold transition focus-visible:outline-offset-4 ${
                     slowSyllable === index ? 'bg-primary text-primary-foreground' : 'bg-secondary hover:bg-muted'
                   }`}
                 >
@@ -299,7 +299,7 @@ export function PracticeSheet({
 
       <section
         aria-labelledby={`${titleId}-giliran`}
-        className="flex flex-col items-center gap-3 border-t border-border pt-6"
+        className="flex flex-col items-center gap-4 border-t border-border pt-6"
       >
         <h3 id={`${titleId}-giliran`} className="text-xl font-semibold">
           Giliranmu

@@ -15,7 +15,7 @@ const LANGUAGES: { value: Lang; label: string }[] = [
 export function LandingHeader({ copy, lang, onLanguageChange }: LandingHeaderProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:gap-4 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
         <a href="/" className="flex items-center gap-2 text-xl font-semibold focus-visible:outline-offset-4">
           <span aria-hidden="true" className="size-4 rounded-full bg-primary" />
           TemanBaca
@@ -33,7 +33,7 @@ export function LandingHeader({ copy, lang, onLanguageChange }: LandingHeaderPro
           </a>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-4">
           <div role="group" aria-label={copy.language} className="flex rounded-full bg-secondary p-1">
             {LANGUAGES.map((option) => {
               const isSelected = option.value === lang
@@ -43,7 +43,7 @@ export function LandingHeader({ copy, lang, onLanguageChange }: LandingHeaderPro
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => onLanguageChange(option.value)}
-                  className={`min-h-10 min-w-11 rounded-full px-3 text-base font-semibold transition focus-visible:outline-offset-4 ${
+                  className={`min-h-10 min-w-11 rounded-full px-4 text-base font-semibold transition focus-visible:outline-offset-4 ${
                     isSelected ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >

@@ -9,7 +9,7 @@ type StatsStripProps = {
 export function StatsStrip({ copy }: StatsStripProps) {
   return (
     <section aria-label={copy.label} className="border-y border-border bg-card">
-      <ul className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-3 sm:px-8">
+      <ul className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-3 sm:px-8">
         {copy.items.map((item, index) => (
           <li key={item.caption}>
             <Reveal delay={index * 0.06} className="flex flex-col gap-2">

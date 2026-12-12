@@ -17,7 +17,7 @@ export function GreetingHeader({ onOpenSettings }: GreetingHeaderProps) {
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-14 -left-8 size-32 rounded-[58%_42%_55%_45%/44%_56%_44%_56%] bg-leaf/50"
       />
-      <CardContent className="relative flex flex-col gap-3">
+      <CardContent className="relative flex flex-col gap-2">
         <div className="flex justify-end">
           <button
             type="button"

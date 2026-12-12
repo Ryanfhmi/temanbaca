@@ -62,9 +62,9 @@ export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
   }, [reduceMotion])
 
   return (
-    <div aria-hidden="true" className="w-full max-w-[18.5rem] rounded-[2.75rem] bg-foreground p-3 shadow-soft">
+    <div aria-hidden="true" className="w-full max-w-[18.5rem] rounded-[2.75rem] bg-foreground p-2 shadow-soft">
       <div className="relative aspect-[9/18] overflow-hidden rounded-[2.1rem] bg-background">
-        <div className="flex items-center justify-between px-5 pt-6">
+        <div className="flex items-center justify-between px-6 pt-6">
           <span className="flex size-9 items-center justify-center rounded-full bg-card shadow-sm">
             <ArrowLeft className="size-4" />
           </span>
@@ -73,9 +73,9 @@ export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
           </span>
         </div>
 
-        <div className="mx-4 mt-5 rounded-3xl bg-card p-5 shadow-sm">
+        <div className="mx-4 mt-4 rounded-3xl bg-card p-4 shadow-sm">
           <p className="text-lg font-semibold">Ayam di Kebun</p>
-          <p lang="id" className="mt-3 text-[26px] leading-[1.7] tracking-[0.12em] text-foreground">
+          <p lang="id" className="mt-2 text-[26px] leading-[1.7] tracking-[0.12em] text-foreground">
             {SENTENCE_BEFORE}
             <span className="relative inline-block">
               {UNDERLINED_WORD}
@@ -92,7 +92,7 @@ export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
         <motion.div
           ref={sheetRef}
           initial={{ y: reduceMotion ? '0%' : '100%' }}
-          className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-card px-5 pb-8 pt-4 shadow-soft"
+          className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-card px-6 pb-8 pt-4 shadow-soft"
         >
           <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-muted" />
           <p className="text-center text-2xl font-semibold">{SYLLABLES}</p>

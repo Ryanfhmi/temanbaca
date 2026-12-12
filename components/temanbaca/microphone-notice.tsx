@@ -9,7 +9,7 @@ type MicrophoneNoticeProps = {
 export function MicrophoneNotice({ status, onEnableDemo }: MicrophoneNoticeProps) {
   return (
     <Card size="sm" role="alert">
-      <CardContent className="flex flex-col gap-3 leading-relaxed">
+      <CardContent className="flex flex-col gap-4 leading-relaxed">
         {status === 'unsupported' ? (
           <p>Perangkat ini belum bisa merekam suara. Kamu tetap bisa membaca dan mendengar contoh.</p>
         ) : (
@@ -24,7 +24,7 @@ export function MicrophoneNotice({ status, onEnableDemo }: MicrophoneNoticeProps
           <button
             type="button"
             onClick={onEnableDemo}
-            className={buttonClass('secondary', 'pill', 'self-start px-5 text-base focus-visible:outline-offset-4')}
+            className={buttonClass('secondary', 'pill', 'self-start text-base focus-visible:outline-offset-4')}
           >
             Coba mode demo (tanpa mikrofon)
           </button>

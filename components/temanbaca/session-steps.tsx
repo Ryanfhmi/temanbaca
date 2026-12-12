@@ -26,18 +26,14 @@ export function SessionSteps({ current, className = '' }: SessionStepsProps) {
 
   return (
     <nav aria-label="Langkah latihan" className={className}>
-      <ol className="grid grid-cols-4 gap-1.5">
+      <ol className="grid grid-cols-4 gap-2">
         {STEPS.map((step, index) => {
           const status = index < currentIndex ? 'done' : index === currentIndex ? 'current' : 'upcoming'
           const filled = status !== 'upcoming'
           const opacity = status === 'done' ? DONE_OPACITY : 1
 
           return (
-            <li
-              key={step.id}
-              aria-current={status === 'current' ? 'step' : undefined}
-              className="flex flex-col gap-1"
-            >
+            <li key={step.id} aria-current={status === 'current' ? 'step' : undefined} className="flex flex-col gap-1">
               <span aria-hidden="true" className="relative h-2 overflow-hidden rounded-full bg-muted">
                 {reduceMotion ? (
                   <motion.span

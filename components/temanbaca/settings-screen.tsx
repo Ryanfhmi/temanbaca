@@ -34,8 +34,8 @@ export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChan
   }, [])
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-5 pb-12 pt-5 sm:px-8">
-      <header className="flex items-center gap-3">
+    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-12 pt-6 sm:px-8">
+      <header className="flex items-center gap-4">
         <button
           type="button"
           onClick={onBack}
@@ -56,7 +56,7 @@ export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChan
         <CardContent className="flex flex-col gap-4">
           <p
             lang="id"
-            className="max-w-[38ch] rounded-2xl p-5 text-left text-foreground transition-colors duration-300 motion-reduce:transition-none"
+            className="max-w-[38ch] rounded-2xl p-4 text-left text-foreground transition-colors duration-300 motion-reduce:transition-none"
             style={{ ...readingTextStyle(preferences), backgroundColor: preferences.background }}
           >
             {SAMPLE_TEXT}
@@ -105,7 +105,7 @@ export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChan
         </CardContent>
       </Card>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-4 sm:flex-row">
         <button
           type="button"
           onClick={onBack}

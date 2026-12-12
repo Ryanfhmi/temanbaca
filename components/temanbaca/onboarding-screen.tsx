@@ -19,29 +19,29 @@ export function OnboardingScreen({ initialPreferences, onDone, onSkip }: Onboard
   const [draft, setDraft] = useState(initialPreferences)
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-8 px-5 pb-12 pt-10 sm:px-8">
-      <header className="flex flex-col gap-3">
+    <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-8 px-4 pb-12 pt-10 sm:px-8">
+      <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold leading-tight">Atur tampilan</h1>
         <p className="text-lg leading-relaxed text-muted-foreground">
           Pilih warna dan ukuran huruf yang paling nyaman dibaca. Kamu bisa mengubahnya lagi lewat tombol Aa.
         </p>
       </header>
 
-      <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 text-lg font-semibold">Warna latar</legend>
+      <fieldset className="flex flex-col gap-4">
+        <legend className="mb-4 text-lg font-semibold">Warna latar</legend>
         <ToggleGroup
           aria-label="Warna latar"
           value={[draft.background]}
           onValueChange={(next) => {
             if (next[0]) setDraft({ ...draft, background: next[0] })
           }}
-          className="grid gap-3 sm:grid-cols-3"
+          className="grid gap-4 sm:grid-cols-3"
         >
           {BACKGROUND_OPTIONS.map((option) => (
             <ToggleGroupItem
               key={option.value}
               value={option.value}
-              className="h-auto flex-col items-stretch gap-3 rounded-3xl border-2 border-warm-border bg-card p-4 text-left whitespace-normal shadow-soft hover:border-foreground/40 hover:bg-card data-pressed:border-foreground data-pressed:bg-card data-pressed:text-foreground"
+              className="h-auto flex-col items-stretch gap-2 rounded-3xl border-2 border-warm-border bg-card p-4 text-left whitespace-normal shadow-soft hover:border-foreground/40 hover:bg-card data-pressed:border-foreground data-pressed:bg-card data-pressed:text-foreground"
             >
               <span
                 lang="id"
@@ -62,7 +62,7 @@ export function OnboardingScreen({ initialPreferences, onDone, onSkip }: Onboard
         </CardContent>
       </Card>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-4 sm:flex-row">
         <button
           type="button"
           onClick={() => onDone(draft)}

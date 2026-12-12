@@ -11,7 +11,7 @@ export function ListeningCard() {
   return (
     <Card as="section" role="status" aria-live="polite" className="min-h-80 justify-center">
       <CardContent className="flex flex-col items-center gap-8 text-center">
-        <div aria-hidden="true" className="flex h-12 items-end gap-3">
+        <div aria-hidden="true" className="flex h-12 items-end gap-2">
           {Array.from({ length: DOT_COUNT }, (_, index) => (
             <motion.span
               key={index}

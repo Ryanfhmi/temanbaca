@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 /* shadcn Badge (base-nova), rethemed: pill, 16px semibold text (the app's minimum size). */
 const badgeVariants = cva(
-  'group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-3 py-1 text-base leading-tight font-semibold whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-4',
+  'group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-4 py-1 text-base leading-tight font-semibold whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-4',
   {
     variants: {
       variant: {

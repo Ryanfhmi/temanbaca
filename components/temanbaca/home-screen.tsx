@@ -42,7 +42,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
   const lastReadPassage = passages?.find((passage) => passage.id === lastReadId)
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-6 px-5 pb-12 pt-6 sm:px-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-6 px-4 pb-12 pt-6 sm:px-8">
       <GreetingHeader onOpenSettings={onOpenSettings} />
 
       {lastReadPassage && <LastReadCard passage={lastReadPassage} onResume={onSelect} />}
@@ -57,14 +57,14 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
 
       <OnboardingSteps />
 
-      <section aria-labelledby="level-heading" className="flex flex-col gap-3">
+      <section aria-labelledby="level-heading" className="flex flex-col gap-4">
         <h2 id="level-heading" className="text-lg font-semibold">
           Pilih tingkat bacaan
         </h2>
         <LevelChips value={levelFilter} onChange={setLevelFilter} />
       </section>
 
-      <section aria-labelledby="passages-heading" aria-busy={isLoading} className="flex flex-col gap-3">
+      <section aria-labelledby="passages-heading" aria-busy={isLoading} className="flex flex-col gap-4">
         <h2 id="passages-heading" className="sr-only">
           Daftar bacaan
         </h2>

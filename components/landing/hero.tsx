@@ -35,18 +35,18 @@ export function Hero({ copy }: HeroProps) {
   return (
     <section className="paper-grain relative overflow-hidden bg-linear-to-b from-background to-primary/25 pb-12">
       <BlobField />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-8 md:grid-cols-2 md:py-24">
         <div className="flex flex-col items-start gap-8">
           <h1 className="text-balance text-[2.5rem] font-semibold leading-[3rem]">{copy.title}</h1>
           <p className="max-w-[36ch] text-lg leading-relaxed text-muted-foreground">{copy.subtitle}</p>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-4 sm:flex-row">
             <LinkButton href="/app">{copy.primary}</LinkButton>
             <LinkButton href="#cara-kerja" variant="secondary">
               {copy.secondary}
             </LinkButton>
           </div>
         </div>
-        <div className="flex items-end justify-center gap-3 md:justify-end">
+        <div className="flex items-end justify-center gap-4 md:justify-end">
           <PhoneMockup onPhaseChange={setCilState} />
           <Cil state={cilState} facing="left" size={112} className="mb-6 shrink-0 md:size-32" />
         </div>
