@@ -164,7 +164,10 @@ export function Cil({ state = 'idle', size = 120, facing = 'right', className }:
             <Leg x={31} fill={COAT} />
             <motion.g
               data-part="wave-leg"
-              animate={animated && isWaving ? { rotate: [0, -58, -38, -58, 0] } : { rotate: 0 }}
+              initial={{ rotate: 0 }}
+              animate={
+                isWaving ? (animated ? { rotate: [0, -58, -38, -58, 0] } : { rotate: -48 }) : { rotate: 0 }
+              }
               transition={
                 animated && isWaving ? { duration: 1.6, repeat: Infinity, repeatDelay: 1.4, ease: 'easeInOut' } : pose
               }
@@ -222,7 +225,7 @@ export function Cil({ state = 'idle', size = 120, facing = 'right', className }:
               cy={dot.y}
               r={dot.r}
               fill={INK}
-              initial={false}
+              initial={{ opacity: 0 }}
               animate={isThinking ? (animated ? { opacity: [0.25, 1, 0.25] } : { opacity: 1 }) : { opacity: 0 }}
               transition={
                 isThinking && animated ? { duration: 1.2, repeat: Infinity, delay: index * 0.2 } : { duration: 0.2 }
@@ -235,7 +238,7 @@ export function Cil({ state = 'idle', size = 120, facing = 'right', className }:
               <motion.path
                 d={STAR_PATH}
                 fill={SPARKLE}
-                initial={false}
+                initial={{ scale: 0, opacity: 0 }}
                 animate={
                   isCheering
                     ? animated
