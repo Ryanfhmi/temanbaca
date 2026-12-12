@@ -29,8 +29,7 @@ const buttonVariants = cva(
       },
       size: {
         pill: 'min-h-12 gap-2 rounded-full px-6 text-lg font-semibold pressed:mb-1 pressed:min-h-11',
-        'pill-lg':
-          'min-h-14 gap-2 rounded-full px-8 text-lg font-semibold pressed:mb-1 pressed:min-h-13',
+        'pill-lg': 'min-h-14 gap-2 rounded-full px-8 text-lg font-semibold pressed:mb-1 pressed:min-h-13',
         'icon-lg':
           "size-12 rounded-full p-0 text-lg font-semibold pressed:mb-1 pressed:h-11 [&_svg:not([class*='size-'])]:size-6",
       },
