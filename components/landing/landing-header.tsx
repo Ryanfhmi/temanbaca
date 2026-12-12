@@ -44,7 +44,7 @@ export function LandingHeader({ copy, lang, onLanguageChange }: LandingHeaderPro
                   aria-pressed={isSelected}
                   onClick={() => onLanguageChange(option.value)}
                   className={`min-h-10 min-w-11 rounded-full px-4 text-base font-semibold transition focus-visible:outline-offset-4 ${
-                    isSelected ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                    isSelected ? 'bg-card text-foreground shadow-soft' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   {option.label}

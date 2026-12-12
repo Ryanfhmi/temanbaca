@@ -65,15 +65,15 @@ export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
     <div aria-hidden="true" className="w-full max-w-[18.5rem] rounded-[2.75rem] bg-foreground p-2 shadow-soft">
       <div className="relative aspect-[9/18] overflow-hidden rounded-[2.1rem] bg-background">
         <div className="flex items-center justify-between px-6 pt-6">
-          <span className="flex size-9 items-center justify-center rounded-full bg-card shadow-sm">
+          <span className="flex size-9 items-center justify-center rounded-full bg-card shadow-soft">
             <ArrowLeft className="size-4" />
           </span>
-          <span className="flex size-9 items-center justify-center rounded-full bg-card text-base font-semibold shadow-sm">
+          <span className="flex size-9 items-center justify-center rounded-full bg-card text-base font-semibold shadow-soft">
             Aa
           </span>
         </div>
 
-        <div className="mx-4 mt-4 rounded-3xl bg-card p-4 shadow-sm">
+        <div className="mx-4 mt-4 rounded-3xl bg-card p-4 shadow-soft">
           <p className="text-lg font-semibold">Ayam di Kebun</p>
           <p lang="id" className="mt-2 text-[26px] leading-[1.7] tracking-[0.12em] text-foreground">
             {SENTENCE_BEFORE}

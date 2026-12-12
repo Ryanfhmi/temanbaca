@@ -50,7 +50,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
       <StickerShelf />
 
       {!isOnline && (
-        <p role="status" className="rounded-2xl bg-card p-4 text-base leading-relaxed shadow-sm">
+        <p role="status" className="rounded-2xl bg-card p-4 text-base leading-relaxed shadow-soft">
           Kamu sedang offline. Bacaan yang sudah dibuka tetap bisa dibaca.
         </p>
       )}
@@ -89,7 +89,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
             {Array.from({ length: SKELETON_COUNT }, (_, index) => (
               <li
                 key={index}
-                className="skeleton-shimmer h-64 rounded-3xl border border-warm-border shadow-sm motion-reduce:animate-none"
+                className="skeleton-shimmer h-64 rounded-3xl border border-warm-border shadow-soft motion-reduce:animate-none"
               />
             ))}
           </ul>

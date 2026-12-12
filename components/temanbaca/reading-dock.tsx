@@ -74,7 +74,7 @@ export function ReadingDock({
   return (
     <section
       aria-label="Dengar dan rekam"
-      className="fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-2xl flex-col gap-2 rounded-3xl border border-warm-border bg-card px-4 pb-4 pt-4 shadow-[0_12px_32px_rgba(31,41,51,0.14)] sm:inset-x-6 sm:bottom-6 sm:px-6"
+      className="fixed inset-x-4 bottom-4 z-10 mx-auto flex max-w-2xl flex-col gap-2 rounded-3xl border border-warm-border bg-card px-4 pb-4 pt-4 shadow-soft sm:inset-x-6 sm:bottom-6 sm:px-6"
     >
       <div
         role="progressbar"
@@ -97,7 +97,7 @@ export function ReadingDock({
               <button
                 type="button"
                 onClick={askCilForHelp}
-                className={buttonClass('default', 'pill', 'shadow-md focus-visible:outline-offset-4')}
+                className={buttonClass('default', 'pill', 'shadow-soft focus-visible:outline-offset-4')}
               >
                 Bantu aku
               </button>
@@ -162,7 +162,7 @@ export function ReadingDock({
             aria-label={isRecording ? 'Selesai baca' : 'Mulai baca'}
             animate={isRecording ? { scale: 1 } : { scale: [1, 1.04, 1] }}
             transition={isRecording ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition-[filter] hover:brightness-95 focus-visible:outline-offset-4 sm:size-20"
+            className="relative flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-soft transition-[filter] hover:brightness-95 focus-visible:outline-offset-4 sm:size-20"
           >
             {isRecording &&
               RIPPLE_DELAYS.map((delay) => (
