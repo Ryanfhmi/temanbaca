@@ -1,0 +1,201 @@
+# TemanBaca design direction
+
+TemanBaca is a reading-practice PWA for Indonesian children aged 7 to 12 with dyslexia. A child listens to a
+passage, reads it aloud, then practises the few words that need another try, with Cil the kancil beside them.
+Teachers and parents set it up and look over the child's shoulder.
+
+This file is the design direction: who we design for, how it should feel, and the rules that are not up for
+negotiation. The exact tokens and component specs live in [docs/design-system.md](docs/design-system.md); the
+values in the code (`app/globals.css`, `lib/reading-preferences.ts`, `lib/motion-tokens.ts`) are the source of
+truth. If this file and those disagree, raise it and fix one of them: do not pick silently.
+
+Reading this as: a calm reading-practice app for children with dyslexia (and a short landing page for their
+teachers and parents), in a warm picture-book style on cream paper.
+
+```
+Dial (app):     ENERGY 1 / RHYTHM 1 / MOTION 2
+Dial (landing): ENERGY 2 / RHYTHM 2 / MOTION 2
+```
+
+- **ENERGY 1 in the app**: the passage is the loudest thing on every reading screen. Warmth comes from Cil, the
+  yellow tactile buttons and the copy, never from decoration or motion near the text.
+- **RHYTHM 1 in the app**: every screen has the same shape (header, session steps, one main card, one primary
+  action), so a child never has to relearn where things are.
+- **MOTION 2**: motion explains a change of state (a sheet rising, a word being read aloud, a word practised).
+  It is calm and short, and it is never on or next to the passage, apart from the two exceptions below.
+- The landing page speaks to adults and may say hello a little louder (ENERGY 2), with sections that vary.
+
+## Non-negotiables (dyslexia rules)
+
+These follow the British Dyslexia Association style guide and our own testing. They win over any general
+design rule, including antislop (see [Conflicts with antislop](#conflicts-with-antislop)).
+
+1. **Colours.** Background cream `#FBF7EE`, text ink `#1F2933`, primary yellow `#FFC83D`. Blue `#2563EB` is
+   used **only** for words to practise: the practice underline, the check on a practised word and the border of
+   a practice word card. Nothing else is blue.
+2. **No red or green for right or wrong.** No red error states, no green ticks, no X marks, and no green at a
+   moment of success. A practised word gets a blue check; "not yet" is said in words.
+3. **No "wrong" language to the child.** The child never reads *salah*, *gagal*, *keliru*, *kurang tepat*,
+   *nilai* or *skor*. We say what to do next: *Hampir! Dengar sekali lagi*.
+4. **Reading text.** Lexend, 26px, line-height 1.7, letter-spacing 0.12em, left-aligned, ragged right. Never
+   justified, never italic, never all caps. The child may change the size (22 to 34px), the letter spacing
+   (0.12, 0.16 or 0.20em) and the background (Krem, Biru muda, Abu muda); line-height stays 1.7.
+5. **A word is never split mid-syllable.** The reading column must fit every word at every size the child can
+   choose. If a word cannot fit, it breaks only at a syllable boundary, with a visible hyphen.
+6. **Reduced motion everywhere.** Under `prefers-reduced-motion: reduce` every animation has a still version:
+   Cil shows a still pose per state, sheets appear without sliding, celebrations become a still image.
+7. **Nothing moves on or next to the passage** while it is on screen, except the karaoke pill that follows the
+   voice and the practice underline drawing in once. Screens that show a passage enter with a fade only.
+8. **Cil never covers reading text** or a practice word.
+
+## Colour
+
+```yaml
+background: "#FBF7EE"   # cream paper; less glare than white, BDA recommendation
+foreground: "#1F2933"   # soft ink, over 12:1 on every surface; avoids the glare of pure black on white
+card: "#FFFFFF"         # reading cards sit on the cream as crisp paper
+primary: "#FFC83D"      # sun yellow: one primary action per screen, selected chips, the karaoke pill
+primary-pressed: "#F2A900"
+practice: "#2563EB"     # practice words only (token: accent)
+practice-soft: "#BFD4F8" # practised-word underline and practice card border (token: accent-soft)
+muted-foreground: "#5B6472"  # secondary text, 5:1 or more on cards and reading backgrounds; never on yellow
+leaf: "#8BC34A"         # decorative blobs on calm surfaces only; never beside feedback or celebration
+```
+
+- One reason per colour: cream lowers glare, ink keeps contrast high without harshness, yellow is the single
+  "press here", blue means "practise this word" and nothing else.
+- The active palette is cream, ink and yellow. Blue is a reserved signal, not a decorative accent.
+- Status is always told in words first. Colour only repeats what the words already say.
+
+## Typography
+
+- **Lexend everywhere**, chosen for readers with dyslexia: open counters, a generous x-height, and spacing
+  designed for reading fluency. One family, no second display font.
+- Reading text: see non-negotiable 4. Practice word on its card: 40px, semibold, letter-spacing 0.12em.
+- UI text: 30px screen headings, 24px titles, 18px buttons and card titles, 16px body. Nothing below 16px.
+- At most two text sizes per card. Sentence case everywhere. No wide-tracked uppercase labels.
+- Lines stay short: reading text is capped at about 38 characters per line.
+
+## Layout and spacing
+
+- Mobile first: designed at 390 to 414px, checked at 360px, with real states for tablet and desktop.
+- One column in the app. Content width at most 672px (`max-w-2xl`) on reading screens.
+- 8px spacing scale; page margin 16px on phones, 32px from 640px up; card padding 24px (16px for compact cards).
+- Touch targets at least 48px (stricter than the usual 44px), with space between neighbouring targets.
+- Fixed bars (the reading dock) reserve their height and respect the device safe area.
+
+## Shape, depth and texture
+
+- Base radius 20px. Cards 36px, inner tiles 30px, pills for buttons, chips and badges. Rounded because it reads
+  as soft and safe to a child; the karaoke pill and practice word use a tighter 16px so they hug the word.
+- One shadow token (`shadow-soft`) for cards, the dock and floating bubbles. Everything else sits flat.
+- A faint paper grain and two soft blobs belong to the landing hero only. No blur, no glass, no grids.
+
+## Motion principles
+
+- **Purposeful**: every animation answers "what changed?" Pressing, a sheet opening, the voice reaching a word,
+  a word practised, Cil reacting. Decoration does not move.
+- **Calm**: ease-out, no bounce on anything a child is reading, nothing flashes, shakes or loops urgently.
+- **Short**: presses 120ms, UI transitions 150 to 400ms (`DURATION` in `lib/motion-tokens.ts`), a one-off
+  celebration at most 1.5s. A sequence (for example practised words arriving) finishes within 1.5s in total.
+- **Loops only while something real is happening**: audio playing, recording, the app preparing results. When
+  that stops, the motion stops. Anything else that would move for more than 5 seconds needs a pause control.
+- **Reduced motion**: see non-negotiable 6. `MotionConfig reducedMotion="user"` wraps both the app and the
+  landing page; components with their own timing also check `useReducedMotion()`.
+
+## Cil
+
+Cil is an original kancil (mouse-deer) from Indonesian folklore: a flat 2D, front-facing head-and-shoulders bust
+with tall leaf-shaped ears, big dark eyes and a cream muzzle. Cil is a reading buddy, not a teacher: Cil never
+judges, scores or hurries.
+
+| State | When | What the child sees |
+| --- | --- | --- |
+| `idle` | waiting, nothing happening | calm face; may blink and breathe, but holds still while a passage is on screen |
+| `listening` | the microphone is on | one ear perks up, eyes look down toward the mic |
+| `thinking` | the app is preparing results | eyes up and to the side, three dots |
+| `cheer` | a word is practised, a session is done | happy eyes, ears bounce once, sparkles, hooves rise briefly |
+| `encourage` | "not yet" moments | head tilts, brows up, gentle smile |
+| `wave` | greeting on the home screen | one hoof rises and waves twice |
+
+- Sizes: 40px in the reading dock, 96px on home and the practice sheet, 180px on the landing hero and completion.
+- Cil sits beside, above or in the dock. Every state and size is on the `/cil` page for review.
+
+## Voice and copy
+
+Child-facing copy is Bahasa Indonesia, warm, calm and encouraging, like a patient older sibling.
+
+- **Short sentences.** One idea per sentence, about ten words or fewer, at most two sentences per message.
+- **Say the next step**, not what went wrong: *Coba ucapkan lebih lama, ya.* rather than describing a failure.
+- **Same name for the same action** through the whole flow: *Dengar contoh*, *Mulai baca*, *Selesai baca*,
+  *Latih kata*, *Ucapkan katanya*, *Dengar pelan*. The visible label and the accessible name are the same words.
+- **Praise effort, not accuracy**: *Hebat!*, *Sudah pas!*, *Hampir! Dengar sekali lagi*. One exclamation mark
+  per message at most, and only for praise or a greeting.
+- **Touch words**: *Tekan* or *Ketuk*, not *Klik*.
+- **Honest**: the app never claims to have listened to or checked something it did not. Simulated results
+  carry a visible label (*Mode demo*).
+
+Teacher- and parent-facing copy (landing page, notes) uses *Anda*, plain facts and sourced numbers. TemanBaca
+is a practice companion, never described as a diagnosis tool. No buzzwords, no em dashes.
+
+## Components
+
+Built on shadcn/ui primitives (Base UI) in `components/ui/`, rethemed to these rules; screens live in
+`components/temanbaca/`.
+
+| Component | File | Direction |
+| --- | --- | --- |
+| Button | `components/ui/button.tsx` | Tactile pills with a 4px bottom edge that collapses on press. One yellow primary per screen; secondary is white; ghost only for dismiss. |
+| Card | `components/ui/card.tsx` | White paper on cream, 1px warm border, `shadow-soft`. One card layer per group, no card in a card. |
+| Toggle group (chips) | `components/ui/toggle-group.tsx` | 48px pills, selected = yellow. Level filter, letter spacing, background. |
+| Slider | `components/ui/slider.tsx` | Font size, 22 to 34px in steps of 2, 48px hit area. |
+| Switch | `components/ui/switch.tsx` | Mode demo only. |
+| Bottom sheet | `components/temanbaca/bottom-sheet.tsx` | Practice card. Focus stays inside; Escape, the backdrop and swiping down close it. |
+| Passage text | `components/temanbaca/passage-text.tsx` | The reading surface. Karaoke pill, blue practice underlines, nothing else moves. |
+| Reading dock | `components/temanbaca/reading-dock.tsx` | Fixed bottom bar: Cil, listen controls, the big record button. |
+| Session steps | `components/temanbaca/session-steps.tsx` | Dengar, Baca, Latih, Selesai, always in this order. |
+| Cil | `components/temanbaca/cil.tsx` | See [Cil](#cil). |
+| Icons | `lucide-react` | One stroke width (1.75px), always with a text label or an accessible name. Stars and sparkles only for celebration. No emoji. |
+
+Every interactive element: a native `button` or `a`, `cursor: pointer`, a visible focus outline (3px ink,
+offset 3px, on every reading background), and distinct hover, pressed and disabled states.
+
+## What we never do
+
+- Red or green to mean right or wrong, or green anywhere near a success moment.
+- Blue for anything other than a word to practise.
+- Words like *salah*, *gagal*, *keliru*, scores, grades, timers that pressure, or streaks that can be lost.
+- Justified, italic or all-caps reading text; reading text below 22px; line-height other than 1.7 in passages.
+- Split a word mid-syllable, or let a word run out of its card.
+- Motion on or next to the passage, apart from the karaoke pill and the practice underline.
+- Endless loops that are not tied to something really happening.
+- Cil covering text, or Cil judging the child.
+- A dark theme. Children choose between three light reading backgrounds instead.
+- Glassmorphism, backdrop blur, background grids, more than one shadow.
+- Claim a result the app did not compute, or a privacy promise the code does not keep.
+- Remove the focus outline without a stronger replacement.
+
+## Conflicts with antislop
+
+antislop is the filter we audit against ([docs/antislop-audit.md](docs/antislop-audit.md)). Where it and the
+dyslexia rules above disagree, the dyslexia rules win. Each conflict, and how we resolve it:
+
+1. **R-21 (build a light/dark toggle when there is no strong reason for a fixed theme).** We have a strong
+   reason: the cream background is a dyslexia requirement. There is no dark mode; the child picks one of three
+   light reading backgrounds.
+2. **Exclamation stacking (antislop-copywriting).** Encouraging praise for children uses exclamation marks
+   (*Hebat!*, *Sudah pas!*). We keep them, capped at one per message, only for praise and greetings.
+3. **R-39 (anything moving longer than 5 seconds needs a pause control) against Cil's idle state.** Cil may
+   blink and breathe on calm screens without a pause control; reduced motion is the off switch. On any screen
+   that shows a passage, Cil's idle holds still. *Owner decision, recorded here; confirm or change it.*
+4. **R-06 (wide letter-spacing as an AI typography tell).** Our reading text is tracked at 0.12em or more on
+   purpose: letter spacing is an accessibility setting for readers with dyslexia. It applies to sentence-case
+   reading text only, never to uppercase labels.
+5. **Liveliness toolkit (add energy, avoid a sterile result) against calm reading screens.** Reading screens
+   stay at ENERGY 1 by design. Identity comes from Cil, the tactile yellow buttons, the cream paper and the
+   blue practice underline, not from motion or decoration near the text.
+6. **R-04 (Star and Sparkle as generic AI icons).** We use stars and sparkles as the celebration mark because
+   we do not use scores. They appear only when a word is practised or a session ends, never as feature icons or
+   ratings.
+7. **R-29 (2 to 3 core colours plus 1 accent).** Practice blue sits outside that budget: it is a reserved
+   signal with one meaning, not an accent.

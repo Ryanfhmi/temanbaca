@@ -1,0 +1,390 @@
+# antislop audit: TemanBaca app and landing page
+
+- **Date:** 2026-12-14
+- **Mode:** antislop `after` (audit only, nothing changed). Rules: antislop 4.1.1 core plus the ui, copywriting,
+  human, layoutmobile and code skills, measured against [DESIGN.md](../DESIGN.md).
+- **Scope:** everything a person sees or uses: `app/`, `components/`, `lib/` (copy, API mock, tokens),
+  `app/globals.css`, `public/sw.js`, and `docs/design-system.md` as the token spec.
+- **File location:** saved here at the owner's request, instead of antislop's default
+  `anti-slop/audit-001-2026-12-14.md`.
+
+## How this was checked
+
+- Every component and screen file was read. Contrast was computed with the antislop contrast checker, not
+  estimated.
+- Findings 16, 18, 19 and 24 were confirmed in a running app (`pnpm dev`, Chromium at 360 x 780): computed
+  styles after keyboard Tab, and measured word and card widths.
+- Everything else is from reading the code. Findings 26 and 27 are by calculation and need a check on a real
+  device or width. A full click-through of every control (R-35) was **not** done for this audit.
+
+## Severity
+
+| Severity | Meaning |
+| --- | --- |
+| **HIGH** | Breaks a DESIGN.md non-negotiable or an antislop Hard Gate rule. |
+| **MEDIUM** | Breaks a DESIGN.md principle or an antislop Purpose-Gate rule, or a Hard Gate case that something else on screen already covers. |
+| **LOW** | Consistency, polish, or an antislop Quality Lock. |
+
+## Top 10
+
+Ranked by how much each one affects a child using the app.
+
+| # | Finding | Severity |
+| --- | --- | --- |
+| 30 | Results are a mock but are shown as if the child's reading was checked | HIGH |
+| 24 | Long words run out of the reading card on a 360px phone | HIGH |
+| 16 | Chips (level, letter spacing, background) show no focus at all | HIGH |
+| 17 | The Mode demo switch shows no focus | HIGH |
+| 18 | Button focus is a faint ring (3:1 or less), not the 3px ink outline | HIGH |
+| 1 | The record button pulses forever right under the passage | HIGH |
+| 2 | Cil breathes and blinks in the reading dock while the child reads | HIGH |
+| 3 | Green confetti at the moment of success | HIGH |
+| 31 | Lexend comes from Google Fonts by CSS `@import` | HIGH |
+| 20 | The record button says "Berhenti" but is named "Selesai baca" | HIGH |
+
+## Findings
+
+### UI
+
+**1. The record button pulses forever under the passage.** HIGH
+- File: `components/temanbaca/reading-dock.tsx:163-164`
+- Rule: DESIGN.md non-negotiable 7, motion principles ("loops only while something real is happening"); R-19, R-39.
+- Why: while the child reads, the idle mic button scales 1 to 1.04 every 2 seconds without end, in the dock right
+  below the passage. That is peripheral motion during reading, with no pause control.
+- Fix: keep the button still when idle. Draw attention once (a single pulse when the screen opens), or not at
+  all; the ripples while recording are fine because they mark a real state.
+
+**2. Cil breathes and blinks in the reading dock while the passage is on screen.** HIGH
+- Files: `components/temanbaca/cil.tsx:153,172-173`, used from `components/temanbaca/reading-dock.tsx:113`
+- Rule: DESIGN.md non-negotiable 7 and the Cil table ("holds still while a passage is on screen"); R-39.
+- Why: `idle` loops a 3.2s breathing scale and a blink every 4 to 6 seconds forever, next to the text.
+- Fix: add a `still` prop (or a `calm` idle) to `Cil` and use it in the reading dock and on the result screen.
+  Keep breathing and blinking for home and the landing page.
+
+**3. Green confetti at the moment of success.** HIGH
+- File: `components/temanbaca/confetti.tsx:34`
+- Rule: DESIGN.md non-negotiable 2 (no green near a success moment); `docs/design-system.md` says leaf is
+  "decorative blobs only, never feedback".
+- Why: half the confetti pieces are `bg-leaf` (#8BC34A) and fire exactly when the child finishes. Green at that
+  moment reads as "green means right".
+- Fix: use primary yellow, Cil's coat (#C8875A) or practice-soft for the round pieces.
+
+**4. Reading and result screens slide in, and the illustration flies above the passage.** MEDIUM
+- Files: `components/temanbaca/app.tsx:139-145`, `components/temanbaca/reading-screen.tsx:177`,
+  `components/temanbaca/result-screen.tsx:161`
+- Rule: DESIGN.md non-negotiable 7 ("screens that show a passage enter with a fade only"); R-19.
+- Why: every page enters with `y: 12` plus a fade, which moves the passage text itself, and the passage
+  illustration uses a shared `layoutId` that flies from the home card into place above the text. Both are short
+  (about 250ms) and are skipped under reduced motion, so this is MEDIUM, but it breaks the written rule.
+- Fix: fade only (no `y`) for the reading, result and completion screens. Drop the `layoutId` on the reading and
+  result illustrations, or keep it only on home.
+
+**5. The landing hero moves forever without a pause control.** HIGH
+- Files: `components/landing/hero.tsx:18-27`, `components/landing/phone-mockup.tsx:41-59`
+- Rule: R-39 (anything moving longer than 5 seconds has a pause control), R-19.
+- Why: two blobs drift on 20s and 24s loops, and the phone mockup replays its practice demo about every 6
+  seconds, switching Cil's state each time. Reduced motion stops it, but nobody else can.
+- Fix: keep the blobs still. Play the mockup cycle once or twice, then stop on the finished frame with a
+  *Putar lagi* button.
+
+**6. The landing header uses a backdrop blur.** MEDIUM
+- File: `components/landing/landing-header.tsx:17`
+- Rule: DESIGN.md "Shape, depth and texture" and `docs/design-system.md` ("Don't use glassmorphism, backdrop
+  blurs"); R-10.
+- Why: `bg-background/90 backdrop-blur` is the one glass surface in the product, against our own direction.
+- Fix: a solid `bg-background` header with the existing bottom border.
+
+**7. The privacy badge is a check on a green circle.** MEDIUM
+- File: `components/landing/privacy-section.tsx:17`
+- Rule: DESIGN.md "What we never do" (green ticks); R-31.
+- Why: `ShieldCheck` on `bg-leaf` looks like the green tick we ban, even on the adults' page.
+- Fix: put the icon on `bg-primary` or `bg-secondary`.
+
+**8. The completion chips take up to about 2.7 seconds to arrive.** MEDIUM
+- File: `components/temanbaca/completion-screen.tsx:60-62`
+- Rule: DESIGN.md motion principles (a sequence finishes within 1.5s); R-19.
+- Why: each practised word flies in from an orbit for 0.9s after a 0.4s delay plus 0.15s per word. With ten
+  words the last one lands at about 2.65s, and the buttons below wait under moving content.
+- Fix: cap the stagger so the whole set lands within 1.5s (for example 0.05s per word, 0.5s each), or fade in.
+
+**9. The level filter has no empty state.** LOW
+- File: `components/temanbaca/home-screen.tsx:98-111`
+- Rule: R-27.
+- Why: if a level has no passages, the list is just blank. The mock data has passages at every level today,
+  but real content may not.
+- Fix: when `visiblePassages` is empty, show one line and a way back: *Belum ada bacaan di tingkat ini.* with a
+  *Lihat semua* chip.
+
+### Copy
+
+**10. An em dash in the Indonesian hero subtitle.** HIGH
+- File: `lib/landing-copy.ts:19`
+- Rule: R-02.
+- Why: the subtitle joins *latih kata yang sulit* and *dalam bahasa Indonesia* with an em dash (U+2014). The
+  English version already uses a comma.
+- Fix: *Dengarkan, baca, lalu latih kata yang sulit, dalam bahasa Indonesia.*
+
+**11. The waiting screen says the app is still listening after the child has stopped.** LOW
+- File: `components/temanbaca/listening-card.tsx:24`
+- Rule: DESIGN.md voice ("honest"); R-38.
+- Why: *TemanBaca sedang mendengarkan bacaanmu…* shows after recording ends, while results are prepared. Cil,
+  who has a `thinking` state for exactly this moment, is missing.
+- Fix: show Cil `thinking` with *Sebentar, Cil menyiapkan kata latihanmu.*
+
+**12. The privacy promises will stop being true once audio goes to the server.** MEDIUM
+- Files: `lib/landing-copy.ts:93,159,193`, `components/temanbaca/onboarding-steps.tsx:84`
+- Rule: R-36, C-5; DESIGN.md "What we never do" (a privacy promise the code does not keep).
+- Why: *Rekaman hanya dipakai untuk latihan di layarmu* and *Read it out loud while your voice stays on your
+  device* are true today only because the analysis is a mock (finding 30). When `POST /analyze` uploads the
+  recording, they become false.
+- Fix: rewrite them in the same change that wires the real API, to say what will be true then (for example:
+  the recording is sent once for checking, not stored, and deleted right after).
+
+**13. The microphone help says "Klik" and packs three steps into one sentence.** LOW
+- File: `components/temanbaca/microphone-notice.tsx:19`
+- Rule: DESIGN.md voice (short sentences, touch words).
+- Fix: *Ketuk ikon gembok di atas. Pilih Mikrofon, lalu Izinkan. Setelah itu, tekan Mulai baca lagi.*
+
+**14. Team placeholders on the public landing page.** LOW
+- File: `lib/landing-copy.ts:102,202`
+- Rule: R-23, R-38 (an honest placeholder is allowed, but must not ship).
+- Fix: fill in the real names before the landing page is shared.
+
+**15. An em dash in the design-system title.** LOW
+- File: `docs/design-system.md:2`
+- Rule: R-02.
+- Fix: *TemanBaca: Calm Dyslexia Reading System*.
+
+### Accessibility
+
+**16. Chips show no focus at all.** HIGH
+- File: `components/ui/toggle.tsx:13` (used by `level-chips.tsx`, `option-group.tsx`, `onboarding-screen.tsx`)
+- Rule: R-32.
+- Why: the chip classes include `outline-none`. In Tailwind 4.3.3 that compiles to `outline-style: none` in the
+  utilities layer, which beats the 3px ink outline in `@layer base`, and nothing replaces it.
+- Evidence: Tab onto the *Semua* chip on home gives `outline-style: none`, `box-shadow: none`, with
+  `:focus-visible` true.
+- Fix: remove `outline-none` (and the unused `focus-visible:outline-offset-4`) from `toggleVariants`, so the
+  global outline shows.
+
+**17. The Mode demo switch shows no focus.** HIGH
+- File: `components/ui/switch.tsx:16`
+- Rule: R-32.
+- Why: same `outline-none` with no replacement (by code inspection; same classes as finding 16).
+- Fix: remove `outline-none`.
+
+**18. Button focus is a faint ring, not the documented 3px ink outline.** HIGH
+- File: `components/ui/button.tsx:20`
+- Rule: R-32, non-text contrast; DESIGN.md components ("3px ink, on every reading background").
+- Why: the base classes `outline-none focus-visible:ring-3 focus-visible:ring-ring/50` replace the outline with
+  ink at 50% opacity: 3.06:1 on white, 3.01:1 on cream and 2.96:1 on Abu muda, which fails 3:1. The
+  `focus-visible:outline-offset-4` class on about 40 buttons across the app has no effect.
+- Evidence: Tab onto *Lihat* gives `outline-style: none` and a 3px box-shadow ring in `oklab(... / 0.5)`.
+- Fix: drop `outline-none` and the `ring-3 ring-ring/50` pair from `buttonVariants`, and let the global 3px ink
+  outline (offset 3 to 4px) do the job everywhere.
+
+**19. No pointer cursor anywhere.** HIGH
+- File: `app/globals.css:65-79` (base layer)
+- Rule: R-39.
+- Why: Tailwind 4's preflight sets buttons to `cursor: default` and the codebase never sets `cursor: pointer`.
+- Evidence: computed `cursor: default` on the *Aa* button and on a level chip.
+- Fix: one base rule for enabled `button`, `[role="button"]`, `a[href]`, `summary`, `label[for]`, slider thumbs
+  and switches, plus `cursor: not-allowed` for disabled controls. Disabled buttons also use
+  `pointer-events-none`, which hides that cursor, so drop it in favour of the `disabled` attribute.
+
+**20. The record button says "Berhenti" but its name is "Selesai baca".** HIGH
+- File: `components/temanbaca/reading-dock.tsx:162,186`
+- Rule: R-39 (the accessible name matches the visible word); DESIGN.md voice (same name for the same action).
+- Why: while recording, the label under the button reads *Berhenti* and the `aria-label` reads *Selesai baca*.
+  Voice-control users saying what they see miss, and the flow's own action name is *Selesai baca*.
+- Fix: show *Selesai baca* under the button while recording.
+
+**21. The practice-word dots mark the current word by colour only.** MEDIUM
+- File: `components/temanbaca/practice-sheet.tsx:360-363`
+- Rule: R-39 (states never by colour alone), non-text contrast.
+- Why: the current dot is ink and the others are `bg-muted`, which is 1.21:1 on the white sheet, so the other
+  dots are close to invisible. The text *Kata 2 dari 3* above already says where the child is, so this is MEDIUM.
+- Fix: make the current dot a wider pill, and give the other dots an ink outline.
+
+**22. The "Bantu aku" bubble does not close with Escape and does not take focus.** LOW
+- File: `components/temanbaca/reading-dock.tsx:95-115`
+- Rule: R-32.
+- Fix: close on Escape and on a tap outside, and move focus to *Bantu aku* when it opens.
+
+**23. `/app` has the same `<title>` as the landing page.** LOW
+- Files: `app/layout.tsx:6`, `app/app/page.tsx`
+- Rule: R-39 (unique title).
+- Fix: export `metadata` from `app/app/page.tsx` with its own title, for example *Latihan membaca, TemanBaca*.
+
+### Mobile layout
+
+**24. Long words run out of the reading card on a 360px phone.** HIGH
+- Files: `components/temanbaca/passage-text.tsx:53`, `lib/reading-preferences.ts`
+- Rule: R-03; DESIGN.md non-negotiable 5.
+- Why: at the default 26px and 0.12em, *mengembalikannya* (passage *Perpustakaan Desa*) is 300px wide, and the
+  paragraph is 263px. The word runs 12px past the card's edge. At 34px and 0.20em it is 436px, wider than the
+  screen.
+- Evidence: measured in Chromium at 360 x 780: word right edge 341px, card right edge 329px.
+- Fix: below about 400px, use the compact card padding (16px) on reading cards. For a word that still does not
+  fit, insert soft hyphens at syllable boundaries (the API already returns `syllables`), so it breaks as
+  *mengemba-likannya*, never mid-syllable. Test every passage at 22 to 34px and all three spacings.
+
+**25. The landing language toggle is 40px tall.** HIGH
+- File: `components/landing/landing-header.tsx:46`
+- Rule: R-03 (44px minimum); DESIGN.md (48px).
+- Fix: `min-h-12` on the ID and EN buttons.
+
+**26. The reading dock ignores the safe area.** MEDIUM
+- File: `components/temanbaca/reading-dock.tsx:77`
+- Rule: R-03 (fixed bars respect safe areas).
+- Why: the dock sits `bottom-4` with no `env(safe-area-inset-bottom)`. In the installed iOS app the home
+  indicator overlaps its hint line. The practice sheet already handles this. By code inspection, not seen on a
+  device.
+- Fix: `bottom-[max(1rem,env(safe-area-inset-bottom))]`, and grow the page's bottom padding by the same amount.
+
+**27. The onboarding background cards go three-up at 640px with large text.** MEDIUM
+- File: `components/temanbaca/onboarding-screen.tsx:38`
+- Rule: R-03 (two-state layout).
+- Why: from 640px, three preview cards share 672px, about 170px each, and each renders the preview sentence at
+  the chosen size (up to 34px at 0.12em). Words like *membaca* are then wider than the card. By calculation;
+  check at 640 to 760px.
+- Fix: one column below `md`, three from `md` up, or stack the previews vertically.
+
+**28. The landing navigation disappears on phones.** LOW
+- File: `components/landing/landing-header.tsx:24,55`
+- Rule: R-03 (mobile navigation).
+- Why: below 768px the section links are hidden with no menu, and below 640px *Coba sekarang* is hidden too. The
+  page is short and the hero has the main call to action, so this is LOW.
+- Fix: keep *Coba sekarang* visible at every width, as a smaller pill.
+
+**29. Horizontal strips hide their scrollbar and give no hint of more.** LOW
+- Files: `components/temanbaca/result-screen.tsx:133`, `components/temanbaca/sticker-shelf.tsx:25`
+- Rule: R-03, C-4.
+- Fix: let the next card peek in by 24px or more at every width, or wrap the cards on wide screens.
+
+### Code
+
+**30. Results are a mock but are shown as if the child's reading was checked.** HIGH
+- Files: `lib/api.ts:93-123`, `components/temanbaca/result-screen.tsx:28-32`,
+  `components/temanbaca/practice-sheet.tsx:47-51,111-114`
+- Rule: R-38, R-26 (placebo), C-5; DESIGN.md voice ("honest").
+- Why: `analyzePassage` never receives the recording: it always marks the passage's three longest words.
+  `practiceWord` passes every word on the second try, and re-recording a practised word always shows
+  *Sudah pas!*. The screens still say *Bagus! Ada 3 kata untuk dilatih* and *Sebentar, kami cek dulu*, with a
+  label only in Mode demo. A teacher or a child sees an invented result as a real one.
+- Fix: until the ML endpoint is wired, show a visible *Contoh hasil* (or *Mode demo*) badge on the result screen
+  and the practice sheet in every mode. Then replace the mock bodies in `lib/api.ts` with the real calls, sending
+  the recording.
+
+**31. Lexend comes from Google Fonts by CSS `@import`.** HIGH
+- File: `app/globals.css:1`
+- Rule: R-40 (no render-blocking third party); DESIGN.md non-negotiable 4.
+- Why: the `@import` blocks rendering on a third-party server and puts the reading typeface on someone else's
+  uptime. Offline, the app depends on the service worker having cached Google's files (`public/sw.js`). If they
+  are missing, passages render in `system-ui`.
+- Fix: load Lexend with `next/font/google` in `app/layout.tsx` (self-hosted at build time) and point
+  `--font-sans` at its CSS variable.
+
+**32. The footer GitHub link goes nowhere.** HIGH
+- File: `components/landing/landing-footer.tsx:16-17`
+- Rule: R-26, R-24.
+- Why: `href="#"` with only a code comment; nothing tells a visitor the link is not ready.
+- Fix: put in the repository URL, or remove the link until there is one.
+
+**33. Template leftovers in metadata.** LOW
+- Files: `app/layout.tsx:9` (`generator: 'v0.app'`), `package.json:2` (`"name": "my-project"`)
+- Rule: C-1.
+- Fix: remove `generator`, and name the package `temanbaca`.
+
+**34. Dead dark-mode and error classes in the primitives.** LOW
+- File: `components/ui/button.tsx:20` (also the `dark:` variants in `outline` and `ghost`)
+- Rule: C-1; DESIGN.md (no dark theme, no error red).
+- Why: `aria-invalid:border-destructive`, `ring-destructive` and `dark:*` classes come from the shadcn template.
+  There is no dark theme and no `destructive` token, and *destructive* is a red error pattern we do not use.
+- Fix: delete them.
+
+**35. Two stacked comments, the first one stale.** LOW
+- File: `app/globals.css:138-139`
+- Rule: antislop-code (comments that add nothing).
+- Why: *Haptic-like press feedback for buttons...* sits above the `.press-3d` rule it no longer describes; the
+  second comment is the accurate one.
+- Fix: delete line 138.
+
+## Delivery Gate
+
+A full report, as antislop requires for a full `after` audit. FAIL lines point to findings.
+
+### Block 1: Hard Gate
+
+| Rule | Result | Evidence |
+| --- | --- | --- |
+| R-02 em dash | FAIL | 10, 15 |
+| R-03 mobile | FAIL | 24, 25 (also 26, 27) |
+| R-17 numbers | PASS | The three landing stats each link to a source (`lib/landing-copy.ts:29-46`) |
+| R-18 testimonials | PASS | None on the page |
+| R-23 assets | PASS | Cil, the logo dot and the illustrations are owner-made; team names are marked placeholders (14) |
+| R-24 navigation | FAIL | 32 |
+| R-25 text contrast | PASS | Ink 9.54:1 on yellow; muted text 5.98:1 on white, 5.59:1 on cream, 5.17 to 5.25:1 on the secondary surface and the other reading backgrounds, 5.07:1 on the bottom of the hero wash |
+| R-26 interactive | FAIL | 30, 32 |
+| R-27 states | FAIL (minor) | Home has loading and error states; no empty state for a level (9) |
+| R-28 FAQ | PASS | No FAQ |
+| R-32 keyboard | FAIL | 16, 17, 18 |
+| R-33 patch scripts | PASS | None |
+| R-34 themes | PASS | Light only, by direction |
+| R-35 verified | PARTIAL | App run; four findings measured in the browser; no full click-through |
+| R-36 claims | FAIL (pending) | 12 becomes false when the API uploads audio |
+| R-37 direction | PASS | DESIGN.md and `docs/design-system.md` |
+| R-38 real content | FAIL | 30 |
+| R-39 semantics | FAIL | 5, 19, 20 |
+| R-40 performance | FAIL | 31 |
+
+### Block 2: Purpose-Gate
+
+| Rule | Result | Evidence |
+| --- | --- | --- |
+| R-01 gradients | PASS | One soft cream-to-yellow wash on the landing hero only |
+| R-04 icons | PASS | Lucide with one stroke width, always labelled; stars only for celebration (DESIGN.md conflict 6) |
+| R-06 typography | PASS | Lexend for dyslexia; wide tracking only on reading text (DESIGN.md conflict 4) |
+| R-07 background | PASS | Paper grain only on the landing hero, as the picture-book motif |
+| R-08 arrows | PASS | Arrows only on back buttons, where they mean "back" |
+| R-09 badges | PASS | *Baru* and *Mode demo* mark real states |
+| R-10 glass | FAIL | 6 (within antislop's dose cap, but against our direction) |
+| R-12 shadow | PASS | One token, cards and floating elements only |
+| R-13 glow | PASS | None |
+| R-14 cards | PASS | Passage cards are content items, not feature cards |
+| R-19 animation | FAIL | 1, 2, 4, 5, 8 |
+| R-22 illustrations | PASS | Owner-made, one per passage |
+
+### Block 3: Liveliness
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Dials declared | PASS | DESIGN.md: app 1 / 1 / 2, landing 2 / 2 / 2 |
+| Output matches dials | FAIL | Endless loops (1, 2, 5) go beyond MOTION 2 as DESIGN.md defines it |
+| Focal point per screen | PASS | The passage on reading screens; one yellow primary elsewhere |
+| Whitespace is structure | PASS | 8px scale, 24 to 32px between groups |
+| One deliberate accent | PASS | Yellow for the one action; blue reserved for practice words |
+| Identity motif | PASS | Cil, the blue practice underline, cream paper, tactile yellow press |
+| Design Read declared | PASS | DESIGN.md opening |
+
+### Block 4: Craftsmanship and Quality Locks
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| C-1 intentionality | FAIL (minor) | 33, 34 |
+| C-2 functional | FAIL | 30, 32 |
+| C-3 content-driven | PASS | Landing sections each answer a real question; *Cara kerja* is the app's real three-step flow |
+| C-4 resilience | FAIL | 16 to 18, 24 |
+| C-5 evidence | FAIL | 30, pending 12 |
+| R-05 layout | PASS | No template shapes; the three steps are the product's real flow |
+| R-11 radius | PASS | Radius scale; pills for controls only |
+| R-15 CTA | PASS | *Coba sekarang*, *Mulai latihan pertama*, *Lihat cara kerja* name the action |
+| R-16 buzzwords | PASS | None |
+| R-20 identity | PASS | Swap the name and Cil, the practice underline and the cream page still identify it |
+| R-21 dark mode | PASS | Fixed light theme for a stated reason (DESIGN.md conflict 1) |
+| R-29 palette | PASS | Cream, ink, yellow; blue is a reserved signal (DESIGN.md conflict 7) |
+| R-30 clone | PASS | Not modelled on another product |
+| R-31 reasons | PASS | Written in DESIGN.md |
+
+**Gate result: FAIL.** 35 findings: 15 HIGH, 8 MEDIUM and 12 LOW. In `after` mode nothing has been changed: pick the
+numbers to fix, and only those will be touched.
