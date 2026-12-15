@@ -135,7 +135,7 @@ export function ResultScreen({
         {practiceWords.length > 0 && (
           <ul
             aria-label="Kata untuk dilatih"
-            className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 [scrollbar-width:none]"
+            className="-mx-4 -mt-2 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 py-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 [scrollbar-width:none]"
           >
             {practiceWords.map((word, order) => {
               const isDone = practicedIndexes.has(word.i)

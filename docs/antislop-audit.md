@@ -429,15 +429,15 @@ This is the result before any fix. A full report, as antislop requires for a ful
 ## Re-audit, 2026-12-15
 
 The owner approved findings 1, 2, 3, 5, 10, 16, 17, 18, 19, 20, 24, 25, 31 and 32, a motion setting, a still Cil
-while reading, and a *Mode demo* label. Only those were changed. Line numbers in the findings above are from before
+while reading, and a *Mode demo* label, and then the two new findings 36 and 37. Only those were changed. Line numbers in the findings above are from before
 the fixes.
 
 | | HIGH | MEDIUM | LOW | Total |
 | --- | --- | --- | --- | --- |
-| Fixed | 14 | 0 | 0 | 14 |
+| Fixed, first audit | 14 | 0 | 0 | 14 |
 | Deferred to build week (30) | 1 | 0 | 0 | 1 |
 | Open from the first audit | 0 | 8 | 12 | 20 |
-| New (36, 37) | 0 | 1 | 1 | 2 |
+| New, fixed (36, 37) | 0 | 1 | 1 | 2 |
 
 ### How this was checked
 
@@ -460,7 +460,10 @@ with the simulated level only). Performance scores were not measured.
 ### New findings
 
 **36. Some syllables in the mock data look wrong.** MEDIUM
-- Status: open. The mock data was out of scope, and a person should check the list.
+- **Status: fixed by hand, 2026-12-15, and waiting for a teacher's check.** All 70 stored words were checked against
+  the syllable rule, and six were changed. The list for the teacher, with the doubtful cases, is
+  [suku-kata-untuk-dicek-guru.md](suku-kata-untuk-dicek-guru.md). No splitter was written; that is build-week work.
+  The 189 reading-text combinations were run again with the new list: no overflow.
 - File: `lib/mock-data.ts` (`SYLLABLES`)
 - Why: breaks and syllable tiles now both depend on this list. *mengelilingi* is stored as me-nge-li-ling-i (expected
   me-nge-li-li-ngi), *bernyanyi* as ber-nyan-yi (ber-nya-nyi) and *dongeng* as dong-eng (do-ngeng). These split the
@@ -468,7 +471,8 @@ with the simulated level only). Performance scores were not measured.
 - Fix: have an Indonesian teacher check the list, and use it as test cases for the rule-based splitter.
 
 **37. The focus outline of the word cards may be cut off at the top.** LOW
-- Status: open. By reading the code, not measured.
+- **Status: fixed, 2026-12-15.** Measured at 360px: the outline needs 7px and now has 8px above and below, and at
+  least 8px at the sides.
 - File: `components/temanbaca/result-screen.tsx` (the sideways list of words)
 - Rule: R-32.
 - Why: the list scrolls sideways, so it also clips at the top, and the outline needs 7px there.
