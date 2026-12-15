@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, LoaderCircle, Mic, Square, Star } from 'luci
 import { practiceWord, type AnalyzedWord } from '@/lib/api'
 import { playSyllable, playWordSlowly, type Playback } from '@/lib/audio'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
+import { withSyllableBreaks } from '@/lib/syllable-breaks'
 import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
 import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
 import { buttonClass } from '@/components/ui/button'
@@ -250,9 +251,9 @@ export function PracticeSheet({
                 id={titleId}
                 ref={wordRef}
                 tabIndex={-1}
-                className="text-center text-display font-semibold tracking-[0.12em] focus:outline-none"
+                className="text-balance text-center text-display font-semibold tracking-[0.12em] focus:outline-none"
               >
-                {word.text}
+                {withSyllableBreaks(word.text, word.syllables)}
               </h2>
               {burst && burst.wordIndex === word.i && (
                 <KataHidup key={burst.id} word={word.text} className="absolute -right-4 -top-10" />

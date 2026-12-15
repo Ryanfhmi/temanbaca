@@ -87,7 +87,10 @@ export async function getAudioManifest(): Promise<AudioManifest> {
 
 export async function getPassages(): Promise<Passage[]> {
   await wait(300)
-  return PASSAGES
+  return PASSAGES.map((passage) => ({
+    ...passage,
+    syllables: tokenize(passage.text).map((token) => lookupSyllables(token.word)),
+  }))
 }
 
 export async function analyzePassage(passageId: string): Promise<AnalyzeResponse> {

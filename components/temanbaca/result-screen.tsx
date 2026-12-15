@@ -6,6 +6,7 @@ import { ArrowLeft, Check } from 'lucide-react'
 import type { AnalyzeResponse } from '@/lib/api'
 import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { recordPracticedWord } from '@/lib/app-storage'
+import { withSyllableBreaks } from '@/lib/syllable-breaks'
 import type { Passage } from '@/lib/mock-data'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
 import { buttonClass } from '@/components/ui/button'
@@ -150,7 +151,7 @@ export function ResultScreen({
                       Kata {order + 1}
                       {isDone && <Check aria-hidden="true" className="size-5 text-accent" />}
                     </span>
-                    <span className="text-2xl font-semibold leading-tight">{word.text}</span>
+                    <span className="text-balance text-2xl font-semibold leading-tight">{withSyllableBreaks(word.text, word.syllables)}</span>
                   </button>
                 </li>
               )
@@ -171,6 +172,7 @@ export function ResultScreen({
               text={passage.text}
               style={readingTextStyle(preferences)}
               practiceIndexes={practiceIndexes}
+              syllables={passage.syllables}
               practicedIndexes={practicedIndexes}
               onPracticeSelect={openPracticeAt}
             />

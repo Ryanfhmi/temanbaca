@@ -2,9 +2,12 @@ import { useMemo, type CSSProperties } from 'react'
 import { Check } from 'lucide-react'
 import { motion } from 'motion/react'
 import { tokenize, type PassageToken } from '@/lib/passage-tokens'
+import { withSyllableBreaks } from '@/lib/syllable-breaks'
 
 type PassageTextProps = {
   text: string
+  /** Syllables of each word, in order, so a word that is too wide breaks between syllables. */
+  syllables?: string[][]
   style: CSSProperties
   highlightedIndex?: number | null
   practiceIndexes?: ReadonlySet<number>
@@ -17,6 +20,7 @@ const PILL_SPRING = { type: 'spring', stiffness: 420, damping: 36 } as const
 
 export function PassageText({
   text,
+  syllables,
   style,
   highlightedIndex = null,
   practiceIndexes,
@@ -29,6 +33,8 @@ export function PassageText({
     .filter((token) => practiceIndexes?.has(token.index))
     .forEach((token, order) => drawOrder.set(token.index, order))
 
+  const renderWord = (token: PassageToken) => withSyllableBreaks(token.raw, syllables?.[token.index])
+
   const renderPracticeWord = (token: PassageToken) => {
     const isPracticed = practicedIndexes?.has(token.index) ?? false
     const order = drawOrder.get(token.index) ?? 0
@@ -40,10 +46,13 @@ export function PassageText({
         type="button"
         onClick={() => onPracticeSelect?.(token.index)}
         aria-label={`${token.word}, ${isPracticed ? 'sudah lancar' : 'kata untuk dilatih'}. Buka kartu latihan`}
-        style={drawStyle}
-        className={`practice-word ${underlineClass} inline-flex min-h-12 items-center gap-1 rounded-md px-0.5 align-middle focus-visible:outline-offset-4`}
+        className="inline-flex min-h-12 max-w-full items-center gap-1 rounded-md px-0.5 text-left align-middle focus-visible:outline-offset-4"
       >
-        {token.raw}
+        <span className="min-w-0">
+          <span style={drawStyle} className={`practice-word ${underlineClass} pb-[0.2em]`}>
+            {renderWord(token)}
+          </span>
+        </span>
         {isPracticed && <Check aria-hidden="true" className="size-5 shrink-0 text-accent" />}
       </button>
     )
@@ -62,14 +71,14 @@ export function PassageText({
             {isPracticeWord ? (
               renderPracticeWord(token)
             ) : (
-              <span aria-current={isHighlighted ? 'true' : undefined} className="relative isolate rounded-md">
-                {token.raw}
+              <span aria-current={isHighlighted ? 'true' : undefined} className="relative isolate inline-block max-w-full rounded-md">
+                {renderWord(token)}
                 {isHighlighted && (
                   <motion.span
                     layoutId="karaoke-pill"
                     aria-hidden="true"
                     transition={PILL_SPRING}
-                    className="absolute -inset-x-1 inset-y-0 -z-10 rounded-md bg-primary/50"
+                    className="absolute -inset-x-1 inset-y-[0.2em] -z-10 rounded-md bg-primary/50"
                   />
                 )}
               </span>

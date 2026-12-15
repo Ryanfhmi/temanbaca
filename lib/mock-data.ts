@@ -6,6 +6,8 @@ export type Passage = {
   level: Level
   text: string
   illustration: string
+  /** Syllables of each word in `text`, in order. Filled in by lib/api.ts. */
+  syllables?: string[][]
 }
 
 export const LEVEL_LABELS: Record<Level, string> = {

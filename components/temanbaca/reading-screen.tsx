@@ -185,6 +185,7 @@ export function ReadingScreen({
               <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
               <PassageText
                 text={passage.text}
+                syllables={passage.syllables}
                 style={readingTextStyle(preferences)}
                 highlightedIndex={highlightedIndex}
               />
