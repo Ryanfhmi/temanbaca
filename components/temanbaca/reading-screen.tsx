@@ -9,6 +9,7 @@ import { playPassage, type Playback, type SpeechSupport } from '@/lib/audio'
 import type { Passage } from '@/lib/mock-data'
 import { tokenize } from '@/lib/passage-tokens'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { useRecorder, type RecordingResult } from '@/hooks/use-recorder'
 import { useSimulatedRecorder } from '@/hooks/use-simulated-recorder'
 import { Badge } from '@/components/ui/badge'
@@ -62,6 +63,7 @@ export function ReadingScreen({
   const [readingNotice, setReadingNotice] = useState<ReadingNotice | null>(null)
   const [hasListened, setHasListened] = useState(false)
   const playbackRef = useRef<Playback | null>(null)
+  const calm = useCalmMotion()
 
   const finishRecording = async (result: RecordingResult) => {
     if (result.blob === null || result.durationMs < MIN_RECORDING_MS) {
@@ -175,7 +177,7 @@ export function ReadingScreen({
           <Card as="article" className="sm:[--card-spacing:--spacing(8)]">
             <CardContent className="flex flex-col gap-6">
               <motion.img
-                layoutId={`passage-art-${passage.id}`}
+                layoutId={calm ? undefined : `passage-art-${passage.id}`}
                 src={passage.illustration}
                 alt=""
                 className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"

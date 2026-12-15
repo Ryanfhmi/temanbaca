@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
-import { motion, useReducedMotion, type PanInfo } from 'motion/react'
+import { motion, type PanInfo } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { DURATION, EASE_OUT, SHEET_SPRING } from '@/lib/motion-tokens'
 import { Sheet, SheetOverlay, SheetPopup, SheetPortal } from '@/components/ui/sheet'
 
@@ -46,11 +47,11 @@ type BottomSheetProps = {
 
 /**
  * Bottom sheet built on the shadcn Sheet (Base UI Dialog handles focus, Escape and the backdrop).
- * The panel renders through motion: it springs up, and dragging it down far or fast enough closes it.
+ * The panel renders through motion: it springs up (or only fades in when motion is calm), and dragging it down far or fast enough closes it.
  * Mount it inside AnimatePresence so the exit animation plays.
  */
 export function BottomSheet({ labelledBy, onClose, children }: BottomSheetProps) {
-  const reduceMotion = useReducedMotion()
+  const calm = useCalmMotion()
   const panelRef = useRef<HTMLDivElement>(null)
   useTabWrap(panelRef)
 
@@ -72,7 +73,7 @@ export function BottomSheet({ labelledBy, onClose, children }: BottomSheetProps)
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: reduceMotion ? 0 : DURATION.base, ease: EASE_OUT }}
+              transition={{ duration: DURATION.base, ease: EASE_OUT }}
             />
           }
         />
@@ -88,10 +89,10 @@ export function BottomSheet({ labelledBy, onClose, children }: BottomSheetProps)
               dragConstraints={{ top: 0, bottom: 0 }}
               dragElastic={{ top: 0, bottom: 0.4 }}
               onDragEnd={handleDragEnd}
-              initial={reduceMotion ? false : { y: '100%' }}
-              animate={{ y: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { y: '100%' }}
-              transition={reduceMotion ? { duration: 0 } : SHEET_SPRING}
+              initial={calm ? { opacity: 0 } : { y: '100%' }}
+              animate={calm ? { opacity: 1 } : { y: 0 }}
+              exit={calm ? { opacity: 0 } : { y: '100%' }}
+              transition={calm ? { duration: DURATION.base } : SHEET_SPRING}
             />
           }
         >

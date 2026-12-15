@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef } from 'react'
 import { ArrowLeft } from 'lucide-react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
+import { MOTION_OPTIONS, setMotionPreference } from '@/lib/motion-preference'
 import {
   BACKGROUND_OPTIONS,
   DEFAULT_PREFERENCES,
@@ -28,6 +30,12 @@ const SAMPLE_TEXT = 'Pagi ini ayam kecil pergi ke kebun. Ia makan biji dan minum
 export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChange, onBack }: SettingsScreenProps) {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const demoHeadingId = useId()
+  const calm = useCalmMotion()
+
+  const resetAll = () => {
+    onChange(DEFAULT_PREFERENCES)
+    setMotionPreference(null)
+  }
 
   useEffect(() => {
     headingRef.current?.focus()
@@ -85,6 +93,17 @@ export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChan
             selected={preferences.background}
             onSelect={(background) => onChange({ ...preferences, background })}
           />
+          <div className="flex flex-col gap-2">
+            <OptionGroup
+              legend="Gerakan"
+              options={MOTION_OPTIONS}
+              selected={calm ? 'tenang' : 'hidup'}
+              onSelect={setMotionPreference}
+            />
+            <p className="text-base leading-relaxed text-muted-foreground">
+              {calm ? 'Cil diam dan layar tidak bergeser.' : 'Cil berkedip dan bergerak pelan.'}
+            </p>
+          </div>
         </CardContent>
       </Card>
 
@@ -115,7 +134,7 @@ export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChan
         </button>
         <button
           type="button"
-          onClick={() => onChange(DEFAULT_PREFERENCES)}
+          onClick={resetAll}
           className={buttonClass('secondary', 'pill', 'flex-1 focus-visible:outline-offset-4')}
         >
           Kembalikan ke awal

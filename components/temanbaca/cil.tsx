@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion, useReducedMotion, type MotionStyle, type Transition } from 'motion/react'
+import { motion, type MotionStyle, type Transition } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 
 export type CilState = 'idle' | 'listening' | 'thinking' | 'cheer' | 'encourage' | 'wave'
 export type CilSize = 'sm' | 'md' | 'lg'
@@ -13,6 +14,8 @@ type CilProps = {
   size?: CilSize
   /** Where Cil's eyes point when the state does not set a gaze. Eyes only; the head stays front-on. */
   look?: CilLook
+  /** Holds the state's still pose: no blink, no breathing. For screens where the child is reading. */
+  still?: boolean
   className?: string
 }
 
@@ -23,6 +26,10 @@ const CREAM = '#F6E7D2'
 const INK = '#1F2933'
 const CHEEK = '#F2A9A0'
 const SPARKLE = '#FFC83D'
+
+/** Barely visible on purpose: about 1px at the largest size. */
+const BREATH_SCALE = 1.012
+const BREATH_S = 4.5
 
 const BLINK_MIN_MS = 4000
 const BLINK_SPREAD_MS = 2000
@@ -144,11 +151,11 @@ function Mouth({ state }: { state: CilState }) {
  * Cil, an original kancil (mouse-deer) drawn front-on as a head-and-shoulders bust: a round head,
  * two tall ears, solid dark eyes with two highlights, a cream muzzle and peach cheeks. Every part
  * is its own group so it can move alone; all motion is transforms only. The hooves sit below the
- * bottom edge and only rise for cheer and wave. Under reduced motion each state is a still pose.
+ * bottom edge and only rise for cheer and wave. With calm motion or `still`, each state is a still pose.
  */
-export function Cil({ state = 'idle', size = 'md', look = 'center', className }: CilProps) {
-  const reduceMotion = useReducedMotion() ?? false
-  const animated = !reduceMotion
+export function Cil({ state = 'idle', size = 'md', look = 'center', still = false, className }: CilProps) {
+  const calm = useCalmMotion()
+  const animated = !calm && !still
   const pose = animated ? POSE_SPRING : STILL
   const isBlinking = useBlink(animated)
   const px = SIZE_PX[size]
@@ -169,8 +176,8 @@ export function Cil({ state = 'idle', size = 'md', look = 'center', className }:
       <motion.g
         data-part="shoulders"
         initial={{ scale: 1 }}
-        animate={animated && state === 'idle' ? { scale: [1, 1.025, 1] } : { scale: 1 }}
-        transition={animated && state === 'idle' ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' } : pose}
+        animate={animated && state === 'idle' ? { scale: [1, BREATH_SCALE, 1] } : { scale: 1 }}
+        transition={animated && state === 'idle' ? { duration: BREATH_S, repeat: Infinity, ease: 'easeInOut' } : pose}
         style={pivot(60, 120)}
       >
         <path d="M10 120 C12 100 30 92 60 92 C90 92 108 100 110 120 Z" fill={COAT} />

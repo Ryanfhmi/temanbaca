@@ -1,4 +1,5 @@
-import { readFlag, writeFlag } from './local-storage'
+import { readFlag, removeFlag, writeFlag } from './local-storage'
+import type { MotionPreference } from './motion-preference'
 import { isReadingPreferences, type ReadingPreferences } from './reading-preferences'
 
 const PREFERENCES_KEY = 'temanbaca.preferences'
@@ -6,6 +7,7 @@ const ONBOARDED_KEY = 'temanbaca.onboarded'
 const LAST_READ_KEY = 'temanbaca.lastRead'
 const PRACTICE_LOG_KEY = 'temanbaca.practiceLog'
 const DEMO_MODE_KEY = 'temanbaca.demoMode'
+const MOTION_KEY = 'temanbaca.motion'
 const MAX_PRACTICE_ENTRIES = 500
 
 export type PracticeEntry = {
@@ -107,6 +109,16 @@ export function loadDemoMode(): boolean {
 
 export function saveDemoMode(enabled: boolean): void {
   writeFlag(DEMO_MODE_KEY, enabled ? 'true' : 'false')
+}
+
+export function loadMotionPreference(): MotionPreference | null {
+  const value = readFlag(MOTION_KEY)
+  return value === 'tenang' || value === 'hidup' ? value : null
+}
+
+export function saveMotionPreference(preference: MotionPreference | null): void {
+  if (preference === null) removeFlag(MOTION_KEY)
+  else writeFlag(MOTION_KEY, preference)
 }
 
 export function loadTodayPractice(): PracticeEntry[] {

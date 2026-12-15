@@ -1,7 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { Mic, Play, RotateCcw, Square } from 'lucide-react'
 import { Cil } from './cil'
 import { buttonClass } from '@/components/ui/button'
@@ -24,26 +23,42 @@ type ReadingDockProps = {
   onStopRecording: () => void
 }
 
-const LEVEL_FACTORS = [0.5, 0.9, 0.7, 1, 0.6]
-const BAR_MAX_PX = 24
-const RIPPLE_DELAYS = [0, 0.8]
+const LEVEL_STEPS = 5
+const LEVEL_DECAY = 0.85
 
 function formatTime(ms: number): string {
   const totalSeconds = Math.floor(ms / 1000)
   return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`
 }
 
-function MicLevelBars({ level }: { level: number }) {
+/** Five dots that stay in place and fill with the child's voice. Nothing moves, so the eye stays on the text. */
+function MicLevel({ level, elapsedMs }: { level: number; elapsedMs: number }) {
+  const [held, setHeld] = useState(0)
+
+  // Falls back slowly, so short gaps between words do not make the dots flicker.
+  useEffect(() => {
+    setHeld((previous) => Math.max(level, previous * LEVEL_DECAY))
+  }, [level, elapsedMs])
+
+  const filled = Math.round(held * LEVEL_STEPS)
+
   return (
-    <div aria-hidden="true" className="flex h-6 items-end gap-1">
-      {LEVEL_FACTORS.map((factor, index) => (
+    <span
+      role="meter"
+      aria-label="Kuat suaramu"
+      aria-valuemin={0}
+      aria-valuemax={LEVEL_STEPS}
+      aria-valuenow={filled}
+      className="flex items-center gap-1"
+    >
+      <Mic aria-hidden="true" className="size-5" />
+      {Array.from({ length: LEVEL_STEPS }, (_, index) => (
         <span
           key={index}
-          className="w-1.5 rounded-full bg-foreground transition-[height] duration-100 motion-reduce:transition-none"
-          style={{ height: `${Math.max(6, Math.round(level * factor * BAR_MAX_PX))}px` }}
+          className={`size-2.5 rounded-full border-2 border-foreground ${index < filled ? 'bg-foreground' : ''}`}
         />
       ))}
-    </div>
+    </span>
   )
 }
 
@@ -64,6 +79,7 @@ export function ReadingDock({
 }: ReadingDockProps) {
   const [isHelpOpen, setHelpOpen] = useState(false)
   const percent = Math.round(progress * 100)
+  const recordLabel = isRecording ? 'Selesai baca' : 'Mulai baca'
   const hint = isRecording ? 'Baca pelan-pelan saja.' : 'Tekan Mulai baca, lalu bacakan bacaan dengan suaramu.'
 
   const askCilForHelp = () => {
@@ -90,7 +106,7 @@ export function ReadingDock({
         />
       </div>
 
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-4">
         <div className="relative">
           {isHelpOpen && (
             <div className="absolute bottom-full left-0 mb-4">
@@ -110,7 +126,7 @@ export function ReadingDock({
             aria-label="Cil, teman latihanmu. Tekan untuk minta bantuan"
             className={buttonClass('secondary', 'icon-lg', 'items-end overflow-hidden focus-visible:outline-offset-4')}
           >
-            <Cil state={isRecording ? 'listening' : 'idle'} size="sm" className="size-10" />
+            <Cil state="listening" still size="sm" className="size-10" />
           </button>
         </div>
 
@@ -155,42 +171,27 @@ export function ReadingDock({
           )}
         </div>
 
-        <div className="flex w-16 flex-col items-center gap-1 sm:w-20">
-          <motion.button
+        <div className="flex w-26 flex-col items-center gap-1">
+          <button
             type="button"
             onClick={isRecording ? onStopRecording : onStartRecording}
-            aria-label={isRecording ? 'Selesai baca' : 'Mulai baca'}
-            animate={isRecording ? { scale: 1 } : { scale: [1, 1.04, 1] }}
-            transition={isRecording ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="relative flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-soft transition-[filter] hover:brightness-95 focus-visible:outline-offset-4 sm:size-20"
+            aria-label={recordLabel}
+            className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-soft transition-[filter] hover:brightness-95 focus-visible:outline-offset-4 sm:size-20"
           >
-            {isRecording &&
-              RIPPLE_DELAYS.map((delay) => (
-                <motion.span
-                  key={delay}
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full border-2 border-primary"
-                  initial={{ scale: 1, opacity: 0.7 }}
-                  animate={{ scale: 1.6, opacity: 0 }}
-                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut', delay }}
-                />
-              ))}
-            <span className="relative flex items-center justify-center">
-              {isRecording ? (
-                <Square aria-hidden="true" className="size-7 fill-current" />
-              ) : (
-                <Mic aria-hidden="true" className="size-9" />
-              )}
-            </span>
-          </motion.button>
-          <span className="whitespace-nowrap text-base font-semibold">{isRecording ? 'Berhenti' : 'Mulai baca'}</span>
+            {isRecording ? (
+              <Square aria-hidden="true" className="size-7 fill-current" />
+            ) : (
+              <Mic aria-hidden="true" className="size-9" />
+            )}
+          </button>
+          <span className="whitespace-nowrap text-base font-semibold">{recordLabel}</span>
         </div>
       </div>
 
-      <div className="flex min-h-6 items-center justify-center gap-2">
+      <div className="flex min-h-6 items-center justify-center gap-4">
         {isRecording && (
           <>
-            <MicLevelBars level={level} />
+            <MicLevel level={level} elapsedMs={elapsedMs} />
             <span className="text-base font-semibold tabular-nums">
               {formatTime(elapsedMs)} / {formatTime(maxDurationMs)}
             </span>

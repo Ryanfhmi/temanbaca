@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { Star } from 'lucide-react'
 import { EASE_OUT } from '@/lib/motion-tokens'
 
@@ -19,10 +20,10 @@ const PIECES: Piece[] = [
   { x: 170, y: -50, rotate: -120, shape: 'star' },
 ]
 
-/** One-off celebration: stars and blobs fly out once and fade. Skipped under reduced motion. */
+/** One-off celebration: stars and blobs fly out once and fade. Skipped when motion is calm. */
 export function Confetti() {
-  const reduceMotion = useReducedMotion()
-  if (reduceMotion) return null
+  const calm = useCalmMotion()
+  if (calm) return null
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -31,7 +32,7 @@ export function Confetti() {
           <motion.span
             key={index}
             className={`absolute left-0 top-0 flex items-center justify-center ${
-              piece.shape === 'star' ? 'text-primary' : 'size-3 rounded-full bg-leaf'
+              piece.shape === 'star' ? 'text-primary' : 'size-3 rounded-full bg-primary-pressed'
             }`}
             initial={{ x: 0, y: 0, rotate: 0, scale: 0.4, opacity: 1 }}
             animate={{ x: piece.x, y: piece.y, rotate: piece.rotate, scale: 1, opacity: 0 }}

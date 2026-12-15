@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Lexend } from 'next/font/google'
+import { MotionAttribute } from '@/components/motion-attribute'
 import { PressState } from '@/components/press-state'
 import './globals.css'
 
@@ -51,6 +52,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         {children}
         <PressState />
+        <MotionAttribute />
       </body>
     </html>
   )

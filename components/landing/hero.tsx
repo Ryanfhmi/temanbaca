@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'motion/react'
 import { Cil, type CilState } from '@/components/temanbaca/cil'
 import type { LandingCopy } from '@/lib/landing-copy'
 import { LinkButton } from './link-button'
@@ -15,16 +14,8 @@ type HeroProps = {
 function BlobField() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <motion.div
-        className="absolute -right-24 top-8 size-80 rounded-[46%_54%_42%_58%/55%_45%_55%_45%] bg-primary/40"
-        animate={{ x: [0, 24, -12, 0], y: [0, -18, 10, 0] }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute -left-20 bottom-16 size-64 rounded-[58%_42%_55%_45%/44%_56%_44%_56%] bg-leaf/35"
-        animate={{ x: [0, -20, 14, 0], y: [0, 16, -10, 0] }}
-        transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
-      />
+      <div className="absolute -right-24 top-8 size-80 rounded-[46%_54%_42%_58%/55%_45%_55%_45%] bg-primary/40" />
+      <div className="absolute -left-20 bottom-16 size-64 rounded-[58%_42%_55%_45%/44%_56%_44%_56%] bg-leaf/35" />
     </div>
   )
 }
@@ -48,7 +39,7 @@ export function Hero({ copy }: HeroProps) {
         </div>
         <div className="flex items-end justify-center gap-4 md:justify-end">
           <PhoneMockup onPhaseChange={setCilState} />
-          <Cil state={cilState} look="left" size="lg" className="shrink-0 max-md:size-24" />
+          <Cil state={cilState} still={cilState === 'idle'} look="left" size="lg" className="shrink-0 max-md:size-24" />
         </div>
       </div>
       <WaveDivider className="absolute inset-x-0 bottom-0" />

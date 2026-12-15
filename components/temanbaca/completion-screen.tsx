@@ -1,11 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { Check } from 'lucide-react'
 import { loadTodayPractice } from '@/lib/app-storage'
 import { STICKERS_ENABLED } from '@/lib/feature-flags'
-import { EASE_OUT } from '@/lib/motion-tokens'
+import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
 import { unlockSticker } from '@/lib/stickers'
 import { buttonClass } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -34,7 +35,7 @@ function orbitOffset(index: number, count: number): { x: number; y: number } {
 
 export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScreenProps) {
   const [entries] = useState(() => loadTodayPractice())
-  const reduceMotion = useReducedMotion()
+  const calm = useCalmMotion()
 
   useEffect(() => {
     if (STICKERS_ENABLED) unlockSticker(passageId)
@@ -57,9 +58,9 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
                 return (
                   <motion.li
                     key={`${entry.passageId}-${entry.wordIndex}`}
-                    initial={reduceMotion ? false : { x: offset.x, y: offset.y, scale: 0.5, opacity: 0 }}
+                    initial={calm ? { opacity: 0 } : { x: offset.x, y: offset.y, scale: 0.5, opacity: 0 }}
                     animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.4 + index * 0.15 }}
+                    transition={calm ? { duration: DURATION.base } : { duration: 0.9, ease: EASE_OUT, delay: 0.4 + index * 0.15 }}
                     className="flex min-h-12 items-center gap-2 rounded-full border border-warm-border bg-secondary px-4 text-lg font-semibold"
                   >
                     <Check aria-hidden="true" className="size-5 text-accent" />
@@ -73,10 +74,10 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
           {STICKERS_ENABLED && (
             <figure className="flex flex-col items-center gap-2">
               <motion.div
-                initial={reduceMotion ? { opacity: 0 } : { scale: 0.3, rotate: -30, opacity: 0 }}
-                animate={reduceMotion ? { opacity: 1 } : { scale: 1, rotate: 0, opacity: 1 }}
+                initial={calm ? { opacity: 0 } : { scale: 0.3, rotate: -30, opacity: 0 }}
+                animate={calm ? { opacity: 1 } : { scale: 1, rotate: 0, opacity: 1 }}
                 transition={
-                  reduceMotion
+                  calm
                     ? { duration: 0.3, delay: 0.4 }
                     : { type: 'spring', stiffness: 300, damping: 14, delay: 0.6 }
                 }

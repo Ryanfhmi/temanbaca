@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { animate, useReducedMotion } from 'motion/react'
+import { animate } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
+import { isMotionCalm } from '@/lib/motion-preference'
 import type { CilState } from '@/components/temanbaca/cil'
 import { DURATION, EASE_OUT, SHEET_SPRING } from '@/lib/motion-tokens'
 
@@ -19,11 +21,11 @@ type PhoneMockupProps = {
 
 /**
  * Server-rendered in its finished state (underline drawn, syllable sheet up), so it reads without
- * JavaScript and with reduced motion. After hydration it loops every ~6s: the practice underline
- * draws in, the syllable sheet rises, then Cil cheers as it falls.
+ * JavaScript and with reduced motion. After hydration it plays once, in about 4 seconds: the practice
+ * underline draws in, the syllable sheet rises, Cil cheers, and it stops on the same finished frame.
  */
 export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
-  const reduceMotion = useReducedMotion()
+  const calm = useCalmMotion()
   const underlineRef = useRef<HTMLSpanElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
   const phaseRef = useRef(onPhaseChange)
@@ -35,35 +37,34 @@ export function PhoneMockup({ onPhaseChange }: PhoneMockupProps) {
   useEffect(() => {
     const underline = underlineRef.current
     const sheet = sheetRef.current
-    if (!underline || !sheet || reduceMotion) return
+    if (!underline || !sheet || isMotionCalm()) return
 
     let isActive = true
-    const playCycle = async () => {
-      while (isActive) {
-        phaseRef.current?.('idle')
-        animate(underline, { scaleX: 0 }, { duration: 0 })
-        animate(sheet, { y: '100%' }, { duration: 0 })
-        await wait(500)
-        if (!isActive) return
-        phaseRef.current?.('listening')
-        await animate(underline, { scaleX: 1 }, { duration: DURATION.slow, ease: EASE_OUT })
-        await wait(800)
-        if (!isActive) return
-        phaseRef.current?.('thinking')
-        await animate(sheet, { y: '0%' }, SHEET_SPRING)
-        await wait(2400)
-        if (!isActive) return
-        phaseRef.current?.('cheer')
-        await animate(sheet, { y: '100%' }, SHEET_SPRING)
-        await wait(800)
-      }
+    const playOnce = async () => {
+      animate(underline, { scaleX: 0 }, { duration: 0 })
+      animate(sheet, { y: '100%' }, { duration: 0 })
+      await wait(500)
+      if (!isActive) return
+      phaseRef.current?.('listening')
+      await animate(underline, { scaleX: 1 }, { duration: DURATION.slow, ease: EASE_OUT })
+      await wait(500)
+      if (!isActive) return
+      phaseRef.current?.('thinking')
+      await animate(sheet, { y: '0%' }, SHEET_SPRING)
+      if (!isActive) return
+      phaseRef.current?.('cheer')
+      await wait(1500)
+      if (!isActive) return
+      phaseRef.current?.('idle')
     }
-    void playCycle()
+    void playOnce()
 
     return () => {
       isActive = false
+      animate(underline, { scaleX: 1 }, { duration: 0 })
+      animate(sheet, { y: '0%' }, { duration: 0 })
     }
-  }, [reduceMotion])
+  }, [calm])
 
   return (
     <div aria-hidden="true" className="w-full max-w-[18.5rem] rounded-[2.75rem] bg-foreground p-2 shadow-soft">

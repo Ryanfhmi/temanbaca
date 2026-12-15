@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { estimateMinutes } from '@/lib/passage-tokens'
 import { LEVEL_LABELS, type Level, type Passage } from '@/lib/mock-data'
 import { Badge } from '@/components/ui/badge'
@@ -28,6 +29,7 @@ function LevelDots({ level }: { level: Level }) {
 }
 
 export function PassageCard({ passage, isNew, onSelect }: PassageCardProps) {
+  const calm = useCalmMotion()
   const levelLabel = LEVEL_LABELS[passage.level]
   const minutes = estimateMinutes(passage.text)
 
@@ -45,7 +47,7 @@ export function PassageCard({ passage, isNew, onSelect }: PassageCardProps) {
       )}
       <span className="aspect-video w-full overflow-hidden bg-secondary">
         <motion.img
-          layoutId={`passage-art-${passage.id}`}
+          layoutId={calm ? undefined : `passage-art-${passage.id}`}
           src={passage.illustration}
           alt=""
           loading="lazy"

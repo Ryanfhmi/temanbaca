@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { MotionConfig } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { LANDING_COPY, type Lang } from '@/lib/landing-copy'
 import { CtaBand } from './cta-band'
 import { ForGuardians } from './for-guardians'
@@ -14,10 +15,11 @@ import { StatsStrip } from './stats-strip'
 
 export function LandingPage() {
   const [lang, setLang] = useState<Lang>('id')
+  const calm = useCalmMotion()
   const copy = LANDING_COPY[lang]
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={calm ? 'always' : 'never'}>
       <div lang={lang} className="min-h-dvh bg-background text-foreground">
         <LandingHeader copy={copy.nav} lang={lang} onLanguageChange={setLang} />
         <main>

@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 
 export type SessionStep = 'dengar' | 'baca' | 'latih' | 'selesai'
 
@@ -20,7 +21,7 @@ type SessionStepsProps = {
 
 /** Four small segments above the card. The current step fills with yellow; finished steps keep a soft fill. */
 export function SessionSteps({ current, className = '' }: SessionStepsProps) {
-  const reduceMotion = useReducedMotion()
+  const calm = useCalmMotion()
   const currentIndex = STEPS.findIndex((step) => step.id === current)
 
   return (
@@ -33,7 +34,7 @@ export function SessionSteps({ current, className = '' }: SessionStepsProps) {
           return (
             <li key={step.id} aria-current={status === 'current' ? 'step' : undefined} className="flex flex-col gap-1">
               <span aria-hidden="true" className="relative h-2 overflow-hidden rounded-full bg-border">
-                {reduceMotion ? (
+                {calm ? (
                   <motion.span
                     className="absolute inset-0 rounded-full bg-primary-pressed"
                     initial={status === 'current' ? { opacity: 0 } : false}

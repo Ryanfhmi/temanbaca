@@ -2,6 +2,7 @@
 
 import { Activity, useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import type { AnalyzeResponse } from '@/lib/api'
 import {
   hasCompletedOnboarding,
@@ -40,6 +41,7 @@ export function TemanBacaApp() {
   const [screen, setScreen] = useState<Screen | null>(null)
   const [preferences, setPreferences] = useState<ReadingPreferences>(DEFAULT_PREFERENCES)
   const [demoMode, setDemoMode] = useState(false)
+  const calm = useCalmMotion()
 
   useEffect(() => {
     const saved = loadPreferences()
@@ -127,7 +129,7 @@ export function TemanBacaApp() {
   }
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={calm ? 'always' : 'never'}>
       <div
         className="min-h-dvh transition-colors duration-300 motion-reduce:transition-none"
         style={{ backgroundColor: preferences.background }}
@@ -138,7 +140,8 @@ export function TemanBacaApp() {
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={pageKey(page)}
-              initial={{ opacity: 0, y: 12 }}
+              // Set here as well as in MotionConfig, which only reaches elements created after the setting changes.
+              initial={calm ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: DURATION.base, ease: EASE_OUT }}

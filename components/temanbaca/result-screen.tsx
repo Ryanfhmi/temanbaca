@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, Check } from 'lucide-react'
 import type { AnalyzeResponse } from '@/lib/api'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { recordPracticedWord } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
@@ -45,6 +46,7 @@ export function ResultScreen({
   const [practicedIndexes, setPracticedIndexes] = useState<ReadonlySet<number>>(() => new Set())
   const [activeOrder, setActiveOrder] = useState<number | null>(null)
 
+  const calm = useCalmMotion()
   const practiceWords = useMemo(() => analysis.words.filter((word) => word.status === 'practice'), [analysis])
   const practiceIndexes = useMemo(() => new Set(practiceWords.map((word) => word.i)), [practiceWords])
   const allPracticed = practiceWords.length > 0 && practiceWords.every((word) => practicedIndexes.has(word.i))
@@ -159,7 +161,7 @@ export function ResultScreen({
         <Card as="article" className="sm:[--card-spacing:--spacing(8)]">
           <CardContent className="flex flex-col gap-6">
             <motion.img
-              layoutId={`passage-art-${passage.id}`}
+              layoutId={calm ? undefined : `passage-art-${passage.id}`}
               src={passage.illustration}
               alt=""
               className="mx-auto h-40 w-auto max-w-full object-contain sm:h-48"

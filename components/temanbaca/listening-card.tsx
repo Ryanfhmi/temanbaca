@@ -1,12 +1,13 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { Card, CardContent } from '@/components/ui/card'
 
 const DOT_COUNT = 5
 
 export function ListeningCard() {
-  const reduceMotion = useReducedMotion()
+  const calm = useCalmMotion()
 
   return (
     <Card as="section" role="status" aria-live="polite" className="min-h-80 justify-center">
@@ -16,7 +17,7 @@ export function ListeningCard() {
             <motion.span
               key={index}
               className="size-3.5 rounded-full bg-primary"
-              animate={reduceMotion ? undefined : { y: [0, -14, 0] }}
+              animate={calm ? undefined : { y: [0, -14, 0] }}
               transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut', delay: index * 0.12 }}
             />
           ))}

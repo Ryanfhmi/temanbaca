@@ -5,6 +5,27 @@
 @custom-variant dark (&:is(.dark *));
 /* Tactile press: :active, or data-pressed from <PressState> (iOS Safari skips :active on tap). */
 @custom-variant pressed (&:not(:disabled):is(:active, [data-pressed]));
+/* The "Gerakan" setting (data-motion on <html>) wins; without a choice the device setting decides. */
+@custom-variant motion-reduce {
+  &:is([data-motion='tenang'] *) {
+    @slot;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:not([data-motion] *) {
+      @slot;
+    }
+  }
+}
+@custom-variant motion-safe {
+  &:is([data-motion='hidup'] *) {
+    @slot;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:not([data-motion] *) {
+      @slot;
+    }
+  }
+}
 
 @theme inline {
   --text-display: 2.5rem;
@@ -75,6 +96,21 @@
     outline: 3px solid var(--ring);
     outline-offset: 3px;
   }
+  button,
+  [role='button'],
+  [role='switch'],
+  [data-slot='slider'],
+  a[href],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled='true'],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
 }
 
 /* Practice words: a thick blue underline that draws in, then a soft blue once practiced. */
@@ -95,21 +131,6 @@
 }
 
 @keyframes draw-underline {
-  button,
-  [role='button'],
-  [role='switch'],
-  [data-slot='slider'],
-  a[href],
-  summary,
-  label[for],
-  select {
-    cursor: pointer;
-  }
-  :disabled,
-  [aria-disabled='true'],
-  [data-disabled] {
-    cursor: not-allowed;
-  }
   from {
     background-size: 0% 0.18em;
   }
@@ -156,8 +177,8 @@ svg.lucide {
   -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  button:active:not(:disabled):not(.press-3d) {
+button:active:not(:disabled):not(.press-3d) {
+  @variant motion-safe {
     transform: scale(0.97);
   }
 }
@@ -173,10 +194,21 @@ svg.lucide {
   }
 }
 
+[data-motion='tenang'],
+[data-motion='tenang'] *,
+[data-motion='tenang'] *::before,
+[data-motion='tenang'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root:not([data-motion]),
+  :root:not([data-motion]) *,
+  :root:not([data-motion]) *::before,
+  :root:not([data-motion]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

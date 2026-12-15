@@ -1,6 +1,7 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 
 const ARCS = ['M17 9.5a3.6 3.6 0 0 1 0 5', 'M20 7a7.2 7.2 0 0 1 0 10', 'M23 4.5a10.8 10.8 0 0 1 0 15']
 const ARC_STAGGER_S = 0.15
@@ -13,7 +14,7 @@ type SpeakerWavesProps = {
 
 /** Speaker with three sound-wave arcs. The arcs pulse outward only while audio plays; under reduced motion they only fade. */
 export function SpeakerWaves({ playing, className = 'size-5' }: SpeakerWavesProps) {
-  const reduceMotion = useReducedMotion()
+  const calm = useCalmMotion()
 
   return (
     <svg
@@ -35,7 +36,7 @@ export function SpeakerWaves({ playing, className = 'size-5' }: SpeakerWavesProp
           initial={false}
           animate={
             playing
-              ? reduceMotion
+              ? calm
                 ? { opacity: [0.35, 1, 0.35] }
                 : { opacity: [0.25, 1, 0.25], scale: [0.92, 1.06, 0.92] }
               : { opacity: 1, scale: 1 }

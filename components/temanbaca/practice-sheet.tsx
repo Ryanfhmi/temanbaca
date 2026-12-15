@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
-import { animate as animateValue, motion, stagger, useReducedMotion, type PanInfo } from 'motion/react'
+import { animate as animateValue, motion, stagger, type PanInfo } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { ChevronLeft, ChevronRight, LoaderCircle, Mic, Square, Star } from 'lucide-react'
 import { practiceWord, type AnalyzedWord } from '@/lib/api'
 import { playSyllable, playWordSlowly, type Playback } from '@/lib/audio'
@@ -82,7 +83,7 @@ export function PracticeSheet({
   onClose,
 }: PracticeSheetProps) {
   const titleId = useId()
-  const reduceMotion = useReducedMotion()
+  const calm = useCalmMotion()
   const word = words[order]
   const total = words.length
   const isPracticed = practicedIndexes.has(word.i)
@@ -98,7 +99,7 @@ export function PracticeSheet({
 
   const celebrate = () => {
     setBurst({ wordIndex: word.i, id: Date.now() })
-    if (wordRef.current && !reduceMotion) {
+    if (wordRef.current && !calm) {
       void animateValue(wordRef.current, { scale: [1, 1.08, 1] }, { duration: 0.5, ease: EASE_OUT })
     }
   }
@@ -142,13 +143,13 @@ export function PracticeSheet({
     if (!wasSlowPlayingRef.current) return
     wasSlowPlayingRef.current = false
     const pieces = syllableListRef.current?.querySelectorAll('li')
-    if (!pieces || reduceMotion) return
+    if (!pieces || calm) return
     void animateValue(
       Array.from(pieces),
       { x: [-10, 0], scale: [0.92, 1] },
       { duration: 0.4, ease: EASE_OUT, delay: stagger(0.06) },
     )
-  }, [slowSyllable, reduceMotion])
+  }, [slowSyllable, calm])
 
   const stopSlowPlayback = () => {
     slowPlaybackRef.current?.stop()
@@ -175,7 +176,7 @@ export function PracticeSheet({
   const speakSyllable = (event: MouseEvent<HTMLButtonElement>, syllable: string, index: number) => {
     setTappedSyllable(index)
     void playSyllable(syllable).finally(() => setTappedSyllable((current) => (current === index ? null : current)))
-    if (!reduceMotion)
+    if (!calm)
       void animateValue(event.currentTarget, { scale: [1, 1.12, 1] }, { duration: 0.35, ease: EASE_OUT })
   }
 
@@ -257,14 +258,14 @@ export function PracticeSheet({
                 <KataHidup key={burst.id} word={word.text} className="absolute -right-4 -top-10" />
               )}
             </div>
-            {burst && burst.wordIndex === word.i && !reduceMotion && <StarBurst key={burst.id} />}
+            {burst && burst.wordIndex === word.i && !calm && <StarBurst key={burst.id} />}
           </div>
 
           <ul ref={syllableListRef} aria-label="Suku kata" className="flex flex-wrap items-center justify-center gap-2">
             {word.syllables.map((syllable, index) => (
               <motion.li
                 key={`${syllable}-${index}`}
-                initial={reduceMotion ? false : { scale: 0.6, opacity: 0 }}
+                initial={calm ? false : { scale: 0.6, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ ...POP_SPRING, delay: index * 0.06 }}
               >

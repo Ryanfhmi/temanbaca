@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion, useReducedMotion, type TargetAndTransition } from 'motion/react'
+import { motion, type TargetAndTransition } from 'motion/react'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { iconForWord, type WordIconMotion } from './word-icons'
 
 const SHOW_MS = 1200
@@ -24,7 +25,7 @@ type KataHidupProps = {
 
 /** A tiny picture of the word that comes alive for 1.2s when the word passes. Reduced motion: fade only. */
 export function KataHidup({ word, className = '' }: KataHidupProps) {
-  const reduceMotion = useReducedMotion()
+  const calm = useCalmMotion()
   const [visible, setVisible] = useState(true)
   const { Icon, motion: preset } = iconForWord(word)
 
@@ -43,7 +44,7 @@ export function KataHidup({ word, className = '' }: KataHidupProps) {
       animate={{ opacity: [0, 1, 1, 0] }}
       transition={{ duration: SHOW_MS / 1000, times: [0, 0.15, 0.8, 1] }}
     >
-      <motion.span className="flex" animate={reduceMotion ? undefined : PRESETS[preset]}>
+      <motion.span className="flex" animate={calm ? undefined : PRESETS[preset]}>
         <Icon className="size-6" />
       </motion.span>
     </motion.span>

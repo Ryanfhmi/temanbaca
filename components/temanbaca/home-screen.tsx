@@ -7,6 +7,7 @@ import { getPassages } from '@/lib/api'
 import { loadLastReadPassageId, loadOpenedPassageIds } from '@/lib/app-storage'
 import type { Passage } from '@/lib/mock-data'
 import { DURATION, EASE_OUT } from '@/lib/motion-tokens'
+import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { useOnlineStatus } from '@/hooks/use-online-status'
 import { buttonClass } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -31,6 +32,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
   const [lastReadId, setLastReadId] = useState<string | null>(null)
   const [openedIds, setOpenedIds] = useState<string[]>([])
   const isOnline = useOnlineStatus()
+  const calm = useCalmMotion()
   const { data: passages, error, isLoading, mutate } = useSWR('/passages', () => getPassages())
 
   useEffect(() => {
@@ -100,7 +102,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
             {visiblePassages.map((passage, index) => (
               <motion.li
                 key={passage.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={calm ? { opacity: 0 } : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: DURATION.base, ease: EASE_OUT, delay: index * CARD_STAGGER_S }}
               >
