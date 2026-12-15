@@ -96,6 +96,21 @@
 }
 
 @keyframes draw-underline {
+  button,
+  [role='button'],
+  [role='switch'],
+  [data-slot='slider'],
+  a[href],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled='true'],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
   from {
     background-size: 0% 0.18em;
   }

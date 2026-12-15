@@ -17,14 +17,14 @@ const TACTILE_PRESS =
   'press-3d border-b-4 transition-[transform,border-width,min-height,margin,filter,background-color] duration-120 ease-out pressed:translate-y-1 pressed:border-b-0'
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-lg font-semibold whitespace-nowrap transition-all outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-lg font-semibold whitespace-nowrap transition-all select-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: `${TACTILE_PRESS} border-primary border-b-primary-pressed bg-primary text-primary-foreground hover:brightness-[0.97]`,
+        default: `${TACTILE_PRESS} border-primary border-b-primary-pressed bg-primary text-primary-foreground not-disabled:hover:brightness-[0.97]`,
         outline: `${FLAT_PRESS} border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50`,
         // The bottom edge is translucent ink, so it tints with whichever reading background is behind it.
-        secondary: `${TACTILE_PRESS} border-border border-b-foreground/18 bg-card text-foreground hover:bg-secondary aria-expanded:bg-secondary`,
+        secondary: `${TACTILE_PRESS} border-border border-b-foreground/18 bg-card text-foreground not-disabled:hover:bg-secondary aria-expanded:bg-secondary`,
         ghost: `${FLAT_PRESS} hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50`,
         ink: `${FLAT_PRESS} bg-foreground text-background hover:brightness-110`,
       },
