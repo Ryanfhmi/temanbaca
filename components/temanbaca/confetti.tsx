@@ -32,13 +32,13 @@ export function Confetti() {
           <motion.span
             key={index}
             className={`absolute left-0 top-0 flex items-center justify-center ${
-              piece.shape === 'star' ? 'text-primary' : 'size-3 rounded-full bg-primary-pressed'
+              piece.shape === 'star' ? 'text-cil-brown' : 'size-3 rounded-full bg-primary-pressed'
             }`}
             initial={{ x: 0, y: 0, rotate: 0, scale: 0.4, opacity: 1 }}
             animate={{ x: piece.x, y: piece.y, rotate: piece.rotate, scale: 1, opacity: 0 }}
             transition={{ duration: 1.5, ease: EASE_OUT }}
           >
-            {piece.shape === 'star' && <Star className="size-5 fill-current" />}
+            {piece.shape === 'star' && <Star className="size-5 fill-primary" />}
           </motion.span>
         ))}
       </div>

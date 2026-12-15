@@ -11,11 +11,11 @@ export function GreetingHeader({ onOpenSettings }: GreetingHeaderProps) {
     <Card as="header" className="relative pb-8 sm:[--card-spacing:--spacing(10)] sm:py-6">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-12 size-40 rounded-[46%_54%_42%_58%/55%_45%_55%_45%] bg-primary/70"
+        className="pointer-events-none absolute -right-10 -top-12 size-40 rounded-[46%_54%_42%_58%/55%_45%_55%_45%] bg-primary-soft"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-14 -left-8 size-32 rounded-[58%_42%_55%_45%/44%_56%_44%_56%] bg-leaf/30"
+        className="pointer-events-none absolute -bottom-14 -left-8 size-32 rounded-[58%_42%_55%_45%/44%_56%_44%_56%] bg-primary-soft"
       />
       <CardContent className="relative flex flex-col gap-2">
         <div className="flex justify-end">

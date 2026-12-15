@@ -331,7 +331,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: put in the repository URL, or remove the link until there is one.
 
 **33. Template leftovers in metadata.** LOW
-- Status: open.
+- **Status: partly fixed, 2026-12-15.** The `generator` tag is gone. The package is still named `my-project`.
 - Files: `app/layout.tsx:9` (`generator: 'v0.app'`), `package.json:2` (`"name": "my-project"`)
 - Rule: C-1.
 - Fix: remove `generator`, and name the package `temanbaca`.
@@ -559,3 +559,43 @@ Production build in Chromium, at 360, 414, 640, 768, 1024, 1280 and 1600px, in b
 
 **Not checked:** a real phone, iOS Safari, a screen reader, and the real Indonesian voice. This browser has none, so the
 demo was tested with a stand-in voice and with no voice at all.
+
+## Colour audit, 2026-12-15
+
+The palette moved to 60/30/10 (DESIGN.md, Colour): cream base, soft yellow and Cil brown as support, action yellow and
+practice blue as accents. Same reading and dials as before.
+
+### Found and fixed in this round
+
+- With white gone, the selected language button was cream on near-cream and could not be told apart. Selected states
+  are now Cil brown with cream text, in the whole app. (R-25, R-39)
+- The ink focus outline would have been 1.27:1 on Cil brown. It is cream on the brown bands. (R-32)
+- Passage cards covered the reading background the child had chosen with white. The passage now sits on that colour.
+- The tiles inside *Cara membaca* were a box in a box; they are gone. (R-12, R-14)
+
+### Still open
+
+- **The reading screen can open scrolled down.** MEDIUM, not new. Opening a passage from lower on the home page keeps the
+  scroll position, so the child may start in the middle of the text (764px down at 360px wide, 365px at 1280px).
+- **14, team names**, and the package name in 33.
+
+### Delivery Gate, scoped to the colour change
+
+Production build in Chromium at 360 and 1280px: landing, onboarding, home, settings, reading, result, practice and
+completion, with the Krem and Biru muda backgrounds, and Abu muda on the settings page.
+
+| Rule | Result | Evidence |
+| --- | --- | --- |
+| R-25 contrast | PASS | Every visible text measured against its real background; the lowest is 5.14:1 (4.94:1 on the darkest grain in the hero). Table in DESIGN.md |
+| R-29 palette | PASS | Three core colours and one accent; blue is the reserved practice signal. No element has a white background or fill |
+| R-01 colour purpose | PASS | One reason per colour, with the exceptions for action yellow listed, in DESIGN.md |
+| R-03 mobile | PASS | No sideways scroll on any screen |
+| R-05 layout | PASS | Step numbers in circles are the owner's choice (DESIGN.md conflict 8) |
+| R-32 keyboard | PASS | 3px outline: ink on light bands, cream on Cil brown (measured on a source link and the footer link) |
+| R-35 verified | PASS | Build, type check, and the whole practice flow in Mode demo; no console errors |
+| R-02, R-38 copy | PASS | No copy changed; *Mode demo* is still on every screen with sample results |
+| Liveliness | PASS | One action-yellow sun, in the hero; one yellow button per screen |
+
+Untouched blocks (outside this edit): N/A.
+
+**Not checked:** a real phone, iOS Safari, and a screen reader.

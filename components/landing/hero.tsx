@@ -10,7 +10,7 @@ type HeroProps = {
 
 export function Hero({ copy }: HeroProps) {
   return (
-    <section className="paper-grain relative overflow-hidden bg-background">
+    <section className="paper-grain relative overflow-hidden bg-primary-soft">
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pt-16 sm:px-8 md:min-h-[34rem] md:grid-cols-2 md:gap-8 md:pt-0">
         <div className="flex flex-col items-start gap-6 self-center md:pb-16">
           <h1 className="whitespace-nowrap text-[clamp(2.125rem,10vw,3.5rem)] font-bold leading-tight md:text-[clamp(2.25rem,4.6vw,4rem)]">
@@ -28,7 +28,7 @@ export function Hero({ copy }: HeroProps) {
           </div>
         </div>
         <div className="relative flex items-end justify-center self-end pb-4">
-          <SunDisc className="w-72 md:w-84 lg:w-104" />
+          <SunDisc tone="action" className="w-72 md:w-84 lg:w-104" />
           <Cil once state="wave" className="relative size-60 md:size-72 lg:size-80" />
         </div>
       </div>

@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: 'TemanBaca - Teman latihan membaca untuk anak disleksia',
   description:
     'Latihan membaca dalam bahasa Indonesia untuk anak disleksia usia 7 sampai 12 tahun: dengarkan, baca, lalu latih kata yang sulit.',
-  generator: 'v0.app',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#FFC83D',
+  themeColor: '#FBF7EE',
 }
 
 export default function RootLayout({

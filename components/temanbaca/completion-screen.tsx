@@ -44,7 +44,7 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 pb-12 pt-10 sm:px-8">
-      <Card as="section" aria-labelledby="completion-heading" className="relative sm:[--card-spacing:--spacing(8)]">
+      <Card as="section" aria-labelledby="completion-heading" className="relative bg-primary-soft sm:[--card-spacing:--spacing(8)]">
         <CardContent className="flex flex-col items-center gap-6 text-center">
           <Confetti />
           <Cil state="cheer" size="lg" />
@@ -62,7 +62,7 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
                     initial={calm ? { opacity: 0 } : { x: offset.x, y: offset.y, scale: 0.5, opacity: 0 }}
                     animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
                     transition={calm ? { duration: DURATION.base } : { duration: 0.9, ease: EASE_OUT, delay: 0.4 + index * 0.15 }}
-                    className="flex min-h-12 items-center gap-2 rounded-full border border-warm-border bg-secondary px-4 text-lg font-semibold"
+                    className="flex min-h-12 items-center gap-2 rounded-full border border-warm-border bg-card px-4 text-lg font-semibold"
                   >
                     <Check aria-hidden="true" className="size-5 text-accent" />
                     {entry.text}

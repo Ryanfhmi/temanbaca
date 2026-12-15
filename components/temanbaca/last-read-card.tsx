@@ -9,7 +9,7 @@ type LastReadCardProps = {
 
 export function LastReadCard({ passage, onResume }: LastReadCardProps) {
   return (
-    <Card as="section" size="sm" aria-labelledby="last-read-heading">
+    <Card as="section" size="sm" aria-labelledby="last-read-heading" className="bg-primary-soft">
       <CardContent className="flex flex-wrap items-center gap-4">
         <img src={passage.illustration} alt="" className="size-20 shrink-0 rounded-2xl object-cover" />
         <div className="flex min-w-0 flex-1 basis-40 flex-col gap-1">

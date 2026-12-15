@@ -89,7 +89,7 @@ export function ResultScreen({
 
         <SessionSteps current={allPracticed || practiceWords.length === 0 ? 'selesai' : 'latih'} />
 
-        <Card as="section" aria-labelledby="result-heading">
+        <Card as="section" aria-labelledby="result-heading" className="bg-primary-soft">
           <CardHeader>
             <CardTitle id="result-heading" aria-live="polite" className="text-2xl">
               {headlineFor(practiceWords.length, allPracticed)}
@@ -161,7 +161,7 @@ export function ResultScreen({
           </ul>
         )}
 
-        <Card as="article" className="sm:[--card-spacing:--spacing(8)]">
+        <Card as="article" className="bg-transparent sm:[--card-spacing:--spacing(8)]">
           <CardContent className="flex flex-col gap-6">
             <motion.img
               layoutId={calm ? undefined : `passage-art-${passage.id}`}

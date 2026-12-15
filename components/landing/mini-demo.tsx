@@ -57,11 +57,11 @@ export function MiniDemo({ copy, sentence }: MiniDemoProps) {
       title={copy.title}
       body={copy.body}
       pictureSide="left"
-      className="bg-card"
+      className="bg-background"
       picture={
         <div className="mx-auto flex w-full max-w-md md:max-w-none flex-col items-center">
           <Cil once state={spokenSyllable === null || calm ? 'idle' : 'listening'} className="size-36" />
-          <div className="w-full overflow-hidden rounded-3xl border border-warm-border bg-background">
+          <div className="w-full overflow-hidden rounded-3xl border border-warm-border bg-primary-soft">
             <div className="p-6">
               <PassageText
                 text={sentence.text}
@@ -72,7 +72,7 @@ export function MiniDemo({ copy, sentence }: MiniDemoProps) {
                 practiceHint="Dengar suku katanya"
               />
             </div>
-            <div className="flex min-h-40 flex-col items-center justify-center gap-4 border-t border-warm-border bg-primary-soft p-6">
+            <div className="flex min-h-40 flex-col items-center justify-center gap-4 border-t border-warm-border bg-background p-6">
               {selected === null ? (
                 <p className="text-balance text-center text-lg leading-relaxed">{copy.hint}</p>
               ) : (
@@ -93,7 +93,7 @@ export function MiniDemo({ copy, sentence }: MiniDemoProps) {
                           : { ...POP_SPRING, delay: index * CHIP_STAGGER_S }
                       }
                       className={`flex min-h-12 min-w-14 items-center justify-center rounded-2xl px-4 text-2xl font-semibold transition-colors ${
-                        spokenSyllable === index ? 'bg-primary' : 'bg-card'
+                        spokenSyllable === index ? 'bg-primary' : 'bg-primary-soft'
                       }`}
                     >
                       {syllable}

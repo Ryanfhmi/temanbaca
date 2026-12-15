@@ -17,7 +17,7 @@ export function ListeningCard() {
           {Array.from({ length: DOT_COUNT }, (_, index) => (
             <motion.span
               key={index}
-              className="size-3.5 rounded-full bg-primary"
+              className="size-3.5 rounded-full bg-cil-brown"
               animate={calm ? undefined : { y: [0, -14, 0] }}
               transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut', delay: index * 0.12 }}
             />

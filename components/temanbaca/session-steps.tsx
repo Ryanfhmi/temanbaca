@@ -19,7 +19,7 @@ type SessionStepsProps = {
   className?: string
 }
 
-/** Four small segments above the card. The current step fills with yellow; finished steps keep a soft fill. */
+/** Four small segments above the card. The current step fills with Cil brown; finished steps keep a soft fill. */
 export function SessionSteps({ current, className = '' }: SessionStepsProps) {
   const calm = useCalmMotion()
   const currentIndex = STEPS.findIndex((step) => step.id === current)
@@ -36,14 +36,14 @@ export function SessionSteps({ current, className = '' }: SessionStepsProps) {
               <span aria-hidden="true" className="relative h-2 overflow-hidden rounded-full bg-border">
                 {calm ? (
                   <motion.span
-                    className="absolute inset-0 rounded-full bg-primary-pressed"
+                    className="absolute inset-0 rounded-full bg-cil-brown"
                     initial={status === 'current' ? { opacity: 0 } : false}
                     animate={{ opacity: filled ? 1 : 0 }}
                     transition={{ duration: 0.3 }}
                   />
                 ) : (
                   <motion.span
-                    className="absolute inset-0 origin-left rounded-full bg-primary-pressed"
+                    className="absolute inset-0 origin-left rounded-full bg-cil-brown"
                     initial={status === 'current' ? { scaleX: 0, opacity: 1 } : false}
                     animate={{ scaleX: filled ? 1 : 0 }}
                     transition={{ scaleX: FILL_SPRING }}

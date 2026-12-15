@@ -10,7 +10,7 @@ type ClosingProps = {
 
 export function Closing({ copy }: ClosingProps) {
   return (
-    <section aria-labelledby="closing-heading" className="relative overflow-hidden bg-primary-soft">
+    <section aria-labelledby="closing-heading" className="relative overflow-hidden bg-background">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 px-4 pt-20 sm:px-8 md:pt-28">
         <Reveal className="relative z-10 flex flex-col items-center gap-4 text-center">
           <h2 id="closing-heading" className="text-balance text-3xl font-bold leading-tight md:text-display">

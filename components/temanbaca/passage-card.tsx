@@ -38,7 +38,7 @@ export function PassageCard({ passage, isNew, onSelect }: PassageCardProps) {
       type="button"
       onClick={() => onSelect(passage)}
       aria-label={`Baca ${passage.title}, tingkat ${levelLabel}, sekitar ${minutes} menit${isNew ? ', baru' : ''}`}
-      className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-warm-border bg-card text-left shadow-soft transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/25 focus-visible:outline-offset-4 motion-safe:hover:-translate-y-1 active:scale-[0.98] motion-reduce:active:scale-100"
+      className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-warm-border bg-primary-soft text-left shadow-soft transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/25 focus-visible:outline-offset-4 motion-safe:hover:-translate-y-1 active:scale-[0.98] motion-reduce:active:scale-100"
     >
       {isNew && (
         <Badge aria-hidden="true" className="absolute left-4 top-4 z-10 shadow-soft">

@@ -247,8 +247,8 @@ export function Cil({ state = 'idle', size = 'md', look = 'center', still = fals
                   style={pivot(cx, EYE_Y)}
                 >
                   <circle cx={cx} cy={EYE_Y} r={8.5} fill={INK} />
-                  <circle cx={cx + 2.6} cy={EYE_Y - 2.8} r={2.8} fill="#FFFFFF" />
-                  <circle cx={cx - 2.8} cy={EYE_Y + 3} r={1.3} fill="#FFFFFF" />
+                  <circle cx={cx + 2.6} cy={EYE_Y - 2.8} r={2.8} fill="#FBF7EE" />
+                  <circle cx={cx - 2.8} cy={EYE_Y + 3} r={1.3} fill="#FBF7EE" />
                 </motion.g>
               </motion.g>
             )}

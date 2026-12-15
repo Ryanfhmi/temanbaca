@@ -157,7 +157,7 @@ export function ReadingScreen({
           </button>
           <p className="flex min-w-0 flex-wrap items-center justify-center gap-x-2 gap-y-1 text-lg font-semibold">
             Membaca
-            {demoMode && <Badge>Mode demo</Badge>}
+            {demoMode && <Badge variant="secondary">Mode demo</Badge>}
           </p>
           <button
             type="button"
@@ -174,7 +174,7 @@ export function ReadingScreen({
         {isListening ? (
           <ListeningCard />
         ) : (
-          <Card as="article" className="sm:[--card-spacing:--spacing(8)]">
+          <Card as="article" className="bg-transparent sm:[--card-spacing:--spacing(8)]">
             <CardContent className="flex flex-col gap-6">
               <motion.img
                 layoutId={calm ? undefined : `passage-art-${passage.id}`}

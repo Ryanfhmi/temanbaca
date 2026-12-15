@@ -6,14 +6,14 @@ import { cn } from '@/lib/utils'
 
 /*
  * shadcn Switch (base-nova), sized for children: 48px tall track, 40px thumb.
- * The thumb has an ink outline so its position reads on both the yellow and the neutral track.
+ * The thumb has an ink outline so its position reads on both the brown and the neutral track.
  */
 function Switch({ className, ...props }: SwitchPrimitive.Root.Props) {
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        'peer group/switch relative inline-flex h-12 w-20 shrink-0 items-center rounded-full p-1 transition-colors duration-150 focus-visible:outline-offset-4 data-checked:bg-primary data-unchecked:bg-muted data-disabled:cursor-not-allowed data-disabled:opacity-50',
+        'peer group/switch relative inline-flex h-12 w-20 shrink-0 items-center rounded-full p-1 transition-colors duration-150 focus-visible:outline-offset-4 data-checked:bg-cil-brown data-unchecked:bg-muted data-disabled:cursor-not-allowed data-disabled:opacity-50',
         className,
       )}
       {...props}

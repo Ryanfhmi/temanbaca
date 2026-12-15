@@ -36,7 +36,7 @@ function Slider({ className, defaultValue, value, min = 0, max = 100, thumbLabel
           data-slot="slider-track"
           className="relative h-2 w-full grow overflow-hidden rounded-full bg-muted select-none"
         >
-          <SliderPrimitive.Indicator data-slot="slider-range" className="h-full bg-primary select-none" />
+          <SliderPrimitive.Indicator data-slot="slider-range" className="h-full bg-cil-brown select-none" />
         </SliderPrimitive.Track>
         {values.map((_, index) => (
           <SliderPrimitive.Thumb

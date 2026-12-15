@@ -52,7 +52,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
       <StickerShelf />
 
       {!isOnline && (
-        <p role="status" className="rounded-2xl bg-card p-4 text-base leading-relaxed shadow-soft">
+        <p role="status" className="rounded-2xl border border-warm-border bg-card p-4 text-base leading-relaxed shadow-soft">
           Kamu sedang offline. Bacaan yang sudah dibuka tetap bisa dibaca.
         </p>
       )}

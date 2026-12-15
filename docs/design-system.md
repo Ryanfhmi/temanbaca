@@ -15,7 +15,7 @@ The companion character **Cil**, an original small mouse-deer (*kancil*) from In
 
 ### Do's and Don'ts
 
-- **Do** keep the default background cream (`#FBF7EE`) and reading cards crisp white (`#FFFFFF`) with wide letter and line spacing. Children may switch the background to Biru muda or Abu muda.
+- **Do** keep the default background cream (`#FBF7EE`) and set the passage directly on it, with wide letter and line spacing. No surface is pure white. Children may switch the background to Biru muda or Abu muda.
 - **Do** use `practice-blue` (`#2563EB`) **for practice words only**: practice-word underlines, the check on a practised word, and the borders of practice word cards.
 - **Do** keep one primary (yellow) button per screen.
 - **Do** keep Cil beside, above, or in the bottom dock, never overlapping reading passages or target words.
@@ -26,17 +26,18 @@ The companion character **Cil**, an original small mouse-deer (*kancil*) from In
 
 ## Colors
 
-The palette anchors on a warm cream paper ground (`#FBF7EE`) and soft charcoal ink (`#1F2933`) to minimize contrast glare. **Sun Yellow** (`#FFC83D`) powers the one primary action per screen and selected states, while **Practice Blue** (`#2563EB`) is strictly reserved for practice words.
+The palette anchors on a warm cream paper ground (`#FBF7EE`) and soft charcoal ink (`#1F2933`) to minimize contrast glare. Soft yellow (`#FFEDB8`) and Cil brown (`#4A3426`) support it. **Action yellow** (`#FFC83D`) powers the one primary action per screen, while **Practice Blue** (`#2563EB`) is strictly reserved for practice words.
 
 ```yaml
 colors:
   background: "#FBF7EE"          # cream ground, default reading background
   foreground: "#1F2933"          # ink text; also the focus ring (3px outline)
-  card: "#FFFFFF"
-  primary: "#FFC83D"             # sun yellow
+  card: "#FBF7EE"                # same cream; cards are told apart by border and shadow
+  primary: "#FFC83D"             # action yellow: primary buttons (exceptions in DESIGN.md)
   primary-foreground: "#1F2933"
-  primary-pressed: "#F2A900"     # 3D bottom edge of primary buttons, session-strip fill
-  primary-soft: "#FFF4D3"        # very light yellow, landing section background only
+  primary-pressed: "#D9A21B"     # 3D bottom edge of primary buttons
+  primary-soft: "#FFEDB8"        # soft yellow: bands and cards
+  cil-brown: "#4A3426"           # dark bands, footer, step badges, selected states; cream text
   secondary: "#F3EEE2"           # warm surface: hover, chips, syllable tiles
   muted: "#EFE9DC"
   muted-foreground: "#5B6472"    # secondary text
@@ -44,7 +45,6 @@ colors:
   accent-soft: "#BFD4F8"         # practised-word underline, word-card border
   border: "#E7E0D0"
   warm-border: "#E9D9BD"         # 1px card border
-  leaf: "#8BC34A"                # decorative blobs only, never feedback
 
 reading-backgrounds:             # chosen by the child in Pengaturan tampilan
   krem: "#FBF7EE"
@@ -52,7 +52,7 @@ reading-backgrounds:             # chosen by the child in Pengaturan tampilan
   abu-muda: "#EEF0F2"
 ```
 
-Contrast (WCAG AA, measured in the app): ink text is at least 12.2:1 on every surface; `muted-foreground` is at least 5.2:1 on all three reading backgrounds and on white. Never put `muted-foreground` on yellow (3.87:1).
+The 60/30/10 split, the exceptions for action yellow and every measured contrast ratio are in [DESIGN.md](../DESIGN.md#colour). Never put `muted-foreground` on action yellow (3.87:1).
 
 ## Typography
 
@@ -122,7 +122,7 @@ The floating reading dock is inset 16px, so its edges line up with the page cont
 
 ## Elevation & Depth
 
-Hierarchy relies on **tonal layering and soft warm borders**. White cards sit on the cream background with a `1px` `warm-border` and the single shadow token. There is no other shadow in the app.
+Hierarchy relies on **tonal layering and soft warm borders**. Cards sit on the cream background with a `1px` `warm-border` and the single shadow token. There is no other shadow in the app.
 
 ```yaml
 elevation:
@@ -152,7 +152,7 @@ Buttons are tactile: a 4px bottom edge that collapses while the face drops 4px w
 button:
   variants:
     default:   "yellow face, primary-pressed edge; the one primary action per screen"
-    secondary: "white face, 1px border, bottom edge ink at 18% so it tints with any reading background"
+    secondary: "cream face, 1px border, bottom edge ink at 18% so it tints with any reading background"
     ghost:     "no fill; dismiss actions such as Nanti saja"
   sizes:
     pill:    "min-height 48px, 18px label"
@@ -187,7 +187,7 @@ motion:
 
 ## Cil
 
-An original kancil, drawn flat and front-on as a head-and-shoulders bust: a round head, two tall leaf-shaped ears angled outward with cream inner ears, big dark eyes with two white highlights, a small cream muzzle with a dark nose, a simple smile and soft peach cheeks. The rounded shoulders and cream chest are cut off by the bottom edge, so Cil sits on whatever edge holds it (the dock button, the greeting card). The hooves stay hidden below that edge and only rise for cheer and wave.
+An original kancil, drawn flat and front-on as a head-and-shoulders bust: a round head, two tall leaf-shaped ears angled outward with cream inner ears, big dark eyes with two cream highlights, a small cream muzzle with a dark nose, a simple smile and soft peach cheeks. The rounded shoulders and cream chest are cut off by the bottom edge, so Cil sits on whatever edge holds it (the dock button, the greeting card). The hooves stay hidden below that edge and only rise for cheer and wave.
 
 ```yaml
 cil:

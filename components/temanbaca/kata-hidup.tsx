@@ -39,7 +39,7 @@ export function KataHidup({ word, className = '' }: KataHidupProps) {
   return (
     <motion.span
       aria-hidden="true"
-      className={`pointer-events-none flex size-11 items-center justify-center rounded-full bg-primary text-foreground shadow-soft ${className}`}
+      className={`pointer-events-none flex size-11 items-center justify-center rounded-full bg-primary-soft text-foreground shadow-soft ${className}`}
       initial={{ opacity: 0 }}
       animate={{ opacity: [0, 1, 1, 0] }}
       transition={{ duration: SHOW_MS / 1000, times: [0, 0.15, 0.8, 1] }}

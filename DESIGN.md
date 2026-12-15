@@ -42,7 +42,7 @@ to 5 (lively). Energy rises after the child has read, never while they read:
 These start from the British Dyslexia Association style guide, plus the owner's own decisions for this app. They
 win over any general design rule, including antislop (see [Conflicts with antislop](#conflicts-with-antislop)).
 
-1. **Colours.** Background cream `#FBF7EE`, text ink `#1F2933`, primary yellow `#FFC83D`. Blue `#2563EB` is
+1. **Colours.** Background cream `#FBF7EE`, never pure white; text ink `#1F2933`; action yellow `#FFC83D`. Blue `#2563EB` is
    used **only** for words to practise: the practice underline, the check on a practised word and the border of
    a practice word card. Nothing else is blue.
 2. **No red or green for right or wrong.** No red error states, no green ticks, no X marks, and no green at a
@@ -64,23 +64,67 @@ win over any general design rule, including antislop (see [Conflicts with antisl
 
 ## Colour
 
+**60 / 30 / 10**, measured by area: mostly cream, some warm support, very little accent.
+
 ```yaml
-background: "#FBF7EE"   # cream paper; less glare than white, BDA recommendation
-foreground: "#1F2933"   # soft ink, over 12:1 on cards and reading backgrounds, 9.54:1 on yellow; softer than pure black
-card: "#FFFFFF"         # reading cards sit on the cream as crisp paper
-primary: "#FFC83D"      # sun yellow: one primary action per screen, selected chips, the karaoke pill
-primary-pressed: "#F2A900"
-primary-soft: "#FFF4D3"  # very light yellow; landing section background only
-practice: "#2563EB"     # practice words only (token: accent)
-practice-soft: "#BFD4F8" # practised-word underline and practice card border (token: accent-soft)
-muted-foreground: "#5B6472"  # secondary text, 5:1 or more on cards and reading backgrounds; never on yellow
-leaf: "#8BC34A"         # decorative blobs on calm surfaces only; never beside feedback or celebration
+# 60%, the base
+background: "#FBF7EE"       # cream paper; card uses the same value, so cards are told apart by border and shadow
+foreground: "#1F2933"       # soft ink text; softer than pure black
+# 30%, support: one warm family
+primary-soft: "#FFEDB8"     # soft yellow: bands and cards
+cil-brown: "#4A3426"        # dark bands, footer, step badges, selected chips; cream text on it
+# 10%, accent
+primary: "#FFC83D"          # action yellow: the one primary action per screen
+primary-pressed: "#D9A21B"  # the bottom edge of the primary button
+practice: "#2563EB"         # practice words only (token: accent)
+practice-soft: "#BFD4F8"    # practised-word underline and practice card border (token: accent-soft)
+# neutrals inside the cream family
+muted-foreground: "#5B6472" # secondary text; never on action yellow
+secondary: "#F3EEE2"        # unselected chips, syllable tiles, quiet badges
+muted: "#EFE9DC"            # hover and tracks
 ```
 
-- One reason per colour: cream lowers glare, ink keeps contrast high without harshness, yellow is the single
-  "press here", blue means "practise this word" and nothing else.
-- The active palette is cream, ink and yellow. Blue is a reserved signal, not a decorative accent.
+- **No pure white.** Dyslexia guidance prefers cream or pastel over bright white, so no surface is `#FFFFFF`.
+- **Action yellow means "press here".** It is used for primary buttons, and in four places that cannot be taken for a
+  button: the sun (hero, logo dot, stickers), the large numbers on Cil brown, the marker that follows the voice
+  (karaoke pill, spoken syllable), and the stars of a celebration.
+- **Selected is Cil brown, not yellow**: chips, the switch, the slider, the language button and the session steps.
+  Cream on brown is also far easier to see than yellow on cream (10.85:1 against 1.45:1).
+- **Practice blue is never text and never decoration.** The word itself stays ink; blue is the line under it.
+- The passage sits directly on the background the child chose, so *Biru muda* and *Abu muda* are really behind the words.
 - Status is always told in words first. Colour only repeats what the words already say.
+
+### Contrast
+
+WCAG AA asks 4.5:1 for text and 3:1 for large text and for signs that carry meaning. Computed from the tokens, and
+checked in the running app on the landing page and every app screen at 360 and 1280px.
+
+| Text | Background | Ratio | Where |
+| --- | --- | --- | --- |
+| Ink | Cream | 13.80:1 | Most text |
+| Ink | Biru muda `#E8F1FC` | 12.94:1 | Reading background |
+| Ink | Abu muda `#EEF0F2` | 12.92:1 | Reading background |
+| Ink | Secondary | 12.74:1 | Unselected chips, syllable tiles, *Mode demo* |
+| Ink | Soft yellow | 12.69:1 | Hero, safety band, reading cards |
+| Ink | Muted | 12.20:1 | Hovered chips |
+| Ink | Karaoke pill | 10.94:1 or more | On all three reading backgrounds |
+| Cream | Cil brown | 10.85:1 | Teachers band, footer, selected chips, step numbers |
+| Ink | Action yellow | 9.54:1 | Primary buttons |
+| Action yellow | Cil brown | 7.50:1 | Large numbers only |
+| Grey | Cream | 5.59:1 | Secondary text |
+| Grey | Biru muda / Abu muda | 5.25:1 / 5.24:1 | Secondary text |
+| Grey | Secondary | 5.17:1 | Unselected language button |
+| Grey | Soft yellow | 5.14:1 | Secondary text; 4.94:1 on the darkest grain of the hero |
+
+| Sign, not text | Background | Ratio |
+| --- | --- | --- |
+| Practice blue line or check | Cream / soft yellow | 4.83:1 / 4.44:1 |
+| Ink focus outline | Cream / soft yellow | 13.80:1 / 12.69:1 |
+| Cream focus outline | Cil brown | 10.85:1 |
+
+Never use: grey on action yellow (3.87:1), blue as text on soft yellow (4.44:1), ink on Cil brown (1.27:1), yellow
+text on cream or soft yellow (1.45:1, 1.33:1). The yellow button face is also low against cream, so a button is never
+recognised by colour alone: it always has an ink label, a darker edge and a pill shape.
 
 ## Typography
 
@@ -113,8 +157,9 @@ leaf: "#8BC34A"         # decorative blobs on calm surfaces only; never beside f
 A slow, friendly rhythm: one idea per section, then room to breathe.
 
 - Each section has **one focus**: a short bold headline, one or two sentences, one Cil illustration. No card grids.
-- The illustration alternates right and left. Section backgrounds alternate cream, white and very light yellow
-  (`primary-soft`).
+- The illustration alternates right and left. The bands, from top to bottom: soft yellow (hero, with the one
+  action-yellow sun), cream (mini demo, steps), soft yellow (safety), Cil brown (teachers and parents), cream
+  (closing), Cil brown (footer). Suns outside the hero are soft yellow.
 - The primary action has one name everywhere, *Mulai membaca*, and one yellow button per screen.
 - The mini demo shows the real interaction with the real voice. Anything that describes checking a child's voice
   carries the *Mode demo* note, and plans are written as plans.
@@ -186,9 +231,9 @@ Built on shadcn/ui primitives (Base UI) in `components/ui/`, rethemed to these r
 
 | Component | File | Direction |
 | --- | --- | --- |
-| Button | `components/ui/button.tsx` | Tactile pills with a 4px bottom edge that collapses on press. One yellow primary per screen; secondary is white; ghost only for dismiss. |
-| Card | `components/ui/card.tsx` | White paper on cream, 1px warm border, `shadow-soft`. One card layer per group, no card in a card. |
-| Toggle group (chips) | `components/ui/toggle-group.tsx` | 48px pills, selected = yellow. Level filter, letter spacing, background, *Gerakan*. |
+| Button | `components/ui/button.tsx` | Tactile pills with a 4px bottom edge that collapses on press. One yellow primary per screen; secondary is cream with a border; ghost only for dismiss. |
+| Card | `components/ui/card.tsx` | Cream paper with a 1px warm border; soft yellow for reading cards, the result headline and completion, `shadow-soft`. One card layer per group, no card in a card. |
+| Toggle group (chips) | `components/ui/toggle-group.tsx` | 48px pills, selected = Cil brown. Level filter, letter spacing, background, *Gerakan*. |
 | Slider | `components/ui/slider.tsx` | Font size, 22 to 34px in steps of 2, 48px hit area. |
 | Switch | `components/ui/switch.tsx` | Mode demo only. |
 | Bottom sheet | `components/temanbaca/bottom-sheet.tsx` | Practice card. Focus stays inside; Escape, the backdrop and swiping down close it. |
@@ -200,7 +245,7 @@ Built on shadcn/ui primitives (Base UI) in `components/ui/`, rethemed to these r
 | Icons | `lucide-react` | One stroke width (1.75px), always with a text label or an accessible name. Stars and sparkles only for celebration. No emoji. |
 
 Every interactive element: a native `button` or `a`, `cursor: pointer`, a visible focus outline (3px ink,
-offset 3px, on every reading background), and distinct hover, pressed and disabled states.
+offset 3px, on every reading background; cream on Cil brown), and distinct hover, pressed and disabled states.
 
 ## What we never do
 
@@ -242,4 +287,8 @@ dyslexia rules above disagree, the dyslexia rules win. Each conflict, and how we
    we do not use scores. They appear only when a word is practised or a session ends, never as feature icons or
    ratings.
 7. **R-29 (2 to 3 core colours plus 1 accent).** Practice blue sits outside that budget: it is a reserved
-   signal with one meaning, not an accent.
+   signal with one meaning, not an accent. The core colours are cream, soft yellow and Cil brown, with action yellow
+   as the accent.
+8. **R-05 (three steps with numbers in circles).** The owner asked for step numbers in Cil-brown circles on the landing
+   page. The app really has these three steps, and they are laid out as a path rather than a row of equal cards.
+   *Decided by the owner on 2026-12-15.*

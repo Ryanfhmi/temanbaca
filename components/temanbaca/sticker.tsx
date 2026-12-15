@@ -32,7 +32,7 @@ const SIZES = {
   lg: { box: 'size-24 border-[5px]', icon: 'size-12' },
 }
 
-/** A die-cut sticker: coloured disc, thick white rim, slight tilt. */
+/** A die-cut sticker: coloured disc, thick cream rim, slight tilt. */
 export function Sticker({ passageId, size = 'sm', tilt = -6 }: StickerProps) {
   const { Icon, color } = stickerFor(passageId)
   const classes = SIZES[size]
@@ -40,7 +40,7 @@ export function Sticker({ passageId, size = 'sm', tilt = -6 }: StickerProps) {
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full border-white text-foreground shadow-soft ${classes.box}`}
+      className={`flex shrink-0 items-center justify-center rounded-full border-card text-foreground shadow-soft ${classes.box}`}
       style={{ backgroundColor: color, rotate: `${tilt}deg` }}
     >
       <Icon className={classes.icon} />

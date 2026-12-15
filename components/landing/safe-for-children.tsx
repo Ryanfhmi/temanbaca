@@ -14,11 +14,11 @@ export function SafeForChildren({ copy }: SafeForChildrenProps) {
       title={copy.title}
       body={copy.body}
       pictureSide="right"
-      className="bg-background"
+      className="bg-primary-soft"
       picture={
         <div
           aria-hidden="true"
-          className="relative mx-auto flex w-full max-w-md md:max-w-none flex-col items-center gap-4 overflow-hidden rounded-3xl bg-card pt-8"
+          className="relative mx-auto flex w-full max-w-md md:max-w-none flex-col items-center gap-4 overflow-hidden rounded-3xl bg-background pt-8"
         >
           <p lang="id" className="relative rounded-2xl bg-primary-soft px-6 py-3 text-lg font-semibold">
             Hampir! Dengar sekali lagi

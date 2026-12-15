@@ -17,7 +17,7 @@ const labelTail = (label: string) => label.slice(label.lastIndexOf(' ') + 1)
 function OpenBook() {
   return (
     <svg viewBox="0 0 200 76" aria-hidden="true" className="absolute bottom-0 left-1/2 w-56 -translate-x-1/2">
-      <path d="M4 20 H196 V76 H4 Z" className="fill-primary-pressed" />
+      <path d="M4 20 H196 V76 H4 Z" className="fill-cil-brown" />
       <path d="M100 22 C80 8 40 6 12 12 V76 H100 Z" className="fill-card" />
       <path d="M100 22 C120 8 160 6 188 12 V76 H100 Z" className="fill-secondary" />
       <g fill="none" strokeWidth={4} strokeLinecap="round" className="stroke-border">
@@ -37,28 +37,29 @@ export function ForGuardians({ copy, stats }: ForGuardiansProps) {
       title={copy.title}
       body={copy.body}
       pictureSide="left"
-      className="bg-card"
+      className="bg-cil-brown"
+      onDark
       picture={
-        <div className="relative mx-auto flex w-full max-w-md md:max-w-none justify-center overflow-hidden rounded-3xl bg-primary-soft pt-10">
+        <div className="relative mx-auto flex w-full max-w-md md:max-w-none justify-center overflow-hidden rounded-3xl bg-background pt-10">
           <SunDisc className="w-64" />
           <CilOnScroll state="listening" className="mb-6 size-56" />
           <OpenBook />
         </div>
       }
     >
-      <ul aria-label={stats.label} className="grid gap-10 border-t border-warm-border pt-12 md:grid-cols-3 md:gap-8">
+      <ul aria-label={stats.label} className="grid gap-10 border-t border-background/30 pt-12 md:grid-cols-3 md:gap-8">
         {stats.items.map((item) => (
           <li key={item.source.href} className="flex flex-col gap-2">
-            <p className="text-display font-bold">
+            <p className="text-6xl font-bold text-primary">
               {new Intl.NumberFormat(stats.locale).format(item.value)}
               {item.suffix}
             </p>
-            <p className="max-w-[34ch] text-lg leading-relaxed text-muted-foreground">{item.caption}</p>
+            <p className="max-w-[34ch] text-lg leading-relaxed">{item.caption}</p>
             <a
               href={item.source.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="self-start py-3 text-base leading-7 text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              className="self-start py-3 text-base leading-7 underline underline-offset-4 hover:decoration-2"
             >
               {stats.sourcePrefix} {labelHead(item.source.label)}
               <span className="whitespace-nowrap">
