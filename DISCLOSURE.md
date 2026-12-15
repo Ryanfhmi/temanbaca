@@ -40,7 +40,7 @@ The hackathon asks teams to build their project substantially during build week 
 - Our own per-word classifier (LightGBM) that predicts whether a word needs practice, with a decision threshold tuned for precision.
 - Evaluation against an "ASR diff only" baseline on children's recordings: precision, recall, F1 and latency.
 - Connecting the front end to the real API: audio upload, results from the backend, and syllables from the backend.
-- Deployment on Hugging Face Spaces.
+- Deployment of a live demo (hosting decided before build week).
 - Two user-testing sessions with children and teachers, and the changes we made because of them.
 - Demo video and write-up.
 
