@@ -17,13 +17,14 @@ The hackathon asks teams to build their project substantially during build week 
 
 ### UI prototype (in this repository, up to tag `pre-buildweek`)
 - A clickable front-end prototype in Next.js, TypeScript, Tailwind CSS and shadcn/ui (on Base UI). It includes the landing page, onboarding, home, reading, results, practice, completion and settings screens, and the "Cil" mascot.
-- **It used mock data only.** There was no backend, no speech recognition, and no real analysis. `lib/api.ts` returned fake results after fixed delays, and syllables came from `lib/mock-data`. The only network requests were for the app's own static files (such as `/audio/manifest.json`), the offline service worker, and the Lexend font from Google Fonts. Recorded audio stayed in the browser. The "listen" button used the browser's built-in speech synthesis; in some browsers that voice may come from an online service.
+- **It used mock data only.** There was no backend, no speech recognition, and no real analysis. `lib/api.ts` returned fake results after fixed delays, and syllables came from `lib/mock-data`. The only network requests were for the app's own static files (such as `/audio/manifest.json`) and the offline service worker. Recorded audio stayed in the browser. The "listen" button used the browser's built-in speech synthesis; in some browsers that voice may come from an online service.
 - First generated with v0.app and explored in Google Stitch, then edited with Claude Code. The original v0 version is kept on the branch `v0-original`.
+- Accessibility and design fixes from a design audit, December 2026.
 
 ### ML exploration (separate notebooks, not part of this repository's code)
 - Fase 0 (Dec 2026): checked that a pretrained Indonesian wav2vec2 model runs on our laptop GPU and CPU, and measured latency, VRAM, WER/CER and rough word timestamps from greedy CTC decoding. A small batch script tested which simulated mistakes plain greedy decoding can see.
 - Audio used: 5 public clips from Google FLEURS (Indonesian, CC BY 4.0), plus versions where we simulated reading mistakes (inserted pauses, repeated words, changed or extra words in the target text).
-- Fase 1 onwards: <!-- TODO: e.g. own CTC forced-alignment prototype, tests on simulated miscues -->
+- Fase 1 (Dec 2026): our own CTC forced aligner (numpy, with unit tests), per-word features, tested on simulated mistakes and team recordings; latency tests of chunked processing in a local Docker container limited to 2 CPUs.
 - **None of this notebook code is copied into the final app.** Only what we learned, such as which model to use, latency numbers and known problems, informed the build-week code.
 
 ### Data collected before build week
