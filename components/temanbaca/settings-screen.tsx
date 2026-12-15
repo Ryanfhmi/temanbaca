@@ -103,6 +103,9 @@ export function SettingsScreen({ preferences, demoMode, onChange, onDemoModeChan
             <p className="text-base leading-relaxed text-muted-foreground">
               {calm ? 'Cil diam dan layar tidak bergeser.' : 'Cil berkedip dan bergerak pelan.'}
             </p>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              Mengikuti pengaturan perangkat kecuali kamu memilih sendiri.
+            </p>
           </div>
         </CardContent>
       </Card>
