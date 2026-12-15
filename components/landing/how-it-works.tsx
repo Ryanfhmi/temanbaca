@@ -1,40 +1,50 @@
+import type { CilState } from '@/components/temanbaca/cil'
+import { DemoNote } from '@/components/temanbaca/demo-note'
 import type { LandingCopy } from '@/lib/landing-copy'
+import { CilOnScroll } from './cil-on-scroll'
 import { Reveal } from './reveal'
 
 type HowItWorksProps = {
   copy: LandingCopy['how']
 }
 
+/** Same poses as in the app: listening while reading, thinking while results are prepared, encouraging in practice. */
+const STEP_POSES: CilState[] = ['listening', 'thinking', 'encourage']
+
+/** The steps zigzag on phones and walk down to the right on wider screens, so the order reads as a path. */
 export function HowItWorks({ copy }: HowItWorksProps) {
   return (
-    <section
-      id="cara-kerja"
-      aria-labelledby="how-heading"
-      className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-10 px-4 py-20 sm:px-8"
-    >
-      <Reveal>
-        <h2 id="how-heading" className="text-2xl font-semibold">
-          {copy.title}
-        </h2>
-      </Reveal>
+    <section id="cara-kerja" aria-labelledby="how-heading" className="scroll-mt-16 bg-primary-soft">
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-20 sm:px-8 md:py-28">
+        <Reveal>
+          <h2 id="how-heading" className="text-balance text-3xl font-bold leading-tight md:text-display">
+            {copy.title}
+          </h2>
+        </Reveal>
 
-      <ol className="grid gap-6 md:grid-cols-3">
-        {copy.steps.map((step, index) => (
-          <li key={step.title}>
-            <Reveal delay={index * 0.06} className="h-full">
-              <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft">
-                <div className="aspect-[4/3] w-full overflow-hidden bg-secondary">
-                  <img src={step.image} alt="" loading="lazy" className="size-full object-cover" />
+        <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+          {copy.steps.map((step, index) => (
+            <li key={step.title} className="md:nth-2:mt-14 md:nth-3:mt-28">
+              <Reveal
+                delay={index * 0.06}
+                className={`flex items-center gap-6 md:flex-col md:items-start ${index % 2 === 1 ? 'max-md:flex-row-reverse' : ''}`}
+              >
+                <div className="flex size-32 shrink-0 items-end justify-center overflow-hidden rounded-3xl bg-card md:h-52 md:w-full">
+                  <CilOnScroll state={STEP_POSES[index]} className="size-28 md:size-44" />
                 </div>
-                <div className="flex flex-col gap-2 p-6">
-                  <h3 className="text-2xl font-semibold">{step.title}</h3>
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <h3 className="text-2xl font-semibold leading-snug">
+                    {index + 1}. {step.title}
+                  </h3>
                   <p className="text-lg leading-relaxed text-muted-foreground">{step.body}</p>
                 </div>
-              </article>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+
+        <DemoNote label={copy.demoLabel}>{copy.demoNote}</DemoNote>
+      </div>
     </section>
   )
 }

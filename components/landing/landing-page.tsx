@@ -3,17 +3,22 @@
 import { useState } from 'react'
 import { MotionConfig } from 'motion/react'
 import { useCalmMotion } from '@/hooks/use-calm-motion'
+import type { DemoSentence } from '@/lib/api'
 import { LANDING_COPY, type Lang } from '@/lib/landing-copy'
-import { CtaBand } from './cta-band'
+import { Closing } from './closing'
 import { ForGuardians } from './for-guardians'
 import { Hero } from './hero'
 import { HowItWorks } from './how-it-works'
 import { LandingFooter } from './landing-footer'
 import { LandingHeader } from './landing-header'
-import { PrivacySection } from './privacy-section'
-import { StatsStrip } from './stats-strip'
+import { MiniDemo } from './mini-demo'
+import { SafeForChildren } from './safe-for-children'
 
-export function LandingPage() {
+type LandingPageProps = {
+  demoSentence: DemoSentence
+}
+
+export function LandingPage({ demoSentence }: LandingPageProps) {
   const [lang, setLang] = useState<Lang>('id')
   const calm = useCalmMotion()
   const copy = LANDING_COPY[lang]
@@ -24,11 +29,11 @@ export function LandingPage() {
         <LandingHeader copy={copy.nav} lang={lang} onLanguageChange={setLang} />
         <main>
           <Hero copy={copy.hero} />
-          <StatsStrip copy={copy.stats} />
+          <MiniDemo copy={copy.demo} sentence={demoSentence} />
           <HowItWorks copy={copy.how} />
-          <ForGuardians copy={copy.guardians} />
-          <PrivacySection copy={copy.privacy} />
-          <CtaBand copy={copy.cta} />
+          <SafeForChildren copy={copy.safe} />
+          <ForGuardians copy={copy.guardians} stats={copy.stats} />
+          <Closing copy={copy.closing} />
         </main>
         <LandingFooter copy={copy.footer} />
       </div>

@@ -2,7 +2,7 @@ type WaveDividerProps = {
   className?: string
 }
 
-/** Soft wavy edge that melts the hero's sky gradient into the card-colored section below. */
+/** The hill in front of Cil: the hero's bottom edge, in the colour of the section below. */
 export function WaveDivider({ className }: WaveDividerProps) {
   return (
     <svg

@@ -13,6 +13,8 @@ type PassageTextProps = {
   practiceIndexes?: ReadonlySet<number>
   practicedIndexes?: ReadonlySet<number>
   onPracticeSelect?: (index: number) => void
+  /** What tapping a practice word does, for its accessible name. */
+  practiceHint?: string
 }
 
 const UNDERLINE_STAGGER_MS = 150
@@ -26,6 +28,7 @@ export function PassageText({
   practiceIndexes,
   practicedIndexes,
   onPracticeSelect,
+  practiceHint = 'Buka kartu latihan',
 }: PassageTextProps) {
   const tokens = useMemo(() => tokenize(text), [text])
   const drawOrder = new Map<number, number>()
@@ -45,8 +48,8 @@ export function PassageText({
       <button
         type="button"
         onClick={() => onPracticeSelect?.(token.index)}
-        aria-label={`${token.word}, ${isPracticed ? 'sudah lancar' : 'kata untuk dilatih'}. Buka kartu latihan`}
-        className="inline-flex min-h-12 max-w-full items-center gap-1 rounded-md px-0.5 text-left align-middle focus-visible:outline-offset-4"
+        aria-label={`${token.word}, ${isPracticed ? 'sudah lancar' : 'kata untuk dilatih'}. ${practiceHint}`}
+        className="inline-flex min-h-12 max-w-full items-center gap-1 rounded-md px-0.5 text-left align-baseline focus-visible:outline-offset-4"
       >
         <span className="min-w-0">
           <span style={drawStyle} className={`practice-word ${underlineClass} pb-[0.2em]`}>

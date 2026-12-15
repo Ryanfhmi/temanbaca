@@ -3,26 +3,26 @@ import { buttonClass } from '@/components/ui/button'
 
 type LinkButtonProps = {
   href: string
-  variant?: 'primary' | 'secondary' | 'ink'
-  size?: 'md' | 'sm'
+  variant?: 'default' | 'secondary'
+  size?: 'lg' | 'sm'
   children: ReactNode
 }
 
-const SIZE_CLASSES = {
-  md: 'px-6 text-lg',
-  sm: 'px-4 text-base',
-}
+/** With calm motion the button does not press down; it dims instead. */
+const CALM_PRESS =
+  'motion-reduce:pressed:translate-y-0 motion-reduce:pressed:border-b-4 motion-reduce:pressed:mb-0 motion-reduce:pressed:opacity-80'
 
-/** Landing links reuse the app's button variants; ink is the one dark CTA on the yellow band. */
-export function LinkButton({ href, variant = 'primary', size = 'md', children }: LinkButtonProps) {
-  const className = buttonClass(
-    variant === 'primary' ? 'default' : variant,
-    'pill',
-    `focus-visible:outline-offset-4 ${SIZE_CLASSES[size]}`,
-  )
+const SIZES = {
+  lg: { size: 'pill-lg', className: 'motion-reduce:pressed:min-h-14' },
+  sm: { size: 'pill', className: 'px-4 text-base motion-reduce:pressed:min-h-12' },
+} as const
+
+/** Landing links reuse the app's tactile buttons. */
+export function LinkButton({ href, variant = 'default', size = 'lg', children }: LinkButtonProps) {
+  const { size: pill, className } = SIZES[size]
 
   return (
-    <a href={href} className={className}>
+    <a href={href} className={buttonClass(variant, pill, `focus-visible:outline-offset-4 ${CALM_PRESS} ${className}`)}>
       {children}
     </a>
   )

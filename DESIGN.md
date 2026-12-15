@@ -25,6 +25,18 @@ Dial (landing): ENERGY 2 / RHYTHM 2 / MOTION 2
   It is calm and short, and it is never on or next to the passage, apart from the two exceptions below.
 - The landing page speaks to adults and may say hello a little louder (ENERGY 2), with sections that vary.
 
+The dials (1 to 3) set the overall register. The **energy curve** sets how lively each screen may be, from 1 (calm)
+to 5 (lively). Energy rises after the child has read, never while they read:
+
+| Screen | Energy | What that allows |
+| --- | --- | --- |
+| Landing | 3 | Big short headlines, a large Cil, sections that appear once on scroll |
+| Home | 2 | A greeting wave, Cil's idle state |
+| Reading | 1 | Nothing, apart from the karaoke pill, the practice underline and the microphone dots |
+| Results | 2 | Underlines drawing in, one calm headline |
+| Practice | 3 | Syllables popping in, a small celebration per word |
+| Completion | 4 | One celebration of at most 1.5 seconds, then calm |
+
 ## Non-negotiables (dyslexia rules)
 
 These start from the British Dyslexia Association style guide, plus the owner's own decisions for this app. They
@@ -58,6 +70,7 @@ foreground: "#1F2933"   # soft ink, over 12:1 on cards and reading backgrounds, 
 card: "#FFFFFF"         # reading cards sit on the cream as crisp paper
 primary: "#FFC83D"      # sun yellow: one primary action per screen, selected chips, the karaoke pill
 primary-pressed: "#F2A900"
+primary-soft: "#FFF4D3"  # very light yellow; landing section background only
 practice: "#2563EB"     # practice words only (token: accent)
 practice-soft: "#BFD4F8" # practised-word underline and practice card border (token: accent-soft)
 muted-foreground: "#5B6472"  # secondary text, 5:1 or more on cards and reading backgrounds; never on yellow
@@ -92,18 +105,32 @@ leaf: "#8BC34A"         # decorative blobs on calm surfaces only; never beside f
 - Base radius 20px. Cards 36px, inner tiles 30px, pills for buttons, chips and badges. Rounded because it reads
   as soft and safe to a child; the karaoke pill and practice word use a tighter 16px so they hug the word.
 - One shadow token (`shadow-soft`) for cards, the dock and floating bubbles. Everything else sits flat.
-- A faint paper grain and two soft blobs belong to the landing hero only. No blur, no glass, no grids.
+- A faint paper grain belongs to the landing hero only. No blur, no glass, no grids.
+- **The landing motif is a sun and an edge**: a flat yellow sun disc with Cil looking over the edge in front of it.
+
+## Landing page
+
+A slow, friendly rhythm: one idea per section, then room to breathe.
+
+- Each section has **one focus**: a short bold headline, one or two sentences, one Cil illustration. No card grids.
+- The illustration alternates right and left. Section backgrounds alternate cream, white and very light yellow
+  (`primary-soft`).
+- The primary action has one name everywhere, *Mulai membaca*, and one yellow button per screen.
+- The mini demo shows the real interaction with the real voice. Anything that describes checking a child's voice
+  carries the *Mode demo* note, and plans are written as plans.
 
 ## Motion principles
 
+- **Motion budget**: at most ONE thing on screen moves continuously at a time. Everything else animates once when it
+  enters, then stays still. A wave, a pop or a reveal is a one-off; breathing, sound waves and shimmer are continuous.
 - **Purposeful**: every animation answers "what changed?" Pressing, a sheet opening, the voice reaching a word,
   a word practised, Cil reacting. Decoration does not move.
 - **Calm**: ease-out, no bounce on anything a child is reading, nothing flashes, shakes or loops urgently.
 - **Short**: presses 120ms, UI transitions 150 to 400ms (`DURATION` in `lib/motion-tokens.ts`), a one-off
   celebration at most 1.5s. A sequence (for example practised words arriving) finishes within 1.5s in total.
 - **Loops only while something real is happening**: audio playing, the app preparing results. When that stops, the
-  motion stops. The one exception is Cil's idle state (conflict 3). The landing hero plays once, in about 4
-  seconds, and stops on its finished frame.
+  motion stops. The one exception is Cil's idle state (conflict 3). The landing page has no loops at
+  all: Cil waves once in the hero (2.4 seconds) and cheers once at the end.
 - **The child is in control: *Gerakan: Tenang / Hidup*.** This setting on the settings page is the motion control.
   - *Tenang*: no idle loops, and transitions change opacity only. Nothing slides, scales or bounces.
   - *Hidup*: the motion described in this file.
@@ -127,7 +154,9 @@ judges, scores or hurries.
 | `encourage` | "not yet" moments | head tilts, brows up, gentle smile |
 | `wave` | greeting on the home screen | one hoof rises and waves twice |
 
-- Sizes: 40px in the reading dock, 96px on home and the practice sheet, 180px on the landing hero and completion.
+- Sizes: 40px in the reading dock, 96px on home and the practice sheet, 180px on completion, and up to 320px on the
+  landing page.
+- On the landing page Cil uses the `once` prop: a pose plays once, then holds. No blink, no breathing, no looping dots.
 - **While the child reads, Cil stays still in the `listening` pose** (the `still` prop), whether or not the
   microphone is on: no blink, no breathing, no change of pose.
 - Cil sits beside, above or in the dock. Every state and size is on the `/cil` page for review.
@@ -201,8 +230,8 @@ dyslexia rules above disagree, the dyslexia rules win. Each conflict, and how we
 3. **R-39 (anything moving longer than 5 seconds needs a pause control) against Cil's idle state.** On calm
    screens Cil may blink every 4 to 6 seconds and breathe very subtly. The pause control R-39 asks for is the
    setting *Gerakan: Tenang*, which stops both; it is on by default when the device asks for reduced motion. While
-   the child reads, Cil holds still in the listening pose. On the landing page, which has no settings, Cil holds
-   still once the hero has played. *Approved by the owner on 2026-12-15.*
+   the child reads, Cil holds still in the listening pose. On the landing page, which has no settings, Cil never
+   loops: each pose plays once and holds. *Approved by the owner on 2026-12-15.*
 4. **R-06 (wide letter-spacing as an AI typography tell).** Our reading text is tracked at 0.12em or more on
    purpose: letter spacing is an accessibility setting for readers with dyslexia. It applies to sentence-case
    reading text only, never to uppercase labels.

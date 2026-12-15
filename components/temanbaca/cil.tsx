@@ -10,12 +10,14 @@ export type CilLook = 'left' | 'right' | 'center'
 
 type CilProps = {
   state?: CilState
-  /** sm 40px (reading dock), md 96px (home, practice sheet), lg 180px (landing hero, completion). */
+  /** sm 40px (reading dock), md 96px (home, practice sheet), lg 180px (completion). */
   size?: CilSize
   /** Where Cil's eyes point when the state does not set a gaze. Eyes only; the head stays front-on. */
   look?: CilLook
   /** Holds the state's still pose: no blink, no breathing. For screens where the child is reading. */
   still?: boolean
+  /** Plays the pose once, then holds it: no blink, no breathing, no looping dots. For the landing page. */
+  once?: boolean
   className?: string
 }
 
@@ -153,11 +155,12 @@ function Mouth({ state }: { state: CilState }) {
  * is its own group so it can move alone; all motion is transforms only. The hooves sit below the
  * bottom edge and only rise for cheer and wave. With calm motion or `still`, each state is a still pose.
  */
-export function Cil({ state = 'idle', size = 'md', look = 'center', still = false, className }: CilProps) {
+export function Cil({ state = 'idle', size = 'md', look = 'center', still = false, once = false, className }: CilProps) {
   const calm = useCalmMotion()
   const animated = !calm && !still
+  const loops = animated && !once
   const pose = animated ? POSE_SPRING : STILL
-  const isBlinking = useBlink(animated)
+  const isBlinking = useBlink(loops)
   const px = SIZE_PX[size]
 
   const isListening = state === 'listening'
@@ -176,8 +179,8 @@ export function Cil({ state = 'idle', size = 'md', look = 'center', still = fals
       <motion.g
         data-part="shoulders"
         initial={{ scale: 1 }}
-        animate={animated && state === 'idle' ? { scale: [1, BREATH_SCALE, 1] } : { scale: 1 }}
-        transition={animated && state === 'idle' ? { duration: BREATH_S, repeat: Infinity, ease: 'easeInOut' } : pose}
+        animate={loops && state === 'idle' ? { scale: [1, BREATH_SCALE, 1] } : { scale: 1 }}
+        transition={loops && state === 'idle' ? { duration: BREATH_S, repeat: Infinity, ease: 'easeInOut' } : pose}
         style={pivot(60, 120)}
       >
         <path d="M10 120 C12 100 30 92 60 92 C90 92 108 100 110 120 Z" fill={COAT} />
@@ -271,9 +274,9 @@ export function Cil({ state = 'idle', size = 'md', look = 'center', still = fals
           r={dot.r}
           fill={INK}
           initial={{ scale: 0 }}
-          animate={isThinking ? (animated ? { scale: [0.7, 1.1, 0.7] } : { scale: 1 }) : { scale: 0 }}
+          animate={isThinking ? (loops ? { scale: [0.7, 1.1, 0.7] } : { scale: 1 }) : { scale: 0 }}
           transition={
-            isThinking && animated ? { duration: 1.2, repeat: Infinity, delay: index * 0.2 } : { duration: 0.2 }
+            isThinking && loops ? { duration: 1.2, repeat: Infinity, delay: index * 0.2 } : { duration: 0.2 }
           }
           style={pivot(dot.x, dot.y)}
         />

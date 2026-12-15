@@ -9,16 +9,51 @@ const UNARS_GPK = 'https://www.unars.ac.id/ojs/index.php/SENADIKA/article/downlo
 const copyId = {
   nav: {
     how: 'Cara kerja',
-    guardians: 'Untuk guru & orang tua',
-    privacy: 'Privasi',
-    tryNow: 'Coba sekarang',
+    safe: 'Aman untuk anak',
+    guardians: 'Untuk guru dan orang tua',
+    start: 'Mulai membaca',
     language: 'Pilih bahasa',
   },
   hero: {
-    title: 'Teman latihan membaca untuk anak disleksia',
-    subtitle: 'Dengarkan, baca, lalu latih kata yang sulit, dalam bahasa Indonesia.',
-    primary: 'Coba sekarang',
-    secondary: 'Lihat cara kerja',
+    title: 'Baca bersama Cil',
+    subtitle:
+      'Latihan membaca untuk anak disleksia usia 7 sampai 12 tahun. Pelan, tenang, dan dalam bahasa Indonesia.',
+    primary: 'Mulai membaca',
+    secondary: 'Untuk guru dan orang tua',
+  },
+  demo: {
+    title: 'Satu kata, pelan-pelan',
+    body: 'Kata yang perlu dilatih diberi garis biru. Ketuk katanya untuk melihat suku katanya dan mendengarnya pelan-pelan.',
+    hint: 'Coba ketuk satu kata bergaris biru.',
+    syllablesOf: 'Suku kata dari',
+    noVoice: 'Perangkat ini belum punya suara bahasa Indonesia. Suku katanya tetap bisa dibaca.',
+  },
+  how: {
+    title: 'Tiga langkah singkat',
+    steps: [
+      { title: 'Baca', body: 'Dengarkan contohnya, lalu baca keras-keras.' },
+      { title: 'Lihat kata latihan', body: 'Paling banyak tiga kata diberi garis biru.' },
+      { title: 'Latih per suku kata', body: 'Dengar pelan, lalu ucapkan lagi.' },
+    ],
+    demoLabel: 'Mode demo',
+    demoNote: 'Aplikasi ini belum memeriksa suara. Kata latihannya masih contoh.',
+  },
+  safe: {
+    title: 'Aman untuk anak',
+    body: 'Anak boleh mencoba lagi sesering yang ia mau, tanpa dinilai.',
+    items: [
+      { title: 'Tanpa warna merah', body: 'Kalau belum pas, Cil berkata: Hampir! Dengar sekali lagi.' },
+      { title: 'Tanpa skor', body: 'Tidak ada nilai, peringkat, atau poin.' },
+      {
+        title: 'Kalau ragu, tidak ditandai',
+        body: 'Ini aturan untuk pemeriksa suara yang sedang kami siapkan. Lebih baik satu kata terlewat daripada bacaan yang benar ditandai.',
+      },
+      { title: 'Suara tidak disimpan', body: 'Di versi ini, rekaman tetap di perangkat dan tidak dikirim ke mana pun.' },
+    ],
+  },
+  guardians: {
+    title: 'Untuk guru dan orang tua',
+    body: 'TemanBaca adalah teman latihan, bukan alat diagnosis. Jika Anda khawatir, bicaralah dengan tenaga profesional.',
   },
   stats: {
     label: 'Fakta singkat',
@@ -46,56 +81,10 @@ const copyId = {
       },
     ],
   },
-  how: {
-    title: 'Cara kerja',
-    steps: [
-      {
-        title: 'Dengar',
-        body: 'Dengarkan contoh bacaan dengan suara yang jelas dan pelan.',
-        image: '/landing/step-dengar.png',
-      },
-      {
-        title: 'Baca',
-        body: 'Baca keras-keras sambil merekam suaramu di perangkat.',
-        image: '/landing/step-baca.png',
-      },
-      {
-        title: 'Latih',
-        body: 'Latih kata yang bergaris biru sampai terasa lancar.',
-        image: '/landing/step-latih.png',
-      },
-    ],
-  },
-  guardians: {
-    title: 'Untuk guru & orang tua',
-    intro:
-      'TemanBaca adalah pendamping latihan, bukan alat diagnosis. Anak berlatih dengan suaranya sendiri, dan Anda bisa melihat kata mana yang perlu diulang.',
-    teacher: {
-      title: 'Untuk guru',
-      points: [
-        'Bacaan tersedia dalam tiga tingkat: mudah, sedang, dan sulit.',
-        'Kata latihan ditandai otomatis dari setiap bacaan.',
-        'Ukuran dan jarak huruf bisa diatur untuk tiap anak.',
-      ],
-    },
-    parent: {
-      title: 'Untuk orang tua',
-      points: [
-        'Anak bisa berlatih sendiri tanpa akun atau poin.',
-        'Tidak ada skor yang membuat anak merasa diuji.',
-        'Bisa dipasang di layar utama ponsel seperti aplikasi.',
-      ],
-    },
-    note: 'Catatan: TemanBaca tidak mendiagnosis disleksia. Jika ada kekhawatiran, konsultasikan dengan tenaga profesional.',
-  },
-  privacy: {
-    title: 'Suaramu tidak disimpan',
-    body: 'Rekaman hanya dipakai untuk latihan di layarmu. Tidak ada akun, tidak ada server penyimpanan suara, dan rekaman dibuang setelah latihan selesai.',
-  },
-  cta: {
-    title: 'Siap mencoba bersama anak Anda?',
-    body: 'Tidak perlu daftar. Cukup buka dan mulai dengan satu bacaan.',
-    button: 'Mulai latihan pertama',
+  closing: {
+    title: 'Siap membaca?',
+    body: 'Tidak perlu daftar. Pilih satu bacaan, lalu mulai.',
+    button: 'Mulai membaca',
   },
   footer: {
     madeFor: 'Dibuat untuk AI for Human Impact 2027',
@@ -109,16 +98,53 @@ export type LandingCopy = typeof copyId
 const copyEn: LandingCopy = {
   nav: {
     how: 'How it works',
-    guardians: 'For teachers & parents',
-    privacy: 'Privacy',
-    tryNow: 'Try it now',
+    safe: 'Safe for children',
+    guardians: 'For teachers and parents',
+    start: 'Start reading',
     language: 'Choose language',
   },
   hero: {
-    title: 'A reading practice companion for children with dyslexia',
-    subtitle: 'Listen, read aloud, then practise the words that feel hard, in Indonesian.',
-    primary: 'Try it now',
-    secondary: 'See how it works',
+    title: 'Read with Cil',
+    subtitle: 'Reading practice for children aged 7 to 12 with dyslexia. Slow, calm, and in Indonesian.',
+    primary: 'Start reading',
+    secondary: 'For teachers and parents',
+  },
+  demo: {
+    title: 'One word, slowly',
+    body: 'A word to practise gets a blue underline. Tap it to see its syllables and hear it read slowly.',
+    hint: 'Try tapping a word with a blue underline.',
+    syllablesOf: 'Syllables of',
+    noVoice: 'This device has no Indonesian voice yet. You can still read the syllables.',
+  },
+  how: {
+    title: 'Three short steps',
+    steps: [
+      { title: 'Read', body: 'Listen to the example, then read it out loud.' },
+      { title: 'See the practice words', body: 'At most three words get a blue underline.' },
+      { title: 'Practise by syllable', body: 'Hear it slowly, then say it again.' },
+    ],
+    demoLabel: 'Demo mode',
+    demoNote: 'The app does not check voices yet. The practice words are examples.',
+  },
+  safe: {
+    title: 'Safe for children',
+    body: 'Children can try again as often as they like, without being graded.',
+    items: [
+      { title: 'No red', body: 'When a word is not there yet, Cil says: Almost! Listen once more.' },
+      { title: 'No scores', body: 'There are no grades, rankings or points.' },
+      {
+        title: 'When in doubt, no mark',
+        body: 'This is the rule for the voice checker we are preparing. Missing one word is better than marking correct reading.',
+      },
+      {
+        title: 'Voices are not stored',
+        body: 'In this version, recordings stay on the device and are not sent anywhere.',
+      },
+    ],
+  },
+  guardians: {
+    title: 'For teachers and parents',
+    body: 'TemanBaca is a practice companion, not a diagnosis tool. If you are worried, talk to a qualified professional.',
   },
   stats: {
     label: 'Quick facts',
@@ -146,56 +172,10 @@ const copyEn: LandingCopy = {
       },
     ],
   },
-  how: {
-    title: 'How it works',
-    steps: [
-      {
-        title: 'Listen',
-        body: 'Hear the passage read aloud, clearly and slowly.',
-        image: '/landing/step-dengar.png',
-      },
-      {
-        title: 'Read',
-        body: 'Read it out loud while your voice stays on your device.',
-        image: '/landing/step-baca.png',
-      },
-      {
-        title: 'Practise',
-        body: 'Practise the blue-underlined words until they feel smooth.',
-        image: '/landing/step-latih.png',
-      },
-    ],
-  },
-  guardians: {
-    title: 'For teachers & parents',
-    intro:
-      'TemanBaca is a practice companion, not a diagnosis tool. Your child practises with their own voice, and you can see which words need another try.',
-    teacher: {
-      title: 'For teachers',
-      points: [
-        'Passages come in three levels: easy, medium, and hard.',
-        'Practice words are marked automatically in each passage.',
-        'Text size and spacing can be adjusted for each child.',
-      ],
-    },
-    parent: {
-      title: 'For parents',
-      points: [
-        'Your child can practise alone, with no account or points.',
-        'There are no scores that make a child feel tested.',
-        'It can be added to a phone home screen like an app.',
-      ],
-    },
-    note: 'Note: TemanBaca does not diagnose dyslexia. If you are worried, talk to a qualified professional.',
-  },
-  privacy: {
-    title: 'Your voice is not stored',
-    body: 'Recordings are only used for practice on your screen. There are no accounts, no voice storage server, and recordings are discarded when practice ends.',
-  },
-  cta: {
-    title: 'Ready to try it with your child?',
-    body: 'No sign-up needed. Open it and start with one passage.',
-    button: 'Start your first practice',
+  closing: {
+    title: 'Ready to read?',
+    body: 'No sign-up needed. Pick one passage and start.',
+    button: 'Start reading',
   },
   footer: {
     madeFor: 'Made for AI for Human Impact 2027',

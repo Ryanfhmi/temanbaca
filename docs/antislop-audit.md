@@ -1,7 +1,8 @@
 # antislop audit: TemanBaca app and landing page
 
 - **Date:** 2026-12-14
-- **Updated:** 2026-12-15, after the approved fixes. See [Re-audit](#re-audit-2026-12-15).
+- **Updated:** 2026-12-15, after the approved fixes. See [Re-audit](#re-audit-2026-12-15) and the
+  [landing audit](#landing-audit-2026-12-15).
 - **Mode:** antislop `after` (the audit itself changed nothing). Rules: antislop 4.1.1 core plus the ui, copywriting,
   human, layoutmobile and code skills, measured against [DESIGN.md](../DESIGN.md).
 - **Scope:** everything a person sees or uses: `app/`, `components/`, `lib/` (copy, API mock, tokens),
@@ -94,7 +95,7 @@ Ranked by how much each one affects a child using the app.
   *Putar lagi* button.
 
 **6. The landing header uses a backdrop blur.** MEDIUM
-- Status: open.
+- **Status: fixed, 2026-12-15 (landing rework).** The header is solid.
 - File: `components/landing/landing-header.tsx:17`
 - Rule: DESIGN.md "Shape, depth and texture" and `docs/design-system.md` ("Don't use glassmorphism, backdrop
   blurs"); R-10.
@@ -102,7 +103,8 @@ Ranked by how much each one affects a child using the app.
 - Fix: a solid `bg-background` header with the existing bottom border.
 
 **7. The privacy badge is a check on a green circle.** MEDIUM
-- Status: open.
+- **Status: fixed, 2026-12-15 (landing rework).** The privacy section and its badge are gone; privacy is now a plain
+  sentence under *Aman untuk anak*.
 - File: `components/landing/privacy-section.tsx:17`
 - Rule: DESIGN.md "What we never do" (green ticks); R-31.
 - Why: `ShieldCheck` on `bg-leaf` looks like the green tick we ban, even on the adults' page.
@@ -144,7 +146,8 @@ Ranked by how much each one affects a child using the app.
 - Fix: show Cil `thinking` with *Sebentar, Cil menyiapkan kata latihanmu.*
 
 **12. The privacy promises will stop being true once audio goes to the server.** MEDIUM
-- Status: open.
+- Status: partly fixed, 2026-12-15 (landing rework). The landing page now says *Di versi ini, rekaman tetap di perangkat
+  dan tidak dikirim ke mana pun*. It is true today and must change together with the real API. The onboarding line is still open.
 - Files: `lib/landing-copy.ts:93,159,193`, `components/temanbaca/onboarding-steps.tsx:84`
 - Rule: R-36, C-5; DESIGN.md "What we never do" (a privacy promise the code does not keep).
 - Why: *Rekaman hanya dipakai untuk latihan di layarmu* and *Read it out loud while your voice stays on your
@@ -280,7 +283,8 @@ Ranked by how much each one affects a child using the app.
 - Fix: one column below `md`, three from `md` up, or stack the previews vertically.
 
 **28. The landing navigation disappears on phones.** LOW
-- Status: open.
+- Status: partly fixed, 2026-12-15 (landing rework). On phones the hero now links straight to the teachers and parents
+  section, next to *Mulai membaca*. There is still no menu.
 - File: `components/landing/landing-header.tsx:24,55`
 - Rule: R-03 (mobile navigation).
 - Why: below 768px the section links are hidden with no menu, and below 640px *Coba sekarang* is hidden too. The
@@ -498,3 +502,60 @@ with the simulated level only). Performance scores were not measured.
 
 **Scoped result: PASS for the approved fixes.** The whole app still does not pass the full gate, because the open
 findings above remain, with 30 the most important.
+
+## Landing audit, 2026-12-15
+
+The landing page was rebuilt in a calm, one-idea-per-section rhythm (antislop `during` mode), then audited again.
+
+Reading this as: a short landing page for teachers and parents of children with dyslexia, in a warm picture-book
+style, dial ENERGY 2 / RHYTHM 2 / MOTION 2 (energy curve: 3 of 5).
+
+### Found and fixed in this round
+
+- Header links were 24px tall. Now 48px. (R-03)
+- The Indonesian navigation wrapped onto two lines at 1024px. (R-03)
+- Underlined words sat about 4px lower than the words beside them, here and on the result screen. Now on one baseline.
+- With reduced motion, Cil's eyes still jumped when a word was tapped. Cil now keeps still. (R-39)
+- Findings 6 and 7 are fixed; 12 and 28 partly.
+
+### Still open
+
+- **14, team names.** The footer still shows *[nama anggota 1], [nama anggota 2]*. Only the team can fill this in.
+- **33, template leftovers in metadata.** Site-wide, not part of this change.
+- **38. Three app moments go over the new motion budget.** LOW. The budget (DESIGN.md) allows one continuously moving
+  thing at a time. In the practice card Cil breathes while the sound waves play (`practice-sheet.tsx`), and Cil's dots
+  loop next to a spinner while a word is checked. On home, several loading cards shimmer together. Found by reading
+  the code. Finding 8 (completion chips, about 2.7 seconds) also goes over the 1.5 second limit in the energy curve.
+
+### Delivery Gate, landing page
+
+Production build in Chromium, at 360, 414, 640, 768, 1024, 1280 and 1600px, in both languages.
+
+| Rule | Result | Evidence |
+| --- | --- | --- |
+| R-02 em dash | PASS | None in `app/`, `components/`, `lib/` or `hooks/` |
+| R-03 mobile | PASS | No sideways scroll at any width; the headline stays on one line; every target is at least 48px |
+| R-17, R-18, R-36, R-38 claims | PASS WITH LABEL | The three numbers link to their sources. Voice checking is written as a plan, and the steps carry *Mode demo* |
+| R-23 assets | PASS | Cil, a sun disc and a book, drawn in code. Team names are a marked placeholder (14) |
+| R-24, R-26 links and controls | PASS | Section links land below the header; every *Mulai membaca* button links to `/app` (the last one was clicked); a tapped word shows its syllables |
+| R-25 contrast | PASS | Secondary text on the light yellow is 5.45:1 |
+| R-27 states | PASS | The demo has a hint before the first tap and a message when the device has no Indonesian voice |
+| R-28 FAQ, R-34 themes | N/A | No FAQ, one theme |
+| R-32 keyboard | PASS | Tab reaches every control in visual order with a 3px outline; Enter and Space open the syllables |
+| R-33 patch scripts | PASS | None in the repository |
+| R-35 verified | PASS | Click-through above, no console errors, no requests to other servers |
+| R-37 direction | PASS | DESIGN.md, updated first |
+| R-39 affordances, motion | PASS | Pointer cursors. Nothing loops: the last change in the hero is at 2.5 seconds. With reduced motion no element moved while the page loaded, scrolled or played a word |
+| R-40 performance | PASS | No images, no third-party requests. Scores not measured |
+| R-01, R-07, R-10, R-12, R-13 surface effects | PASS | Flat colours, no gradient, blur or glow. The one shadow marks the selected language |
+| R-04, R-22 icons and pictures | PASS | One icon (external link). Every pose is Cil's pose for that moment in the app |
+| R-05, R-14 layout | PASS | Three steps, because the owner chose them and the app has them; shown as a path, without numbered circles |
+| R-06, R-11, R-29 type, shape, colour | PASS | Lexend; pills only for buttons; cream, ink and yellow, with blue on the two practice words only |
+| R-08, R-09 arrows and badges | PASS | No arrows, nothing above the headline; the one badge is *Mode demo* |
+| R-15, R-16 copy | PASS | *Mulai membaca* names the action; no buzzwords |
+| R-19 motion purpose | PASS | A greeting, a reveal per section, syllables appearing, one cheer at the end |
+| R-20, R-30, R-31 identity | PASS | Cil looking over an edge in front of the sun. The rhythm is inspired by Duolingo; the colours, character and words are ours |
+| Liveliness | PASS | One focus per section, sides and backgrounds alternate, one yellow button per screen |
+
+**Not checked:** a real phone, iOS Safari, a screen reader, and the real Indonesian voice. This browser has none, so the
+demo was tested with a stand-in voice and with no voice at all.

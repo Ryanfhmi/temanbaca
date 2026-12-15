@@ -38,6 +38,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-pressed: var(--primary-pressed);
+  --color-primary-soft: var(--primary-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -68,6 +69,7 @@
   --primary: #ffc83d;
   --primary-foreground: #1f2933;
   --primary-pressed: #f2a900;
+  --primary-soft: #fff4d3;
   --secondary: #f3eee2;
   --secondary-foreground: #1f2933;
   --muted: #efe9dc;
@@ -139,7 +141,7 @@
   }
 }
 
-/* Subtle paper grain for the landing sky. */
+/* Subtle paper grain for the landing hero. */
 .paper-grain::before {
   content: '';
   position: absolute;

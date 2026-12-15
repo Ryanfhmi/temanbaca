@@ -1,45 +1,35 @@
-'use client'
-
-import { useState } from 'react'
-import { Cil, type CilState } from '@/components/temanbaca/cil'
+import { Cil } from '@/components/temanbaca/cil'
 import type { LandingCopy } from '@/lib/landing-copy'
 import { LinkButton } from './link-button'
-import { PhoneMockup } from './phone-mockup'
+import { SunDisc } from './sun-disc'
 import { WaveDivider } from './wave-divider'
 
 type HeroProps = {
   copy: LandingCopy['hero']
 }
 
-function BlobField() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute -right-24 top-8 size-80 rounded-[46%_54%_42%_58%/55%_45%_55%_45%] bg-primary/40" />
-      <div className="absolute -left-20 bottom-16 size-64 rounded-[58%_42%_55%_45%/44%_56%_44%_56%] bg-leaf/35" />
-    </div>
-  )
-}
-
 export function Hero({ copy }: HeroProps) {
-  const [cilState, setCilState] = useState<CilState>('idle')
-
   return (
-    <section className="paper-grain relative overflow-hidden bg-linear-to-b from-background to-primary/25 pb-12">
-      <BlobField />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-8 md:grid-cols-2 md:py-24">
-        <div className="flex flex-col items-start gap-8">
-          <h1 className="text-balance text-display font-semibold">{copy.title}</h1>
-          <p className="max-w-[36ch] text-lg leading-relaxed text-muted-foreground">{copy.subtitle}</p>
-          <div className="flex flex-col gap-4 sm:flex-row">
+    <section className="paper-grain relative overflow-hidden bg-background">
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pt-16 sm:px-8 md:min-h-[34rem] md:grid-cols-2 md:gap-8 md:pt-0">
+        <div className="flex flex-col items-start gap-6 self-center md:pb-16">
+          <h1 className="whitespace-nowrap text-[clamp(2.125rem,10vw,3.5rem)] font-bold leading-tight md:text-[clamp(2.25rem,4.6vw,4rem)]">
+            {copy.title}
+          </h1>
+          <p className="max-w-[34ch] text-lg leading-relaxed text-muted-foreground">{copy.subtitle}</p>
+          <div className="flex flex-col items-start gap-2 pt-2">
             <LinkButton href="/app">{copy.primary}</LinkButton>
-            <LinkButton href="#cara-kerja" variant="secondary">
+            <a
+              href="#untuk-guru"
+              className="inline-flex min-h-12 items-center text-base font-medium underline underline-offset-4 hover:decoration-2"
+            >
               {copy.secondary}
-            </LinkButton>
+            </a>
           </div>
         </div>
-        <div className="flex items-end justify-center gap-4 md:justify-end">
-          <PhoneMockup onPhaseChange={setCilState} />
-          <Cil state={cilState} still={cilState === 'idle'} look="left" size="lg" className="shrink-0 max-md:size-24" />
+        <div className="relative flex items-end justify-center self-end pb-4">
+          <SunDisc className="w-72 md:w-84 lg:w-104" />
+          <Cil once state="wave" className="relative size-60 md:size-72 lg:size-80" />
         </div>
       </div>
       <WaveDivider className="absolute inset-x-0 bottom-0" />

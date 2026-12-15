@@ -36,6 +36,7 @@ colors:
   primary: "#FFC83D"             # sun yellow
   primary-foreground: "#1F2933"
   primary-pressed: "#F2A900"     # 3D bottom edge of primary buttons, session-strip fill
+  primary-soft: "#FFF4D3"        # very light yellow, landing section background only
   secondary: "#F3EEE2"           # warm surface: hover, chips, syllable tiles
   muted: "#EFE9DC"
   muted-foreground: "#5B6472"    # secondary text
@@ -65,7 +66,11 @@ typography:
     fontWeight: 400
     lineHeight: 1.7
     letterSpacing: 0.12em        # child can choose 0.12 / 0.16 / 0.20em
-  display:                       # practice word, landing hero, stats, CTA (text-display)
+  hero:                          # landing h1 only, always one line
+    fontFamily: "Lexend"
+    fontSize: 34-64px            # scales with the screen
+    fontWeight: 700
+  display:                       # practice word, landing stats and section headlines (30px on phones, weight 700)
     fontFamily: "Lexend"
     fontSize: 40px
     fontWeight: 600
@@ -137,7 +142,7 @@ rounded:
   full: 9999px   # pills, badges, chips, icon buttons, progress tracks, mic button
 ```
 
-Decorative blobs and the landing phone mockup are illustration and use their own shapes.
+Decorative blobs and the landing sun disc are illustration and use their own shapes.
 
 ## Buttons
 
@@ -149,7 +154,6 @@ button:
     default:   "yellow face, primary-pressed edge; the one primary action per screen"
     secondary: "white face, 1px border, bottom edge ink at 18% so it tints with any reading background"
     ghost:     "no fill; dismiss actions such as Nanti saja"
-    ink:       "dark face, landing CTA band only"
   sizes:
     pill:    "min-height 48px, 18px label"
     pill-lg: "min-height 56px"
@@ -160,7 +164,7 @@ button:
 
 Motion is gentle, unhurried, and never startling. Nothing flashes, shakes, or loops urgently.
 
-The setting **Gerakan: Tenang / Hidup** (settings page, `lib/motion-preference.ts`) controls all of it. Until the child chooses, it follows `prefers-reduced-motion`. With *Tenang* there are no idle loops, transitions change opacity only, and Cil shows a still pose per state.
+The setting **Gerakan: Tenang / Hidup** (settings page, `lib/motion-preference.ts`) controls all of it. Until the child chooses, it follows `prefers-reduced-motion`. At most one thing on screen moves continuously at a time (the motion budget in DESIGN.md). With *Tenang* there are no idle loops, transitions change opacity only, and Cil shows a still pose per state.
 
 ```yaml
 motion:
@@ -176,7 +180,7 @@ motion:
     stiffness: 260
     damping: 18
   landing-hero:
-    note: "plays once (about 4s), then stops on the finished frame"
+    note: "Cil waves once (2.4s), then holds still; no loops on the landing page"
   landing-reveal:
     note: "content is visible without JavaScript; the reveal only adds motion after hydration"
 ```
@@ -196,7 +200,7 @@ cil:
   sizes:
     sm: 40px     # reading dock
     md: 96px     # home greeting, practice sheet
-    lg: 180px    # landing hero (96px on phones), completion
+    lg: 180px    # completion; the landing page scales it up to 320px
   states:
     idle: "blinks every 4–6s, shoulders breathe very subtly (1.2% over 4.5s)"
     listening: "one ear perks up, the other tilts toward the mic, eyes look down"
@@ -205,7 +209,8 @@ cil:
     encourage: "head tilts 8°, brows raised, gentle smile"
     wave: "one hoof rises from the bottom edge and waves twice"
   look: "left | right | center: eyes only, toward the content Cil sits next to"
-  still: "holds the pose, no blink or breathing; always on in the reading dock (listening) and after the landing hero"
+  still: "holds the pose, no blink or breathing; always on in the reading dock (listening)"
+  once: "plays the pose once, then holds it; no blink, breathing or looping dots; used on the landing page"
 ```
 
 Every state at every size is on the `/cil` showcase page.

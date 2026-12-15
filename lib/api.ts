@@ -96,6 +96,23 @@ export async function getPassages(): Promise<Passage[]> {
   }))
 }
 
+export type DemoSentence = {
+  text: string
+  syllables: string[][]
+  practiceIndexes: number[]
+}
+
+/** The first sentence of a passage and its practice words, for the mini demo on the landing page. */
+export async function getDemoSentence(): Promise<DemoSentence> {
+  const text = findPassage('p03').text.split('.')[0] + '.'
+  const tokens = tokenize(text)
+  return {
+    text,
+    syllables: tokens.map((token) => lookupSyllables(token.word)),
+    practiceIndexes: [...pickPracticeWords(tokens).keys()],
+  }
+}
+
 export async function analyzePassage(passageId: string): Promise<AnalyzeResponse> {
   const startedAt = performance.now()
   const passage = findPassage(passageId)
