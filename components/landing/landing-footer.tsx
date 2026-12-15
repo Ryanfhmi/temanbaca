@@ -13,8 +13,10 @@ export function LandingFooter({ copy }: LandingFooterProps) {
           <p>{copy.madeFor}</p>
           <p>{copy.team}</p>
         </div>
-        {/* PLACEHOLDER: replace with the project repository URL. */}
-        <a href="#" className="inline-flex min-h-12 items-center underline underline-offset-4 hover:text-foreground">
+        <a
+          href="https://github.com/Ryanfhmi/temanbaca"
+          className="inline-flex min-h-12 items-center self-start underline underline-offset-4 hover:text-foreground sm:self-auto"
+        >
           {copy.github}
         </a>
       </div>

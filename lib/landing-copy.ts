@@ -16,7 +16,7 @@ const copyId = {
   },
   hero: {
     title: 'Teman latihan membaca untuk anak disleksia',
-    subtitle: 'Dengarkan, baca, lalu latih kata yang sulit — dalam bahasa Indonesia.',
+    subtitle: 'Dengarkan, baca, lalu latih kata yang sulit, dalam bahasa Indonesia.',
     primary: 'Coba sekarang',
     secondary: 'Lihat cara kerja',
   },
