@@ -1,11 +1,10 @@
-const VERSION = 'v1'
+const VERSION = 'v2'
 const SHELL_CACHE = `temanbaca-shell-${VERSION}`
 const ASSET_CACHE = `temanbaca-assets-${VERSION}`
 
 const SHELL_URLS = ['/', '/app', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png', '/apple-icon.png']
 const PASSAGE_IMAGE_URLS = Array.from({ length: 9 }, (_, index) => `/illustrations/p0${index + 1}.png`)
 const CACHED_PATH_PREFIXES = ['/_next/static/', '/audio/']
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
 /** Lists which recorded clips exist; fetched network-first so new recordings show up. */
 const AUDIO_MANIFEST_PATH = '/audio/manifest.json'
 
@@ -53,9 +52,8 @@ self.addEventListener('fetch', (event) => {
 
   const isAppAsset =
     isSameOrigin && (SHELL_URLS.includes(url.pathname) || CACHED_PATH_PREFIXES.some((prefix) => url.pathname.startsWith(prefix)))
-  const isFont = FONT_HOSTS.includes(url.hostname)
 
-  if (isAppAsset || isFont) event.respondWith(cacheFirst(request))
+  if (isAppAsset) event.respondWith(cacheFirst(request))
 })
 
 /** Each page is cached under its own URL; when offline, an unknown page falls back to the app shell. */
@@ -86,7 +84,7 @@ async function cacheFirst(request) {
   if (cached) return cached
 
   const response = await fetch(request)
-  if (response.status === 200 || response.type === 'opaque') {
+  if (response.status === 200) {
     const assets = await caches.open(ASSET_CACHE)
     assets.put(request, response.clone()).catch(() => {})
   }

@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next'
+import { Lexend } from 'next/font/google'
 import { PressState } from '@/components/press-state'
 import './globals.css'
+
+/** Downloaded at build time and served from our own domain, so the browser never asks Google for it. */
+const lexend = Lexend({ subsets: ['latin'], variable: '--font-lexend' })
 
 export const metadata: Metadata = {
   title: 'TemanBaca - Teman latihan membaca untuk anak disleksia',
@@ -43,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="id" className="bg-background">
+    <html lang="id" className={`${lexend.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         <PressState />
