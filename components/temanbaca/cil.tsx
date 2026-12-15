@@ -16,7 +16,7 @@ type CilProps = {
   look?: CilLook
   /** Holds the state's still pose: no blink, no breathing. For screens where the child is reading. */
   still?: boolean
-  /** Plays the pose once, then holds it: no blink, no breathing, no looping dots. For the landing page. */
+  /** Plays the pose once, then holds it: no blink, no breathing, no looping dots. For the landing page and the practice card. */
   once?: boolean
   className?: string
 }

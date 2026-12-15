@@ -245,7 +245,8 @@ export function PracticeSheet({
           transition={{ duration: DURATION.base, ease: EASE_OUT }}
           className="flex flex-col gap-6"
         >
-          <Cil state={cilState} size="md" className="mx-auto" />
+          {/* `once`: the sound waves and the checking spinner are the only things that may loop here. */}
+          <Cil once state={cilState} size="md" className="mx-auto" />
           <div className="relative flex justify-center">
             <div className="relative">
               <h2
@@ -281,7 +282,7 @@ export function PracticeSheet({
                 >
                   {syllable}
                   <SpeakerWaves
-                    playing={slowSyllable === index || tappedSyllable === index}
+                    playing={!isSlowPlaying && tappedSyllable === index}
                     className="size-4 opacity-60"
                   />
                 </button>

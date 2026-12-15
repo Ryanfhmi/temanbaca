@@ -167,7 +167,8 @@ A slow, friendly rhythm: one idea per section, then room to breathe.
 ## Motion principles
 
 - **Motion budget**: at most ONE thing on screen moves continuously at a time. Everything else animates once when it
-  enters, then stays still. A wave, a pop or a reveal is a one-off; breathing, sound waves and shimmer are continuous.
+  enters, then stays still. A wave, a pop or a reveal is a one-off; breathing, sound waves and a
+  spinner are continuous. Loading cards are static.
 - **Purposeful**: every animation answers "what changed?" Pressing, a sheet opening, the voice reaching a word,
   a word practised, Cil reacting. Decoration does not move.
 - **Calm**: ease-out, no bounce on anything a child is reading, nothing flashes, shakes or loops urgently.
@@ -201,7 +202,8 @@ judges, scores or hurries.
 
 - Sizes: 40px in the reading dock, 96px on home and the practice sheet, 180px on completion, and up to 320px on the
   landing page.
-- On the landing page Cil uses the `once` prop: a pose plays once, then holds. No blink, no breathing, no looping dots.
+- On the landing page and in the practice card Cil uses the `once` prop: a pose plays once, then holds. No blink, no
+  breathing, no looping dots. In the practice card only the sound waves or the checking spinner may loop.
 - **While the child reads, Cil stays still in the `listening` pose** (the `still` prop), whether or not the
   microphone is on: no blink, no breathing, no change of pose.
 - Cil sits beside, above or in the dock. Every state and size is on the `/cil` page for review.

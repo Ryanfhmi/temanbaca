@@ -22,6 +22,11 @@ type CompletionScreenProps = {
 }
 
 const ORBIT_RADIUS_PX = 150
+/** The whole celebration is over within 1.5s, however many words there are. */
+const CHIP_DELAY_S = 0.2
+const CHIP_FLIGHT_S = 0.6
+const CHIP_SPREAD_S = 0.6
+const CHIP_STAGGER_S = 0.12
 
 function headlineFor(count: number): string {
   if (count === 0) return 'Hebat! Kamu sudah membaca hari ini.'
@@ -37,6 +42,7 @@ function orbitOffset(index: number, count: number): { x: number; y: number } {
 export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScreenProps) {
   const [entries] = useState(() => loadTodayPractice())
   const calm = useCalmMotion()
+  const chipStagger = Math.min(CHIP_STAGGER_S, CHIP_SPREAD_S / Math.max(entries.length - 1, 1))
 
   useEffect(() => {
     if (STICKERS_ENABLED) unlockSticker(passageId)
@@ -61,7 +67,11 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
                     key={`${entry.passageId}-${entry.wordIndex}`}
                     initial={calm ? { opacity: 0 } : { x: offset.x, y: offset.y, scale: 0.5, opacity: 0 }}
                     animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
-                    transition={calm ? { duration: DURATION.base } : { duration: 0.9, ease: EASE_OUT, delay: 0.4 + index * 0.15 }}
+                    transition={
+                      calm
+                        ? { duration: DURATION.base }
+                        : { duration: CHIP_FLIGHT_S, ease: EASE_OUT, delay: CHIP_DELAY_S + index * chipStagger }
+                    }
                     className="flex min-h-12 items-center gap-2 rounded-full border border-warm-border bg-card px-4 text-lg font-semibold"
                   >
                     <Check aria-hidden="true" className="size-5 text-accent" />
@@ -82,7 +92,7 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
                 transition={
                   calm
                     ? { duration: 0.3, delay: 0.4 }
-                    : { type: 'spring', stiffness: 300, damping: 14, delay: 0.6 }
+                    : { type: 'spring', stiffness: 300, damping: 20, delay: 0.4 }
                 }
               >
                 <Sticker passageId={passageId} size="lg" />

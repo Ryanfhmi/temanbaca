@@ -91,7 +91,7 @@ export function HomeScreen({ onSelect, onOpenSettings }: HomeScreenProps) {
             {Array.from({ length: SKELETON_COUNT }, (_, index) => (
               <li
                 key={index}
-                className="skeleton-shimmer h-64 rounded-3xl border border-warm-border shadow-soft motion-reduce:animate-none"
+                className="h-64 rounded-3xl border border-warm-border bg-primary-soft/50"
               />
             ))}
           </ul>

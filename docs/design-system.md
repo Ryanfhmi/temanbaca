@@ -210,7 +210,7 @@ cil:
     wave: "one hoof rises from the bottom edge and waves twice"
   look: "left | right | center: eyes only, toward the content Cil sits next to"
   still: "holds the pose, no blink or breathing; always on in the reading dock (listening)"
-  once: "plays the pose once, then holds it; no blink, breathing or looping dots; used on the landing page"
+  once: "plays the pose once, then holds it; no blink, breathing or looping dots; used on the landing page and in the practice card"
 ```
 
 Every state at every size is on the `/cil` showcase page.

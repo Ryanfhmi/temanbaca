@@ -111,7 +111,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: put the icon on `bg-primary` or `bg-secondary`.
 
 **8. The completion chips take up to about 2.7 seconds to arrive.** MEDIUM
-- Status: open.
+- **Status: fixed, 2026-12-15.** The stagger shrinks as the list grows. With 12 words the whole celebration ends within 1.5s.
 - File: `components/temanbaca/completion-screen.tsx:60-62`
 - Rule: DESIGN.md motion principles (a sequence finishes within 1.5s); R-19.
 - Why: each practised word flies in from an orbit for 0.9s after a 0.4s delay plus 0.15s per word. With ten
@@ -522,7 +522,8 @@ style, dial ENERGY 2 / RHYTHM 2 / MOTION 2 (energy curve: 3 of 5).
 
 - **14, team names.** The footer still shows *[nama anggota 1], [nama anggota 2]*. Only the team can fill this in.
 - **33, template leftovers in metadata.** Site-wide, not part of this change.
-- **38. Three app moments go over the new motion budget.** LOW. The budget (DESIGN.md) allows one continuously moving
+- **38. Three app moments go over the new motion budget.** LOW. **Fixed, 2026-12-15** (see
+  [Motion budget](#motion-budget-2026-12-15)). The budget (DESIGN.md) allows one continuously moving
   thing at a time. In the practice card Cil breathes while the sound waves play (`practice-sheet.tsx`), and Cil's dots
   loop next to a spinner while a word is checked. On home, several loading cards shimmer together. Found by reading
   the code. Finding 8 (completion chips, about 2.7 seconds) also goes over the 1.5 second limit in the energy curve.
@@ -599,3 +600,19 @@ completion, with the Krem and Biru muda backgrounds, and Abu muda on the setting
 Untouched blocks (outside this edit): N/A.
 
 **Not checked:** a real phone, iOS Safari, and a screen reader.
+
+## Motion budget, 2026-12-15
+
+Findings 8 and 38. Every frame was recorded in Chromium at 360px, with *Hidup* and with *Tenang*, using a stand-in
+voice because this browser has no Indonesian one.
+
+| Moment | Before | Now, *Hidup* | Now, *Tenang* |
+| --- | --- | --- | --- |
+| Home, loading | Six cards shimmer | Six still cards | Same |
+| Practice card, idle for 7 seconds | Cil breathes and blinks | Nothing changes | Nothing changes |
+| *Dengar pelan* playing | Waves in the button and in the syllable, and Cil breathes | Waves in the button only | The same waves, fading only |
+| Checking a word | Spinner and Cil's dots | Spinner only; Cil changes pose once | Cil changes pose, no spinner |
+| Completion, 12 words | About 2.95 seconds by its timings | Ends within 1.5 seconds, then still | One fade, done in about 0.7 seconds |
+
+R-19 and R-39: PASS for these screens. The spoken syllable is still marked in yellow, so the child sees which part is
+being said without a second animation.
