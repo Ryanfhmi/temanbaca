@@ -1,7 +1,8 @@
 # antislop audit: TemanBaca app and landing page
 
 - **Date:** 2026-12-14
-- **Mode:** antislop `after` (audit only, nothing changed). Rules: antislop 4.1.1 core plus the ui, copywriting,
+- **Updated:** 2026-12-15, after the approved fixes. See [Re-audit](#re-audit-2026-12-15).
+- **Mode:** antislop `after` (the audit itself changed nothing). Rules: antislop 4.1.1 core plus the ui, copywriting,
   human, layoutmobile and code skills, measured against [DESIGN.md](../DESIGN.md).
 - **Scope:** everything a person sees or uses: `app/`, `components/`, `lib/` (copy, API mock, tokens),
   `app/globals.css`, `public/sw.js`, and `docs/design-system.md` as the token spec.
@@ -47,6 +48,7 @@ Ranked by how much each one affects a child using the app.
 ### UI
 
 **1. The record button pulses forever under the passage.** HIGH
+- **Status: fixed, 2026-12-15.** The idle pulse and the ripples while recording are both gone; the button does not move.
 - File: `components/temanbaca/reading-dock.tsx:163-164`
 - Rule: DESIGN.md non-negotiable 7, motion principles ("loops only while something real is happening"); R-19, R-39.
 - Why: while the child reads, the idle mic button scales 1 to 1.04 every 2 seconds without end, in the dock right
@@ -55,6 +57,7 @@ Ranked by how much each one affects a child using the app.
   all; the ripples while recording are fine because they mark a real state.
 
 **2. Cil breathes and blinks in the reading dock while the passage is on screen.** HIGH
+- **Status: fixed, 2026-12-15.** Cil holds the still `listening` pose on the whole reading screen. Elsewhere the breathing is down to 1.2% over 4.5s.
 - Files: `components/temanbaca/cil.tsx:153,172-173`, used from `components/temanbaca/reading-dock.tsx:113`
 - Rule: DESIGN.md non-negotiable 7 and the Cil table ("holds still while a passage is on screen"); R-39.
 - Why: `idle` loops a 3.2s breathing scale and a blink every 4 to 6 seconds forever, next to the text.
@@ -62,6 +65,7 @@ Ranked by how much each one affects a child using the app.
   Keep breathing and blinking for home and the landing page.
 
 **3. Green confetti at the moment of success.** HIGH
+- **Status: fixed, 2026-12-15.** The round pieces are now the darker sun yellow (`primary-pressed`).
 - File: `components/temanbaca/confetti.tsx:34`
 - Rule: DESIGN.md non-negotiable 2 (no green near a success moment); `docs/design-system.md` says leaf is
   "decorative blobs only, never feedback".
@@ -70,6 +74,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: use primary yellow, Cil's coat (#C8875A) or practice-soft for the round pieces.
 
 **4. Reading and result screens slide in, and the illustration flies above the passage.** MEDIUM
+- Status: open.
 - Files: `components/temanbaca/app.tsx:139-145`, `components/temanbaca/reading-screen.tsx:177`,
   `components/temanbaca/result-screen.tsx:161`
 - Rule: DESIGN.md non-negotiable 7 ("screens that show a passage enter with a fade only"); R-19.
@@ -80,6 +85,7 @@ Ranked by how much each one affects a child using the app.
   result illustrations, or keep it only on home.
 
 **5. The landing hero moves forever without a pause control.** HIGH
+- **Status: fixed, 2026-12-15.** The blobs are still and the demo plays once, then stops on the finished frame. There is no *Putar lagi* button.
 - Files: `components/landing/hero.tsx:18-27`, `components/landing/phone-mockup.tsx:41-59`
 - Rule: R-39 (anything moving longer than 5 seconds has a pause control), R-19.
 - Why: two blobs drift on 20s and 24s loops, and the phone mockup replays its practice demo about every 6
@@ -88,6 +94,7 @@ Ranked by how much each one affects a child using the app.
   *Putar lagi* button.
 
 **6. The landing header uses a backdrop blur.** MEDIUM
+- Status: open.
 - File: `components/landing/landing-header.tsx:17`
 - Rule: DESIGN.md "Shape, depth and texture" and `docs/design-system.md` ("Don't use glassmorphism, backdrop
   blurs"); R-10.
@@ -95,12 +102,14 @@ Ranked by how much each one affects a child using the app.
 - Fix: a solid `bg-background` header with the existing bottom border.
 
 **7. The privacy badge is a check on a green circle.** MEDIUM
+- Status: open.
 - File: `components/landing/privacy-section.tsx:17`
 - Rule: DESIGN.md "What we never do" (green ticks); R-31.
 - Why: `ShieldCheck` on `bg-leaf` looks like the green tick we ban, even on the adults' page.
 - Fix: put the icon on `bg-primary` or `bg-secondary`.
 
 **8. The completion chips take up to about 2.7 seconds to arrive.** MEDIUM
+- Status: open.
 - File: `components/temanbaca/completion-screen.tsx:60-62`
 - Rule: DESIGN.md motion principles (a sequence finishes within 1.5s); R-19.
 - Why: each practised word flies in from an orbit for 0.9s after a 0.4s delay plus 0.15s per word. With ten
@@ -108,6 +117,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: cap the stagger so the whole set lands within 1.5s (for example 0.05s per word, 0.5s each), or fade in.
 
 **9. The level filter has no empty state.** LOW
+- Status: open.
 - File: `components/temanbaca/home-screen.tsx:98-111`
 - Rule: R-27.
 - Why: if a level has no passages, the list is just blank. The mock data has passages at every level today,
@@ -118,6 +128,7 @@ Ranked by how much each one affects a child using the app.
 ### Copy
 
 **10. An em dash in the Indonesian hero subtitle.** HIGH
+- **Status: fixed, 2026-12-15.** Now *Dengarkan, baca, lalu latih kata yang sulit, dalam bahasa Indonesia.*
 - File: `lib/landing-copy.ts:19`
 - Rule: R-02.
 - Why: the subtitle joins *latih kata yang sulit* and *dalam bahasa Indonesia* with an em dash (U+2014). The
@@ -125,6 +136,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: *Dengarkan, baca, lalu latih kata yang sulit, dalam bahasa Indonesia.*
 
 **11. The waiting screen says the app is still listening after the child has stopped.** LOW
+- Status: open.
 - File: `components/temanbaca/listening-card.tsx:24`
 - Rule: DESIGN.md voice ("honest"); R-38.
 - Why: *TemanBaca sedang mendengarkan bacaanmu…* shows after recording ends, while results are prepared. Cil,
@@ -132,6 +144,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: show Cil `thinking` with *Sebentar, Cil menyiapkan kata latihanmu.*
 
 **12. The privacy promises will stop being true once audio goes to the server.** MEDIUM
+- Status: open.
 - Files: `lib/landing-copy.ts:93,159,193`, `components/temanbaca/onboarding-steps.tsx:84`
 - Rule: R-36, C-5; DESIGN.md "What we never do" (a privacy promise the code does not keep).
 - Why: *Rekaman hanya dipakai untuk latihan di layarmu* and *Read it out loud while your voice stays on your
@@ -141,16 +154,19 @@ Ranked by how much each one affects a child using the app.
   the recording is sent once for checking, not stored, and deleted right after).
 
 **13. The microphone help says "Klik" and packs three steps into one sentence.** LOW
+- Status: open.
 - File: `components/temanbaca/microphone-notice.tsx:19`
 - Rule: DESIGN.md voice (short sentences, touch words).
 - Fix: *Ketuk ikon gembok di atas. Pilih Mikrofon, lalu Izinkan. Setelah itu, tekan Mulai baca lagi.*
 
 **14. Team placeholders on the public landing page.** LOW
+- Status: open.
 - File: `lib/landing-copy.ts:102,202`
 - Rule: R-23, R-38 (an honest placeholder is allowed, but must not ship).
 - Fix: fill in the real names before the landing page is shared.
 
 **15. An em dash in the design-system title.** LOW
+- Status: open.
 - File: `docs/design-system.md:2`
 - Rule: R-02.
 - Fix: *TemanBaca: Calm Dyslexia Reading System*.
@@ -158,6 +174,7 @@ Ranked by how much each one affects a child using the app.
 ### Accessibility
 
 **16. Chips show no focus at all.** HIGH
+- **Status: fixed, 2026-12-15.** `outline-none` removed; the 3px ink outline shows.
 - File: `components/ui/toggle.tsx:13` (used by `level-chips.tsx`, `option-group.tsx`, `onboarding-screen.tsx`)
 - Rule: R-32.
 - Why: the chip classes include `outline-none`. In Tailwind 4.3.3 that compiles to `outline-style: none` in the
@@ -168,12 +185,14 @@ Ranked by how much each one affects a child using the app.
   global outline shows.
 
 **17. The Mode demo switch shows no focus.** HIGH
+- **Status: fixed, 2026-12-15.** `outline-none` removed; the 3px ink outline shows.
 - File: `components/ui/switch.tsx:16`
 - Rule: R-32.
 - Why: same `outline-none` with no replacement (by code inspection; same classes as finding 16).
 - Fix: remove `outline-none`.
 
 **18. Button focus is a faint ring, not the documented 3px ink outline.** HIGH
+- **Status: fixed, 2026-12-15.** The faint ring is gone; the 3px ink outline shows.
 - File: `components/ui/button.tsx:20`
 - Rule: R-32, non-text contrast; DESIGN.md components ("3px ink, on every reading background").
 - Why: the base classes `outline-none focus-visible:ring-3 focus-visible:ring-ring/50` replace the outline with
@@ -184,6 +203,7 @@ Ranked by how much each one affects a child using the app.
   outline (offset 3 to 4px) do the job everywhere.
 
 **19. No pointer cursor anywhere.** HIGH
+- **Status: fixed, 2026-12-15.** One base rule in `app/globals.css`; disabled controls show `not-allowed`.
 - File: `app/globals.css:65-79` (base layer)
 - Rule: R-39.
 - Why: Tailwind 4's preflight sets buttons to `cursor: default` and the codebase never sets `cursor: pointer`.
@@ -193,6 +213,7 @@ Ranked by how much each one affects a child using the app.
   `pointer-events-none`, which hides that cursor, so drop it in favour of the `disabled` attribute.
 
 **20. The record button says "Berhenti" but its name is "Selesai baca".** HIGH
+- **Status: fixed, 2026-12-15.** The visible label is *Selesai baca*, from the same string as the accessible name.
 - File: `components/temanbaca/reading-dock.tsx:162,186`
 - Rule: R-39 (the accessible name matches the visible word); DESIGN.md voice (same name for the same action).
 - Why: while recording, the label under the button reads *Berhenti* and the `aria-label` reads *Selesai baca*.
@@ -200,6 +221,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: show *Selesai baca* under the button while recording.
 
 **21. The practice-word dots mark the current word by colour only.** MEDIUM
+- Status: open.
 - File: `components/temanbaca/practice-sheet.tsx:360-363`
 - Rule: R-39 (states never by colour alone), non-text contrast.
 - Why: the current dot is ink and the others are `bg-muted`, which is 1.21:1 on the white sheet, so the other
@@ -207,11 +229,13 @@ Ranked by how much each one affects a child using the app.
 - Fix: make the current dot a wider pill, and give the other dots an ink outline.
 
 **22. The "Bantu aku" bubble does not close with Escape and does not take focus.** LOW
+- Status: open.
 - File: `components/temanbaca/reading-dock.tsx:95-115`
 - Rule: R-32.
 - Fix: close on Escape and on a tap outside, and move focus to *Bantu aku* when it opens.
 
 **23. `/app` has the same `<title>` as the landing page.** LOW
+- Status: open.
 - Files: `app/layout.tsx:6`, `app/app/page.tsx`
 - Rule: R-39 (unique title).
 - Fix: export `metadata` from `app/app/page.tsx` with its own title, for example *Latihan membaca, TemanBaca*.
@@ -219,22 +243,26 @@ Ranked by how much each one affects a child using the app.
 ### Mobile layout
 
 **24. Long words run out of the reading card on a 360px phone.** HIGH
+- **Status: fixed, 2026-12-15.** A word that does not fit moves to its own line and breaks only between syllables. The same breaks are used in the word cards and the practice card title, which also overflowed. Card padding was not changed.
 - Files: `components/temanbaca/passage-text.tsx:53`, `lib/reading-preferences.ts`
 - Rule: R-03; DESIGN.md non-negotiable 5.
-- Why: at the default 26px and 0.12em, *mengembalikannya* (passage *Perpustakaan Desa*) is 300px wide, and the
-  paragraph is 263px. The word runs 12px past the card's edge. At 34px and 0.20em it is 436px, wider than the
-  screen.
-- Evidence: measured in Chromium at 360 x 780: word right edge 341px, card right edge 329px.
+- Why: at the default 26px and 0.12em, *mengembalikannya* (passage *Perpustakaan Desa*) is 300px wide, wider than
+  its column. At 34px and 0.20em it is 436px, wider than the screen.
+- Evidence: measured in Chromium. *Correction, 2026-12-15:* the first measurement had a 15px desktop scrollbar, so
+  the layout was 345px wide, not 360px (paragraph 263px, word ending 12px past the card). At a true 360px the
+  paragraph is 278px: the word still overflows its column by 22px, but it ends inside the card's padding.
 - Fix: below about 400px, use the compact card padding (16px) on reading cards. For a word that still does not
   fit, insert soft hyphens at syllable boundaries (the API already returns `syllables`), so it breaks as
   *mengemba-likannya*, never mid-syllable. Test every passage at 22 to 34px and all three spacings.
 
 **25. The landing language toggle is 40px tall.** HIGH
+- **Status: fixed, 2026-12-15.** ID and EN are 48px tall.
 - File: `components/landing/landing-header.tsx:46`
 - Rule: R-03 (44px minimum); DESIGN.md (48px).
 - Fix: `min-h-12` on the ID and EN buttons.
 
 **26. The reading dock ignores the safe area.** MEDIUM
+- Status: open.
 - File: `components/temanbaca/reading-dock.tsx:77`
 - Rule: R-03 (fixed bars respect safe areas).
 - Why: the dock sits `bottom-4` with no `env(safe-area-inset-bottom)`. In the installed iOS app the home
@@ -243,6 +271,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: `bottom-[max(1rem,env(safe-area-inset-bottom))]`, and grow the page's bottom padding by the same amount.
 
 **27. The onboarding background cards go three-up at 640px with large text.** MEDIUM
+- Status: open.
 - File: `components/temanbaca/onboarding-screen.tsx:38`
 - Rule: R-03 (two-state layout).
 - Why: from 640px, three preview cards share 672px, about 170px each, and each renders the preview sentence at
@@ -251,6 +280,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: one column below `md`, three from `md` up, or stack the previews vertically.
 
 **28. The landing navigation disappears on phones.** LOW
+- Status: open.
 - File: `components/landing/landing-header.tsx:24,55`
 - Rule: R-03 (mobile navigation).
 - Why: below 768px the section links are hidden with no menu, and below 640px *Coba sekarang* is hidden too. The
@@ -258,6 +288,7 @@ Ranked by how much each one affects a child using the app.
 - Fix: keep *Coba sekarang* visible at every width, as a smaller pill.
 
 **29. Horizontal strips hide their scrollbar and give no hint of more.** LOW
+- Status: open.
 - Files: `components/temanbaca/result-screen.tsx:133`, `components/temanbaca/sticker-shelf.tsx:25`
 - Rule: R-03, C-4.
 - Fix: let the next card peek in by 24px or more at every width, or wrap the cards on wide screens.
@@ -265,6 +296,8 @@ Ranked by how much each one affects a child using the app.
 ### Code
 
 **30. Results are a mock but are shown as if the child's reading was checked.** HIGH
+- **Status: deferred to build week** (needs the real API). Until then every screen with a mock result shows a
+  *Mode demo* label, in every mode.
 - Files: `lib/api.ts:93-123`, `components/temanbaca/result-screen.tsx:28-32`,
   `components/temanbaca/practice-sheet.tsx:47-51,111-114`
 - Rule: R-38, R-26 (placebo), C-5; DESIGN.md voice ("honest").
@@ -277,6 +310,7 @@ Ranked by how much each one affects a child using the app.
   the recording.
 
 **31. Lexend comes from Google Fonts by CSS `@import`.** HIGH
+- **Status: fixed, 2026-12-15.** Self-hosted with `next/font`; the service worker no longer needs Google's hosts.
 - File: `app/globals.css:1`
 - Rule: R-40 (no render-blocking third party); DESIGN.md non-negotiable 4.
 - Why: the `@import` blocks rendering on a third-party server and puts the reading typeface on someone else's
@@ -286,17 +320,20 @@ Ranked by how much each one affects a child using the app.
   `--font-sans` at its CSS variable.
 
 **32. The footer GitHub link goes nowhere.** HIGH
+- **Status: fixed, 2026-12-15.** Links to the public repository.
 - File: `components/landing/landing-footer.tsx:16-17`
 - Rule: R-26, R-24.
 - Why: `href="#"` with only a code comment; nothing tells a visitor the link is not ready.
 - Fix: put in the repository URL, or remove the link until there is one.
 
 **33. Template leftovers in metadata.** LOW
+- Status: open.
 - Files: `app/layout.tsx:9` (`generator: 'v0.app'`), `package.json:2` (`"name": "my-project"`)
 - Rule: C-1.
 - Fix: remove `generator`, and name the package `temanbaca`.
 
 **34. Dead dark-mode and error classes in the primitives.** LOW
+- Status: open.
 - File: `components/ui/button.tsx:20` (also the `dark:` variants in `outline` and `ghost`)
 - Rule: C-1; DESIGN.md (no dark theme, no error red).
 - Why: `aria-invalid:border-destructive`, `ring-destructive` and `dark:*` classes come from the shadcn template.
@@ -304,15 +341,16 @@ Ranked by how much each one affects a child using the app.
 - Fix: delete them.
 
 **35. Two stacked comments, the first one stale.** LOW
+- Status: open.
 - File: `app/globals.css:138-139`
 - Rule: antislop-code (comments that add nothing).
 - Why: *Haptic-like press feedback for buttons...* sits above the `.press-3d` rule it no longer describes; the
   second comment is the accurate one.
 - Fix: delete line 138.
 
-## Delivery Gate
+## Delivery Gate (first audit, 2026-12-14)
 
-A full report, as antislop requires for a full `after` audit. FAIL lines point to findings.
+This is the result before any fix. A full report, as antislop requires for a full `after` audit. FAIL lines point to findings.
 
 ### Block 1: Hard Gate
 
@@ -322,7 +360,7 @@ A full report, as antislop requires for a full `after` audit. FAIL lines point t
 | R-03 mobile | FAIL | 24, 25 (also 26, 27) |
 | R-17 numbers | PASS | The three landing stats each link to a source (`lib/landing-copy.ts:29-46`) |
 | R-18 testimonials | PASS | None on the page |
-| R-23 assets | PASS | Cil, the logo dot and the illustrations are owner-made; team names are marked placeholders (14) |
+| R-23 assets | NOT VERIFIED | *Corrected 2026-12-15:* the first version said Cil and the illustrations are owner-made, which was never checked. Team names are marked placeholders (14) |
 | R-24 navigation | FAIL | 32 |
 | R-25 text contrast | PASS | Ink 9.54:1 on yellow; muted text 5.98:1 on white, 5.59:1 on cream, 5.17 to 5.25:1 on the secondary surface and the other reading backgrounds, 5.07:1 on the bottom of the hero wash |
 | R-26 interactive | FAIL | 30, 32 |
@@ -353,7 +391,7 @@ A full report, as antislop requires for a full `after` audit. FAIL lines point t
 | R-13 glow | PASS | None |
 | R-14 cards | PASS | Passage cards are content items, not feature cards |
 | R-19 animation | FAIL | 1, 2, 4, 5, 8 |
-| R-22 illustrations | PASS | Owner-made, one per passage |
+| R-22 illustrations | PASS | One per passage, each showing that passage's subject (who made them was not checked) |
 
 ### Block 3: Liveliness
 
@@ -386,5 +424,73 @@ A full report, as antislop requires for a full `after` audit. FAIL lines point t
 | R-30 clone | PASS | Not modelled on another product |
 | R-31 reasons | PASS | Written in DESIGN.md |
 
-**Gate result: FAIL.** 35 findings: 15 HIGH, 8 MEDIUM and 12 LOW. In `after` mode nothing has been changed: pick the
-numbers to fix, and only those will be touched.
+**Gate result: FAIL.** 35 findings: 15 HIGH, 8 MEDIUM and 12 LOW.
+
+## Re-audit, 2026-12-15
+
+The owner approved findings 1, 2, 3, 5, 10, 16, 17, 18, 19, 20, 24, 25, 31 and 32, a motion setting, a still Cil
+while reading, and a *Mode demo* label. Only those were changed. Line numbers in the findings above are from before
+the fixes.
+
+| | HIGH | MEDIUM | LOW | Total |
+| --- | --- | --- | --- | --- |
+| Fixed | 14 | 0 | 0 | 14 |
+| Deferred to build week (30) | 1 | 0 | 0 | 1 |
+| Open from the first audit | 0 | 8 | 12 | 20 |
+| New (36, 37) | 0 | 1 | 1 | 2 |
+
+### How this was checked
+
+Production build (`pnpm build`, then `next start`) in Chromium, with a phone layout that is truly 360px wide.
+
+- **Reading text:** all 9 passages at 22 to 34px and all three spacings (189 combinations). No word leaves its
+  column, the page never scrolls sideways, and every break is at a syllable boundary.
+- **Click-through in Mode demo:** home, settings, read, result, three words practised, completion. Console: no errors
+  or warnings. Requests to other servers: none.
+- **Motion:** every style change was recorded. On the reading screen nothing changed for 7 seconds while idle; while
+  recording only the five dots changed. With *Tenang*, home and the practice card did not change for 6.5 seconds, and
+  the page and the sheet only faded. The hero's last change came 3.5 seconds after loading.
+- **Wider screens:** home, reading and landing at 640, 768 and 1280px have no sideways scroll.
+- **Karaoke pill:** checked with a stand-in voice, because this browser has no Indonesian voice. The pill covers both
+  halves of a broken word.
+
+**Not checked:** a real phone, iOS Safari, a screen reader, and recording with a real microphone (the dots were seen
+with the simulated level only). Performance scores were not measured.
+
+### New findings
+
+**36. Some syllables in the mock data look wrong.** MEDIUM
+- Status: open. The mock data was out of scope, and a person should check the list.
+- File: `lib/mock-data.ts` (`SYLLABLES`)
+- Why: breaks and syllable tiles now both depend on this list. *mengelilingi* is stored as me-nge-li-ling-i (expected
+  me-nge-li-li-ngi), *bernyanyi* as ber-nyan-yi (ber-nya-nyi) and *dongeng* as dong-eng (do-ngeng). These split the
+  sounds *ng* and *ny*. *mengembalikannya* (meng-em-) should be checked too.
+- Fix: have an Indonesian teacher check the list, and use it as test cases for the rule-based splitter.
+
+**37. The focus outline of the word cards may be cut off at the top.** LOW
+- Status: open. By reading the code, not measured.
+- File: `components/temanbaca/result-screen.tsx` (the sideways list of words)
+- Rule: R-32.
+- Why: the list scrolls sideways, so it also clips at the top, and the outline needs 7px there.
+- Fix: add 8px of top padding to the list.
+
+### Delivery Gate, scoped to the changed files
+
+| Rule | Result | Evidence |
+| --- | --- | --- |
+| R-02 em dash | PASS | None left in `app/`, `components/`, `lib/` or `hooks/` (15 is in a doc and stays open) |
+| R-03 mobile | PASS | 189 passage combinations, dock, sheet and landing header at 360px; language buttons 48px |
+| R-24, R-26 links and controls | PASS | The GitHub link answers; *Gerakan* changes the app, is remembered, and resets |
+| R-25 contrast | PASS | Hero subtitle over the now still yellow blob: 4.67:1. The demo badge is ink on the warm surface |
+| R-32 keyboard | PASS | 3px ink outline measured on a button, a chip and the switch; Escape closes the practice card |
+| R-35 verified | PASS | Build, type check and the click-through above |
+| R-38 real content | PASS WITH LABEL | Results are still mock (30) and say so on the waiting, result, practice and completion screens |
+| R-39 affordances, motion | PASS | Pointer and `not-allowed` cursors measured; label equals accessible name; *Tenang* is the pause control |
+| R-40 performance | PASS | No third-party request; the font is served from our own domain |
+| R-01, R-19 purpose | PASS | No green at success; loops left: Cil idle (DESIGN.md conflict 3), audio playing, preparing results, loading cards |
+| R-09 badges | PASS | *Mode demo* marks a real state, in a quiet colour so it does not look like a button |
+| R-15, R-16 copy | PASS | New copy is plain and short; no buzzwords |
+| R-31 reasons | PASS | Written in DESIGN.md |
+
+**Scoped result: PASS for the approved fixes.** The whole app still does not pass the full gate, because the open
+findings above remain, with 30 the most important.

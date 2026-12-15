@@ -19,7 +19,7 @@ The companion character **Cil**, an original small mouse-deer (*kancil*) from In
 - **Do** use `practice-blue` (`#2563EB`) **for practice words only**: practice-word underlines, the check on a practised word, and the borders of practice word cards.
 - **Do** keep one primary (yellow) button per screen.
 - **Do** keep Cil beside, above, or in the bottom dock, never overlapping reading passages or target words.
-- **Do** respect `prefers-reduced-motion` everywhere: every animation has a still version.
+- **Do** respect the *Gerakan* setting and `prefers-reduced-motion` everywhere: every animation has a still version.
 - **Don't** use red or green feedback anywhere in the UI: no error reds, no green ticks, no X marks. A practised word gets a **blue** check; "not yet" is said in words ("Hampir! Dengar sekali lagi").
 - **Don't** put motion on or next to passage text, except the karaoke pill and the practice-word underlines.
 - **Don't** use glassmorphism, backdrop blurs, sharp corners, or dense multi-column grids.
@@ -55,7 +55,7 @@ Contrast (WCAG AA, measured in the app): ink text is at least 12.2:1 on every su
 
 ## Typography
 
-**Lexend** is used across all UI and reading roles. Its open counters and generous x-height keep both 26px reading passages and 40px practice words effortless to scan. There is one type scale; nothing is smaller than 16px.
+**Lexend** is used across all UI and reading roles, self-hosted with `next/font` (`app/layout.tsx`, variable `--font-lexend`). Its open counters and generous x-height keep both 26px reading passages and 40px practice words effortless to scan. There is one type scale; nothing is smaller than 16px.
 
 ```yaml
 typography:
@@ -94,6 +94,8 @@ typography:
 ```
 
 At most two text sizes per card.
+
+A word wider than its box breaks only between syllables, with a hyphen (`lib/syllable-breaks.ts`). A word that fits is never broken; it moves to the next line whole.
 
 ## Layout & Spacing
 
@@ -156,7 +158,9 @@ button:
 
 ## Motion & Micro-interaction
 
-Motion is gentle, unhurried, and never startling. Nothing flashes, shakes, or loops urgently. Under reduced motion every animation becomes instant and Cil shows a still pose per state.
+Motion is gentle, unhurried, and never startling. Nothing flashes, shakes, or loops urgently.
+
+The setting **Gerakan: Tenang / Hidup** (settings page, `lib/motion-preference.ts`) controls all of it. Until the child chooses, it follows `prefers-reduced-motion`. With *Tenang* there are no idle loops, transitions change opacity only, and Cil shows a still pose per state.
 
 ```yaml
 motion:
@@ -166,11 +170,13 @@ motion:
   sheet:
     type: spring
     stiffness: 260
-    damping: 30                  # swipe down to close; instant under reduced motion
+    damping: 30                  # swipe down to close; fades in with Gerakan: Tenang
   cil-pose:
     type: spring
     stiffness: 260
     damping: 18
+  landing-hero:
+    note: "plays once (about 4s), then stops on the finished frame"
   landing-reveal:
     note: "content is visible without JavaScript; the reveal only adds motion after hydration"
 ```
@@ -192,13 +198,14 @@ cil:
     md: 96px     # home greeting, practice sheet
     lg: 180px    # landing hero (96px on phones), completion
   states:
-    idle: "blinks every 4–6s, shoulders breathe"
+    idle: "blinks every 4–6s, shoulders breathe very subtly (1.2% over 4.5s)"
     listening: "one ear perks up, the other tilts toward the mic, eyes look down"
     thinking: "eyes look up-right, three dots beside the head"
     cheer: "^ ^ eyes, open smile, ears bounce once, sparkles, hooves rise briefly"
     encourage: "head tilts 8°, brows raised, gentle smile"
     wave: "one hoof rises from the bottom edge and waves twice"
   look: "left | right | center: eyes only, toward the content Cil sits next to"
+  still: "holds the pose, no blink or breathing; always on in the reading dock (listening) and after the landing hero"
 ```
 
 Every state at every size is on the `/cil` showcase page.
@@ -218,9 +225,9 @@ Components are React (Next.js) built on shadcn/ui primitives (Base UI) in `compo
 
 - **Button** → `components/ui/button.tsx` (`buttonVariants`, `buttonClass`): variants and sizes above.
 - **Card** → `components/ui/card.tsx`: `Card` (`size` default 24px or `sm` 16px), `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`.
-- **Badge** → `components/ui/badge.tsx`: "Baru", "Mode demo".
+- **Badge** → `components/ui/badge.tsx`: "Baru", "Mode demo". Results from mock data use `components/temanbaca/demo-note.tsx`: a quiet (secondary) badge plus one sentence.
 - **Sheet** → `components/ui/sheet.tsx`, wrapped by `components/temanbaca/bottom-sheet.tsx` (focus kept inside, Escape and swipe down close it).
-- **Toggle group** → `components/ui/toggle-group.tsx`: level chips, option groups, background picker.
+- **Toggle group** → `components/ui/toggle-group.tsx`: level chips, option groups (letter spacing, background, Gerakan), background picker.
 - **Switch** → `components/ui/switch.tsx`: Mode demo.
 - **Slider** → `components/ui/slider.tsx`: Ukuran huruf.
 - **Cil** → `components/temanbaca/cil.tsx`.

@@ -27,8 +27,8 @@ Dial (landing): ENERGY 2 / RHYTHM 2 / MOTION 2
 
 ## Non-negotiables (dyslexia rules)
 
-These follow the British Dyslexia Association style guide and our own testing. They win over any general
-design rule, including antislop (see [Conflicts with antislop](#conflicts-with-antislop)).
+These start from the British Dyslexia Association style guide, plus the owner's own decisions for this app. They
+win over any general design rule, including antislop (see [Conflicts with antislop](#conflicts-with-antislop)).
 
 1. **Colours.** Background cream `#FBF7EE`, text ink `#1F2933`, primary yellow `#FFC83D`. Blue `#2563EB` is
    used **only** for words to practise: the practice underline, the check on a practised word and the border of
@@ -41,9 +41,11 @@ design rule, including antislop (see [Conflicts with antislop](#conflicts-with-a
    justified, never italic, never all caps. The child may change the size (22 to 34px), the letter spacing
    (0.12, 0.16 or 0.20em) and the background (Krem, Biru muda, Abu muda); line-height stays 1.7.
 5. **A word is never split mid-syllable.** The reading column must fit every word at every size the child can
-   choose. If a word cannot fit, it breaks only at a syllable boundary, with a visible hyphen.
-6. **Reduced motion everywhere.** Under `prefers-reduced-motion: reduce` every animation has a still version:
-   Cil shows a still pose per state, sheets appear without sliding, celebrations become a still image.
+   choose. If a word cannot fit, it moves to its own line and breaks only at a syllable
+   boundary, with a visible hyphen. The syllables come from the API (`lib/syllable-breaks.ts` places the breaks).
+6. **Calm motion everywhere.** Every animation has a still version: Cil shows a still pose per state, sheets fade
+   in without sliding, celebrations become a still image. It is used when the setting *Gerakan* is *Tenang*, or
+   when nothing was chosen and the device asks for reduced motion (see [Motion principles](#motion-principles)).
 7. **Nothing moves on or next to the passage** while it is on screen, except the karaoke pill that follows the
    voice and the practice underline drawing in once. Screens that show a passage enter with a fade only.
 8. **Cil never covers reading text** or a practice word.
@@ -52,7 +54,7 @@ design rule, including antislop (see [Conflicts with antislop](#conflicts-with-a
 
 ```yaml
 background: "#FBF7EE"   # cream paper; less glare than white, BDA recommendation
-foreground: "#1F2933"   # soft ink, over 12:1 on every surface; avoids the glare of pure black on white
+foreground: "#1F2933"   # soft ink, over 12:1 on cards and reading backgrounds, 9.54:1 on yellow; softer than pure black
 card: "#FFFFFF"         # reading cards sit on the cream as crisp paper
 primary: "#FFC83D"      # sun yellow: one primary action per screen, selected chips, the karaoke pill
 primary-pressed: "#F2A900"
@@ -69,8 +71,9 @@ leaf: "#8BC34A"         # decorative blobs on calm surfaces only; never beside f
 
 ## Typography
 
-- **Lexend everywhere**, chosen for readers with dyslexia: open counters, a generous x-height, and spacing
-  designed for reading fluency. One family, no second display font.
+- **Lexend everywhere**, self-hosted with `next/font` so reading never waits
+  for another server. Chosen for readers with dyslexia: open counters, a generous x-height, and spacing designed
+  for reading fluency. One family, no second display font.
 - Reading text: see non-negotiable 4. Practice word on its card: 40px, semibold, letter-spacing 0.12em.
 - UI text: 30px screen headings, 24px titles, 18px buttons and card titles, 16px body. Nothing below 16px.
 - At most two text sizes per card. Sentence case everywhere. No wide-tracked uppercase labels.
@@ -98,10 +101,16 @@ leaf: "#8BC34A"         # decorative blobs on calm surfaces only; never beside f
 - **Calm**: ease-out, no bounce on anything a child is reading, nothing flashes, shakes or loops urgently.
 - **Short**: presses 120ms, UI transitions 150 to 400ms (`DURATION` in `lib/motion-tokens.ts`), a one-off
   celebration at most 1.5s. A sequence (for example practised words arriving) finishes within 1.5s in total.
-- **Loops only while something real is happening**: audio playing, recording, the app preparing results. When
-  that stops, the motion stops. Anything else that would move for more than 5 seconds needs a pause control.
-- **Reduced motion**: see non-negotiable 6. `MotionConfig reducedMotion="user"` wraps both the app and the
-  landing page; components with their own timing also check `useReducedMotion()`.
+- **Loops only while something real is happening**: audio playing, the app preparing results. When that stops, the
+  motion stops. The one exception is Cil's idle state (conflict 3). The landing hero plays once, in about 4
+  seconds, and stops on its finished frame.
+- **The child is in control: *Gerakan: Tenang / Hidup*.** This setting on the settings page is the motion control.
+  - *Tenang*: no idle loops, and transitions change opacity only. Nothing slides, scales or bounces.
+  - *Hidup*: the motion described in this file.
+  - Until the child chooses, it follows the device's `prefers-reduced-motion`. A choice in the app wins over the
+    device, in both directions. *Kembalikan ke awal* goes back to following the device.
+  - In code: `useCalmMotion()` in components (not Motion's `useReducedMotion()`), and the `motion-safe` and
+    `motion-reduce` variants in CSS, which read the same choice from `data-motion` on `<html>`.
 
 ## Cil
 
@@ -111,14 +120,16 @@ judges, scores or hurries.
 
 | State | When | What the child sees |
 | --- | --- | --- |
-| `idle` | waiting, nothing happening | calm face; may blink and breathe, but holds still while a passage is on screen |
-| `listening` | the microphone is on | one ear perks up, eyes look down toward the mic |
+| `idle` | waiting, nothing happening, on calm screens only | calm face; blinks once every 4 to 6 seconds and breathes very subtly (1.2% over 4.5 seconds) |
+| `listening` | the whole reading screen (held still), and while the child says a practice word | one ear perks up, eyes look down toward the mic |
 | `thinking` | the app is preparing results | eyes up and to the side, three dots |
 | `cheer` | a word is practised, a session is done | happy eyes, ears bounce once, sparkles, hooves rise briefly |
 | `encourage` | "not yet" moments | head tilts, brows up, gentle smile |
 | `wave` | greeting on the home screen | one hoof rises and waves twice |
 
 - Sizes: 40px in the reading dock, 96px on home and the practice sheet, 180px on the landing hero and completion.
+- **While the child reads, Cil stays still in the `listening` pose** (the `still` prop), whether or not the
+  microphone is on: no blink, no breathing, no change of pose.
 - Cil sits beside, above or in the dock. Every state and size is on the `/cil` page for review.
 
 ## Voice and copy
@@ -133,7 +144,8 @@ Child-facing copy is Bahasa Indonesia, warm, calm and encouraging, like a patien
   per message at most, and only for praise or a greeting.
 - **Touch words**: *Tekan* or *Ketuk*, not *Klik*.
 - **Honest**: the app never claims to have listened to or checked something it did not. Simulated results
-  carry a visible label (*Mode demo*).
+  carry a visible label (*Mode demo*) with one plain sentence, on every screen that shows them, until the real
+  API is connected (`USES_MOCK_RESULTS` in `lib/api.ts`).
 
 Teacher- and parent-facing copy (landing page, notes) uses *Anda*, plain facts and sourced numbers. TemanBaca
 is a practice companion, never described as a diagnosis tool. No buzzwords, no em dashes.
@@ -147,12 +159,13 @@ Built on shadcn/ui primitives (Base UI) in `components/ui/`, rethemed to these r
 | --- | --- | --- |
 | Button | `components/ui/button.tsx` | Tactile pills with a 4px bottom edge that collapses on press. One yellow primary per screen; secondary is white; ghost only for dismiss. |
 | Card | `components/ui/card.tsx` | White paper on cream, 1px warm border, `shadow-soft`. One card layer per group, no card in a card. |
-| Toggle group (chips) | `components/ui/toggle-group.tsx` | 48px pills, selected = yellow. Level filter, letter spacing, background. |
+| Toggle group (chips) | `components/ui/toggle-group.tsx` | 48px pills, selected = yellow. Level filter, letter spacing, background, *Gerakan*. |
 | Slider | `components/ui/slider.tsx` | Font size, 22 to 34px in steps of 2, 48px hit area. |
 | Switch | `components/ui/switch.tsx` | Mode demo only. |
 | Bottom sheet | `components/temanbaca/bottom-sheet.tsx` | Practice card. Focus stays inside; Escape, the backdrop and swiping down close it. |
 | Passage text | `components/temanbaca/passage-text.tsx` | The reading surface. Karaoke pill, blue practice underlines, nothing else moves. |
-| Reading dock | `components/temanbaca/reading-dock.tsx` | Fixed bottom bar: Cil, listen controls, the big record button. |
+| Reading dock | `components/temanbaca/reading-dock.tsx` | Fixed bottom bar: Cil (still, listening), listen controls, the big record button (no pulse, no ripples). While recording, five small dots in the bottom row, the part furthest from the passage, fill with the child's voice. The dots stay in place and only fill: no looping animation. |
+| Demo note | `components/temanbaca/demo-note.tsx` | Quiet *Mode demo* badge plus one sentence. Never yellow, so it is not mistaken for the primary button. |
 | Session steps | `components/temanbaca/session-steps.tsx` | Dengar, Baca, Latih, Selesai, always in this order. |
 | Cil | `components/temanbaca/cil.tsx` | See [Cil](#cil). |
 | Icons | `lucide-react` | One stroke width (1.75px), always with a text label or an accessible name. Stars and sparkles only for celebration. No emoji. |
@@ -185,9 +198,11 @@ dyslexia rules above disagree, the dyslexia rules win. Each conflict, and how we
    light reading backgrounds.
 2. **Exclamation stacking (antislop-copywriting).** Encouraging praise for children uses exclamation marks
    (*Hebat!*, *Sudah pas!*). We keep them, capped at one per message, only for praise and greetings.
-3. **R-39 (anything moving longer than 5 seconds needs a pause control) against Cil's idle state.** Cil may
-   blink and breathe on calm screens without a pause control; reduced motion is the off switch. On any screen
-   that shows a passage, Cil's idle holds still. *Owner decision, recorded here; confirm or change it.*
+3. **R-39 (anything moving longer than 5 seconds needs a pause control) against Cil's idle state.** On calm
+   screens Cil may blink every 4 to 6 seconds and breathe very subtly. The pause control R-39 asks for is the
+   setting *Gerakan: Tenang*, which stops both; it is on by default when the device asks for reduced motion. While
+   the child reads, Cil holds still in the listening pose. On the landing page, which has no settings, Cil holds
+   still once the hero has played. *Approved by the owner on 2026-12-15.*
 4. **R-06 (wide letter-spacing as an AI typography tell).** Our reading text is tracked at 0.12em or more on
    purpose: letter spacing is an accessibility setting for readers with dyslexia. It applies to sentence-case
    reading text only, never to uppercase labels.
