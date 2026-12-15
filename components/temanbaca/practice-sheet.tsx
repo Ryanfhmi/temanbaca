@@ -14,6 +14,7 @@ import { buttonClass } from '@/components/ui/button'
 import { BottomSheet } from './bottom-sheet'
 import { KataHidup } from './kata-hidup'
 import { Cil, type CilState } from './cil'
+import { DemoNote } from './demo-note'
 import { MicrophoneNotice } from './microphone-notice'
 import { SessionSteps } from './session-steps'
 import { SpeakerWaves } from './speaker-waves'
@@ -307,6 +308,7 @@ export function PracticeSheet({
         <h3 id={`${titleId}-giliran`} className="text-lg font-semibold">
           Giliranmu
         </h3>
+        <DemoNote className="justify-center text-center">Suaramu belum diperiksa.</DemoNote>
         {micUnavailable ? (
           <MicrophoneNotice
             status={microphone.status === 'denied' ? 'denied' : 'unsupported'}

@@ -4,8 +4,11 @@ import { tokenize, type PassageToken } from './passage-tokens'
 /**
  * Mock backend for GET /passages, POST /analyze and POST /practice.
  * Replace the function bodies with fetch calls to the real endpoints; the
- * response shapes match the contract the screens already use.
+ * response shapes match the contract the screens already use. Then set USES_MOCK_RESULTS to false.
  */
+
+/** While true, every screen that shows a result carries a "Mode demo" note. */
+export const USES_MOCK_RESULTS: boolean = true
 
 export type AnalyzedWord = {
   i: number

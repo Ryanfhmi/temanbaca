@@ -11,6 +11,7 @@ import type { Passage } from '@/lib/mock-data'
 import { readingTextStyle, type ReadingPreferences } from '@/lib/reading-preferences'
 import { buttonClass } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { DemoNote } from './demo-note'
 import { PassageText } from './passage-text'
 import { PracticeSheet } from './practice-sheet'
 import { SessionSteps } from './session-steps'
@@ -45,9 +46,9 @@ export function ResultScreen({
   onComplete,
 }: ResultScreenProps) {
   const [practicedIndexes, setPracticedIndexes] = useState<ReadonlySet<number>>(() => new Set())
+  const calm = useCalmMotion()
   const [activeOrder, setActiveOrder] = useState<number | null>(null)
 
-  const calm = useCalmMotion()
   const practiceWords = useMemo(() => analysis.words.filter((word) => word.status === 'practice'), [analysis])
   const practiceIndexes = useMemo(() => new Set(practiceWords.map((word) => word.i)), [practiceWords])
   const allPracticed = practiceWords.length > 0 && practiceWords.every((word) => practicedIndexes.has(word.i))
@@ -95,6 +96,7 @@ export function ResultScreen({
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
+            <DemoNote>Ini contoh hasil. Suaramu belum diperiksa.</DemoNote>
             <div className="flex flex-col gap-4 sm:flex-row">
               {practiceWords.length > 0 && (
                 <button
@@ -170,9 +172,9 @@ export function ResultScreen({
             <h1 className="text-2xl font-semibold leading-snug sm:text-3xl">{passage.title}</h1>
             <PassageText
               text={passage.text}
+              syllables={passage.syllables}
               style={readingTextStyle(preferences)}
               practiceIndexes={practiceIndexes}
-              syllables={passage.syllables}
               practicedIndexes={practicedIndexes}
               onPracticeSelect={openPracticeAt}
             />

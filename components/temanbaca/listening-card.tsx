@@ -3,6 +3,7 @@
 import { motion } from 'motion/react'
 import { useCalmMotion } from '@/hooks/use-calm-motion'
 import { Card, CardContent } from '@/components/ui/card'
+import { DemoNote } from './demo-note'
 
 const DOT_COUNT = 5
 
@@ -23,6 +24,7 @@ export function ListeningCard() {
           ))}
         </div>
         <p className="text-lg font-semibold leading-relaxed">TemanBaca sedang mendengarkan bacaanmu…</p>
+        <DemoNote className="justify-center">Hasilnya nanti contoh saja.</DemoNote>
       </CardContent>
     </Card>
   )

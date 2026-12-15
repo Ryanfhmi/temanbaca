@@ -12,6 +12,7 @@ import { buttonClass } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Cil } from './cil'
 import { Confetti } from './confetti'
+import { DemoNote } from './demo-note'
 import { Sticker, stickerFor } from './sticker'
 
 type CompletionScreenProps = {
@@ -70,6 +71,8 @@ export function CompletionScreen({ passageId, onRestart, onHome }: CompletionScr
               })}
             </ul>
           )}
+
+          {entries.length > 0 && <DemoNote className="justify-center">Kata-kata ini dari contoh hasil.</DemoNote>}
 
           {STICKERS_ENABLED && (
             <figure className="flex flex-col items-center gap-2">
