@@ -20,6 +20,7 @@ The hackathon asks teams to build their project substantially during build week 
 - **It used mock data only.** There was no backend, no speech recognition, and no real analysis. `lib/api.ts` returned fake results after fixed delays, and syllables came from `lib/mock-data`. The only network requests were for the app's own static files (such as `/audio/manifest.json`) and the offline service worker. Recorded audio stayed in the browser. The "listen" button used the browser's built-in speech synthesis; in some browsers that voice may come from an online service.
 - First generated with v0.app and explored in Google Stitch, then edited with Claude Code. The original v0 version is kept on the branch `v0-original`.
 - Accessibility and design fixes from a design audit, December 2026.
+- Landing page redesign (colour system, Cil intro animation), December 2026.
 
 ### ML exploration (separate notebooks, not part of this repository's code)
 - Fase 0 (Dec 2026): checked that a pretrained Indonesian wav2vec2 model runs on our laptop GPU and CPU, and measured latency, VRAM, WER/CER and rough word timestamps from greedy CTC decoding. A small batch script tested which simulated mistakes plain greedy decoding can see.

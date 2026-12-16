@@ -1,23 +1,40 @@
-import { Cil } from '@/components/temanbaca/cil'
 import type { LandingCopy } from '@/lib/landing-copy'
+import { HeroScene } from './hero-scene'
+import { HillEdge } from './hill-edge'
 import { LinkButton } from './link-button'
-import { SunDisc } from './sun-disc'
-import { WaveDivider } from './wave-divider'
 
 type HeroProps = {
   copy: LandingCopy['hero']
 }
 
+/** A marker stroke behind the lower half of the word. */
+function MarkerHighlight({ children }: { children: string }) {
+  return (
+    <span className="relative isolate inline-block">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 24"
+        preserveAspectRatio="none"
+        className="absolute -left-[0.12em] bottom-[0.06em] -z-10 h-[0.5em] w-[calc(100%+0.24em)] fill-primary"
+      >
+        <path d="M3 5 C28 1 66 4 97 2 C100 8 98 15 99 20 C70 23 32 20 2 23 C0 17 2 11 3 5 Z" />
+      </svg>
+      {children}
+    </span>
+  )
+}
+
 export function Hero({ copy }: HeroProps) {
   return (
-    <section className="paper-grain relative overflow-hidden bg-primary-soft">
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pt-16 sm:px-8 md:min-h-[34rem] md:grid-cols-2 md:gap-8 md:pt-0">
-        <div className="flex flex-col items-start gap-6 self-center md:pb-16">
+    <section className="relative overflow-hidden bg-primary-soft">
+      <HillEdge className="absolute inset-x-0 bottom-0 z-10 h-24 fill-senja-soft md:h-36" />
+      <div className="relative mx-auto grid max-w-6xl items-end gap-10 px-4 pb-8 pt-10 sm:px-8 md:grid-cols-[1.05fr_1fr] md:gap-6 md:pb-10 md:pt-14">
+        <div className="relative z-20 flex flex-col items-start gap-5 md:self-center md:pb-24">
           <h1 className="whitespace-nowrap text-[clamp(2.125rem,10vw,3.5rem)] font-bold leading-tight md:text-[clamp(2.25rem,4.6vw,4rem)]">
-            {copy.title}
+            {copy.title} <MarkerHighlight>{copy.highlight}</MarkerHighlight>
           </h1>
-          <p className="max-w-[34ch] text-lg leading-relaxed text-muted-foreground">{copy.subtitle}</p>
-          <div className="flex flex-col items-start gap-2 pt-2">
+          <p className="max-w-[34ch] text-lg leading-relaxed">{copy.subtitle}</p>
+          <div className="flex flex-col items-start gap-2 pt-1">
             <LinkButton href="/app">{copy.primary}</LinkButton>
             <a
               href="#untuk-guru"
@@ -27,12 +44,8 @@ export function Hero({ copy }: HeroProps) {
             </a>
           </div>
         </div>
-        <div className="relative flex items-end justify-center self-end pb-4">
-          <SunDisc tone="action" className="w-72 md:w-84 lg:w-104" />
-          <Cil once state="wave" className="relative size-60 md:size-72 lg:size-80" />
-        </div>
+        <HeroScene copy={copy} />
       </div>
-      <WaveDivider className="absolute inset-x-0 bottom-0" />
     </section>
   )
 }

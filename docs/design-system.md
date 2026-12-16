@@ -26,7 +26,7 @@ The companion character **Cil**, an original small mouse-deer (*kancil*) from In
 
 ## Colors
 
-The palette anchors on a warm cream paper ground (`#FBF7EE`) and soft charcoal ink (`#1F2933`) to minimize contrast glare. Soft yellow (`#FFEDB8`) and Cil brown (`#4A3426`) support it. **Action yellow** (`#FFC83D`) powers the one primary action per screen, while **Practice Blue** (`#2563EB`) is strictly reserved for practice words.
+The palette anchors on a warm cream paper ground (`#FBF7EE`) and soft charcoal ink (`#1F2933`) to minimize contrast glare. Soft yellow (`#FFE7A3`, the Matahari band) and Cil brown (`#4A3426`) support it, and the landing page adds a second warm family, Senja. **Action yellow** (`#FFC83D`) powers the one primary action per screen, while **Practice Blue** (`#2563EB`) is strictly reserved for practice words.
 
 ```yaml
 colors:
@@ -36,7 +36,9 @@ colors:
   primary: "#FFC83D"             # action yellow: primary buttons (exceptions in DESIGN.md)
   primary-foreground: "#1F2933"
   primary-pressed: "#D9A21B"     # 3D bottom edge of primary buttons
-  primary-soft: "#FFEDB8"        # soft yellow: bands and cards
+  primary-soft: "#FFE7A3"        # Matahari band (soft yellow): bands and cards
+  senja: "#FF9E6D"               # Senja solid: suns, tiles and Cil's book, landing only
+  senja-soft: "#FFD9C4"          # Senja band, landing only
   cil-brown: "#4A3426"           # dark bands, footer, step badges, selected states; cream text
   secondary: "#F3EEE2"           # warm surface: hover, chips, syllable tiles
   muted: "#EFE9DC"
@@ -52,7 +54,7 @@ reading-backgrounds:             # chosen by the child in Pengaturan tampilan
   abu-muda: "#EEF0F2"
 ```
 
-The 60/30/10 split, the exceptions for action yellow and every measured contrast ratio are in [DESIGN.md](../DESIGN.md#colour). Never put `muted-foreground` on action yellow (3.87:1).
+The 60/30/10 split, the exceptions for action yellow and every measured contrast ratio are in [DESIGN.md](../DESIGN.md#colour). Never put `muted-foreground` on action yellow (3.87:1) or any `senja` colour; text on the Senja family is ink.
 
 ## Typography
 
@@ -142,7 +144,7 @@ rounded:
   full: 9999px   # pills, badges, chips, icon buttons, progress tracks, mic button
 ```
 
-Decorative blobs and the landing sun disc are illustration and use their own shapes.
+Landing syllable tiles use the base radius (`rounded-lg`, 20px). The landing sun disc and hills are illustration and use their own shapes.
 
 ## Buttons
 
@@ -180,7 +182,9 @@ motion:
     stiffness: 260
     damping: 18
   landing-hero:
-    note: "Cil waves once (2.4s), then holds still; no loops on the landing page"
+    intro: "once, about 1.7s: sun (spring 0.6s), Cil (spring 0.65s), ears, one blink, one wave"
+    tiles: "drift up to 12px over 7 to 9.5s; stop off screen, with the pause button and with calm motion"
+    reaction: "ear wiggle 0.6s and a big smile 0.7s; calm motion: smile only"
   landing-reveal:
     note: "content is visible without JavaScript; the reveal only adds motion after hydration"
 ```
@@ -210,6 +214,7 @@ cil:
     wave: "one hoof rises from the bottom edge and waves twice"
   look: "left | right | center: eyes only, toward the content Cil sits next to"
   still: "holds the pose, no blink or breathing; always on in the reading dock (listening)"
+  with-book: "the whole sitting Cil with a small book: components/landing/cil-with-book.tsx, landing only"
   once: "plays the pose once, then holds it; no blink, breathing or looping dots; used on the landing page and in the practice card"
 ```
 

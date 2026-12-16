@@ -23,10 +23,10 @@ type CilProps = {
 
 const SIZE_PX: Record<CilSize, number> = { sm: 40, md: 96, lg: 180 }
 
-const COAT = '#C8875A'
-const CREAM = '#F6E7D2'
-const INK = '#1F2933'
-const CHEEK = '#F2A9A0'
+export const COAT = '#C8875A'
+export const CREAM = '#F6E7D2'
+export const INK = '#1F2933'
+export const CHEEK = '#F2A9A0'
 const SPARKLE = '#FFC83D'
 
 /** Barely visible on purpose: about 1px at the largest size. */
@@ -72,9 +72,9 @@ const SPARKLES = [
   { x: 60, y: 10, scale: 0.8 },
 ]
 /** Leaf-shaped ear drawn upright around x 40, base at y 38, then turned outward. */
-const EAR_OUTER = 'M40 3 C50 12 50 34 40 41 C30 34 30 12 40 3 Z'
-const EAR_INNER = 'M40 10 C45.5 16 45.5 30 40 35 C34.5 30 34.5 16 40 10 Z'
-const EAR_TURN = 35
+export const EAR_OUTER = 'M40 3 C50 12 50 34 40 41 C30 34 30 12 40 3 Z'
+export const EAR_INNER = 'M40 10 C45.5 16 45.5 30 40 35 C34.5 30 34.5 16 40 10 Z'
+export const EAR_TURN = 35
 const STAR_PATH = 'M0 -5 L1.4 -1.4 L5 0 L1.4 1.4 L0 5 L-1.4 1.4 L-5 0 L-1.4 -1.4 Z'
 
 const VIEWBOX = 120
@@ -129,7 +129,7 @@ function Hoof({ x }: { x: number }) {
   )
 }
 
-function Mouth({ state }: { state: CilState }) {
+export function Mouth({ state }: { state: CilState }) {
   switch (state) {
     case 'cheer':
       return (

@@ -616,3 +616,60 @@ voice because this browser has no Indonesian one.
 
 R-19 and R-39: PASS for these screens. The spoken syllable is still marked in yellow, so the child sees which part is
 being said without a second animation.
+
+## Landing redesign, 2026-12-16
+
+Reading this as: a landing page for teachers and parents, in a warm picture-book style with calm colour blocking,
+ENERGY 2 / RHYTHM 2 / MOTION 2. The owner chose the direction, the Senja colours, the order of the bands, the three step
+cards and the drifting tiles.
+
+### Found and fixed in this round
+
+- The drifting tiles move for longer than 5 seconds, so the hero has a pause button. It stops the tiles and Cil's
+  blinking, and is hidden when motion is already calm. (R-39)
+- Grey text on the Senja band only just passes (4.55:1). All text on coloured bands is ink. (R-25)
+- *5 million* broke over two lines at 1024px in English, and at 768px the syllable tiles touched the card edge and the
+  safety list was four narrow columns. (R-03)
+
+### Still open
+
+- **The reading screen can open scrolled down**, **14, team names**, and the package name in 33, as before.
+
+### Delivery Gate, landing page
+
+Production build in Chromium at 320, 360, 390, 640, 768, 1024, 1280 and 1440px, in Indonesian and English.
+
+| Rule | Result | Evidence |
+| --- | --- | --- |
+| R-02 em dash | PASS | None in the landing code, its copy, DESIGN.md or DISCLOSURE.md |
+| R-03 mobile | PASS | No sideways scroll at any of the eight widths; every target is at least 48px |
+| R-17, R-18, R-36, R-38 honesty | PASS | Three numbers, each with its source link; no testimonials; *Mode demo* note kept; the team names are a visible placeholder |
+| R-23 assets | PASS | Cil with a book was asked for and is our own SVG drawing |
+| R-24, R-26 links and controls | PASS | Four section links land on their section, three *Mulai membaca* open `/app`, both practice words show their syllables, the language button changes the copy, the pause button stops and restarts the tiles, Cil reacts. Source and GitHub addresses were read, not opened |
+| R-25 contrast | PASS | Every text measured against its background in both languages; the lowest is 5.17:1 |
+| R-27 states | PASS | The demo shows a hint before a tap, and a sentence when the device has no Indonesian voice |
+| R-28, R-34 | N/A | No FAQ; one light theme (conflict 1) |
+| R-32 keyboard | PASS | Tab follows the visual order; 3px outline in ink, cream on Cil brown; Enter and Space make Cil react |
+| R-33 | PASS | Built in the source files |
+| R-35 verified | PASS | Build, type check and every control clicked; no console errors |
+| R-37 direction | PASS | DESIGN.md, updated in the same change |
+| R-39 semantics and motion | PASS | Cil is a button named *Sapa Cil*, with a spoken status. With reduced motion and with *Tenang* nothing moves, the scene only fades |
+| R-40 performance | PASS | No images, video or third-party scripts; no request leaves the site. Core Web Vitals: not measured |
+| R-01 colour | PASS | No gradients or glow; one reason per colour in DESIGN.md |
+| R-04, R-08, R-09 | PASS | Icons: pause, play and external link. No arrows on buttons, no badge above the headline |
+| R-06, R-07, R-10, R-12, R-13 | PASS | Lexend; flat backgrounds, the hero grain is gone; no blur or glow; shadow only on the demo card and the word in step 2 |
+| R-14 cards | PASS | Three cards, each with its own colour, picture and Cil |
+| R-19 motion | PASS | Introduction about 1.7 seconds, once. Reaction 0.7 seconds. One loop (the tiles), and no animation runs when the hero is off screen |
+| R-22 illustration | PASS | Every picture is Cil doing what the section describes |
+| Liveliness | PASS | One focus per section; sun, hill and syllable tiles as the motif; yellow buttons as the accent |
+| R-05 layout | PASS | Three numbered steps are the owner's choice (conflict 8); every section has its own layout |
+| R-11 radius | PASS | Pills for buttons, 36px cards, 20px tiles |
+| R-15, R-16 copy | PASS | *Mulai membaca* everywhere; no buzzwords |
+| R-20, R-30 identity | PASS | Cil, the sun and Indonesian syllables belong to this product; the two named references gave mood, not layouts or characters |
+| R-21 theme | PASS | Light only (conflict 1) |
+| R-29 palette | PASS | Three core colours and one accent (conflict 7) |
+| R-31 reasons | PASS | In DESIGN.md |
+
+Without JavaScript the hero is complete and still.
+
+**Not checked:** a real phone, iOS Safari, a screen reader, and the real Indonesian voice.

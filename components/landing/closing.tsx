@@ -2,7 +2,6 @@ import type { LandingCopy } from '@/lib/landing-copy'
 import { CilOnScroll } from './cil-on-scroll'
 import { LinkButton } from './link-button'
 import { Reveal } from './reveal'
-import { SunDisc } from './sun-disc'
 
 type ClosingProps = {
   copy: LandingCopy['closing']
@@ -10,20 +9,23 @@ type ClosingProps = {
 
 export function Closing({ copy }: ClosingProps) {
   return (
-    <section aria-labelledby="closing-heading" className="relative overflow-hidden bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 px-4 pt-20 sm:px-8 md:pt-28">
-        <Reveal className="relative z-10 flex flex-col items-center gap-4 text-center">
+    <section aria-labelledby="closing-heading" className="overflow-hidden bg-primary-soft">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 pt-12 sm:px-8 md:pt-16">
+        <Reveal className="relative z-10 flex flex-col items-center gap-3 text-center">
           <h2 id="closing-heading" className="text-balance text-3xl font-bold leading-tight md:text-display">
             {copy.title}
           </h2>
-          <p className="max-w-[38ch] text-balance text-lg leading-relaxed text-muted-foreground">{copy.body}</p>
-          <div className="pt-4">
+          <p className="max-w-[38ch] text-balance text-lg leading-relaxed">{copy.body}</p>
+          <div className="pt-3">
             <LinkButton href="/app">{copy.button}</LinkButton>
           </div>
         </Reveal>
         <div className="relative flex justify-center">
-          <SunDisc className="w-72 md:w-80" />
-          <CilOnScroll state="cheer" className="size-56 md:size-64" />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0 size-72 translate-y-1/4 rounded-full bg-primary md:size-96"
+          />
+          <CilOnScroll state="cheer" className="size-60 md:size-72" />
         </div>
       </div>
     </section>

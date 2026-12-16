@@ -30,7 +30,7 @@ to 5 (lively). Energy rises after the child has read, never while they read:
 
 | Screen | Energy | What that allows |
 | --- | --- | --- |
-| Landing | 3 | Big short headlines, a large Cil, sections that appear once on scroll |
+| Landing | 3 | Big short headlines, a large Cil who greets once, drifting syllable tiles in the hero, sections that appear once on scroll |
 | Home | 2 | A greeting wave, Cil's idle state |
 | Reading | 1 | Nothing, apart from the karaoke pill, the practice underline and the microphone dots |
 | Results | 2 | Underlines drawing in, one calm headline |
@@ -64,17 +64,20 @@ win over any general design rule, including antislop (see [Conflicts with antisl
 
 ## Colour
 
-**60 / 30 / 10**, measured by area: mostly cream, some warm support, very little accent.
+**60 / 30 / 10** in the app, measured by area: mostly cream, some warm support, very little accent. The landing page
+turns this around: saturated bands carry it and cream is the gap between them.
 
 ```yaml
 # 60%, the base
 background: "#FBF7EE"       # cream paper; card uses the same value, so cards are told apart by border and shadow
 foreground: "#1F2933"       # soft ink text; softer than pure black
-# 30%, support: one warm family
-primary-soft: "#FFEDB8"     # soft yellow: bands and cards
+# 30%, support: two warm families and one dark
+primary-soft: "#FFE7A3"     # Matahari band (soft yellow): bands and cards
+senja-soft: "#FFD9C4"       # Senja band (soft peach): landing only
+senja: "#FF9E6D"            # Senja solid: suns, tiles and Cil's book, landing only
 cil-brown: "#4A3426"        # dark bands, footer, step badges, selected chips; cream text on it
 # 10%, accent
-primary: "#FFC83D"          # action yellow: the one primary action per screen
+primary: "#FFC83D"          # Matahari solid (action yellow): the one primary action per screen
 primary-pressed: "#D9A21B"  # the bottom edge of the primary button
 practice: "#2563EB"         # practice words only (token: accent)
 practice-soft: "#BFD4F8"    # practised-word underline and practice card border (token: accent-soft)
@@ -85,9 +88,14 @@ muted: "#EFE9DC"            # hover and tracks
 ```
 
 - **No pure white.** Dyslexia guidance prefers cream or pastel over bright white, so no surface is `#FFFFFF`.
-- **Action yellow means "press here".** It is used for primary buttons, and in four places that cannot be taken for a
-  button: the sun (hero, logo dot, stickers), the large numbers on Cil brown, the marker that follows the voice
-  (karaoke pill, spoken syllable), and the stars of a celebration.
+- **Two families, each with a band and a solid.** *Matahari* is sun yellow and *Senja* is dusk orange. The band is a
+  surface for text; the solid is for shapes on it. Senja belongs to the landing page. It is never a button, a status or
+  a result, and its solid never carries text smaller than 20px.
+- **No decorative blue or green**, on the landing page either.
+- **Action yellow means "press here".** It is used for primary buttons, and in places that cannot be taken for a
+  button: the sun (hero, first step, closing, logo dot, stickers), the marker stroke under *Cil* in the headline, the
+  large numbers on Cil brown, the marker that follows the voice (karaoke pill, spoken syllable), and the stars of a
+  celebration.
 - **Selected is Cil brown, not yellow**: chips, the switch, the slider, the language button and the session steps.
   Cream on brown is also far easier to see than yellow on cream (10.85:1 against 1.45:1).
 - **Practice blue is never text and never decoration.** The word itself stays ink; blue is the line under it.
@@ -105,25 +113,28 @@ checked in the running app on the landing page and every app screen at 360 and 1
 | Ink | Biru muda `#E8F1FC` | 12.94:1 | Reading background |
 | Ink | Abu muda `#EEF0F2` | 12.92:1 | Reading background |
 | Ink | Secondary | 12.74:1 | Unselected chips, syllable tiles, *Mode demo* |
-| Ink | Soft yellow | 12.69:1 | Hero, safety band, reading cards |
+| Ink | Matahari band | 12.09:1 | Hero, safety and closing bands, first step, reading cards |
 | Ink | Muted | 12.20:1 | Hovered chips |
+| Ink | Senja band | 11.22:1 | Mini demo band, second step, syllable tiles |
 | Ink | Karaoke pill | 10.94:1 or more | On all three reading backgrounds |
 | Cream | Cil brown | 10.85:1 | Teachers band, footer, selected chips, step numbers |
 | Ink | Action yellow | 9.54:1 | Primary buttons |
 | Action yellow | Cil brown | 7.50:1 | Large numbers only |
+| Ink | Senja solid | 7.28:1 | Syllable tiles |
 | Grey | Cream | 5.59:1 | Secondary text |
 | Grey | Biru muda / Abu muda | 5.25:1 / 5.24:1 | Secondary text |
 | Grey | Secondary | 5.17:1 | Unselected language button |
-| Grey | Soft yellow | 5.14:1 | Secondary text; 4.94:1 on the darkest grain of the hero |
+| Grey | Matahari band | 4.90:1 | Secondary text on app cards; the landing uses ink on every band |
 
 | Sign, not text | Background | Ratio |
 | --- | --- | --- |
-| Practice blue line or check | Cream / soft yellow | 4.83:1 / 4.44:1 |
-| Ink focus outline | Cream / soft yellow | 13.80:1 / 12.69:1 |
+| Practice blue line or check | Cream / Matahari band | 4.83:1 / 4.24:1 |
+| Ink focus outline | Cream / Matahari band / Senja band | 13.80:1 / 12.09:1 / 11.22:1 |
 | Cream focus outline | Cil brown | 10.85:1 |
 
-Never use: grey on action yellow (3.87:1), blue as text on soft yellow (4.44:1), ink on Cil brown (1.27:1), yellow
-text on cream or soft yellow (1.45:1, 1.33:1). The yellow button face is also low against cream, so a button is never
+Never use: grey on action yellow (3.87:1) or on Senja solid (2.95:1), blue as text on a coloured band (4.24:1 on
+Matahari, 3.93:1 on Senja), ink on Cil brown (1.27:1), cream text on Senja solid (1.90:1), yellow text on cream or on
+Matahari band (1.45:1, 1.27:1). Grey on Senja band only just passes (4.55:1), so use ink there. The yellow button face is also low against cream, so a button is never
 recognised by colour alone: it always has an ink label, a darker edge and a pill shape.
 
 ## Typography
@@ -149,17 +160,30 @@ recognised by colour alone: it always has an ink label, a darker edge and a pill
 - Base radius 20px. Cards 36px, inner tiles 30px, pills for buttons, chips and badges. Rounded because it reads
   as soft and safe to a child; the karaoke pill and practice word use a tighter 16px so they hug the word.
 - One shadow token (`shadow-soft`) for cards, the dock and floating bubbles. Everything else sits flat.
-- A faint paper grain belongs to the landing hero only. No blur, no glass, no grids.
-- **The landing motif is a sun and an edge**: a flat yellow sun disc with Cil looking over the edge in front of it.
+- Surfaces are flat colour. No grain, no blur, no glass, no grids.
+- **The landing motif is a sun and an edge**: a flat sun disc with Cil in front of it, on a hill, a card or a band edge.
+  **Syllable tiles** are its small building block: one syllable on a rounded square, 20px radius.
 
 ## Landing page
 
 A slow, friendly rhythm: one idea per section, then room to breathe.
 
-- Each section has **one focus**: a short bold headline, one or two sentences, one Cil illustration. No card grids.
-- The illustration alternates right and left. The bands, from top to bottom: soft yellow (hero, with the one
-  action-yellow sun), cream (mini demo, steps), soft yellow (safety), Cil brown (teachers and parents), cream
-  (closing), Cil brown (footer). Suns outside the hero are soft yellow.
+- Each section has **one focus**: a short bold headline, one or two sentences, one Cil illustration. The only cards in a
+  row are the three steps, and each has its own colour and its own Cil.
+- **Colour blocking.** Full-width bands, from top to bottom, with cream as the gap between them:
+
+| Section | Band | Cil |
+| --- | --- | --- |
+| Hero | Matahari, with a Senja hill | Sitting in front of the sun with a small book, syllable tiles around |
+| Mini demo | Senja | Peeking over the sentence card and pointing at the practice words |
+| Three steps | Cream; cards in Matahari, Senja and Cil brown | Reading, thinking, encouraging |
+| Safety | Matahari | Says what a child hears instead of "wrong" |
+| Teachers and parents | Cil brown, cream text, large yellow numbers | Listening |
+| Closing | Matahari | Cheering |
+| Footer | Cil brown | None |
+
+- Text on a coloured band is ink (cream on Cil brown). Practice words sit on cream, so the blue line stays clear.
+- The practice word and syllables in the steps come from the same API data as the mini demo.
 - The primary action has one name everywhere, *Mulai membaca*, and one yellow button per screen.
 - The mini demo shows the real interaction with the real voice. Anything that describes checking a child's voice
   carries the *Mode demo* note, and plans are written as plans.
@@ -175,8 +199,12 @@ A slow, friendly rhythm: one idea per section, then room to breathe.
 - **Short**: presses 120ms, UI transitions 150 to 400ms (`DURATION` in `lib/motion-tokens.ts`), a one-off
   celebration at most 1.5s. A sequence (for example practised words arriving) finishes within 1.5s in total.
 - **Loops only while something real is happening**: audio playing, the app preparing results. When that stops, the
-  motion stops. The one exception is Cil's idle state (conflict 3). The landing page has no loops at
-  all: Cil waves once in the hero (2.4 seconds) and cheers once at the end.
+  motion stops. The exceptions are Cil's idle state and the hero tiles on the landing page (conflict 3).
+- **The landing hero** plays one introduction on load, about 1.7 seconds: the sun rises behind the hill, Cil pops up,
+  both ears wobble, one blink, one wave. After that the syllable tiles drift slowly, the only continuous motion on the
+  page, and Cil blinks every 7 to 12 seconds. Both stop when the hero is off screen and when the visitor presses the
+  pause button. Pressing Cil gives an ear wiggle and a big smile (0.7 seconds). With calm motion the scene fades in, the
+  tiles stay still, and pressing Cil changes only the smile.
 - **The child is in control: *Gerakan: Tenang / Hidup*.** This setting on the settings page is the motion control.
   - *Tenang*: no idle loops, and transitions change opacity only. Nothing slides, scales or bounces.
   - *Hidup*: the motion described in this file.
@@ -202,7 +230,9 @@ judges, scores or hurries.
 
 - Sizes: 40px in the reading dock, 96px on home and the practice sheet, 180px on completion, and up to 320px on the
   landing page.
-- On the landing page and in the practice card Cil uses the `once` prop: a pose plays once, then holds. No blink, no
+- **Cil with a book** (`components/landing/cil-with-book.tsx`) shows the whole sitting Cil, for the landing hero and the
+  first step only. The face and ears are the same drawing as the bust.
+- Elsewhere on the landing page and in the practice card Cil uses the `once` prop: a pose plays once, then holds. No blink, no
   breathing, no looping dots. In the practice card only the sound waves or the checking spinner may loop.
 - **While the child reads, Cil stays still in the `listening` pose** (the `still` prop), whether or not the
   microphone is on: no blink, no breathing, no change of pose.
@@ -277,8 +307,9 @@ dyslexia rules above disagree, the dyslexia rules win. Each conflict, and how we
 3. **R-39 (anything moving longer than 5 seconds needs a pause control) against Cil's idle state.** On calm
    screens Cil may blink every 4 to 6 seconds and breathe very subtly. The pause control R-39 asks for is the
    setting *Gerakan: Tenang*, which stops both; it is on by default when the device asks for reduced motion. While
-   the child reads, Cil holds still in the listening pose. On the landing page, which has no settings, Cil never
-   loops: each pose plays once and holds. *Approved by the owner on 2026-12-15.*
+   the child reads, Cil holds still in the listening pose. *Approved by the owner on 2026-12-15.* The landing page has
+   no settings, so its drifting tiles have their own pause button, which also stops Cil's blinking. *The owner asked for
+   the tiles on 2026-12-16.*
 4. **R-06 (wide letter-spacing as an AI typography tell).** Our reading text is tracked at 0.12em or more on
    purpose: letter spacing is an accessibility setting for readers with dyslexia. It applies to sentence-case
    reading text only, never to uppercase labels.
@@ -289,8 +320,8 @@ dyslexia rules above disagree, the dyslexia rules win. Each conflict, and how we
    we do not use scores. They appear only when a word is practised or a session ends, never as feature icons or
    ratings.
 7. **R-29 (2 to 3 core colours plus 1 accent).** Practice blue sits outside that budget: it is a reserved
-   signal with one meaning, not an accent. The core colours are cream, soft yellow and Cil brown, with action yellow
-   as the accent.
+   signal with one meaning, not an accent. The core colours are Matahari, Senja and Cil brown on a cream base, with
+   action yellow as the accent. Senja is on the landing page only. *Senja added by the owner on 2026-12-16.*
 8. **R-05 (three steps with numbers in circles).** The owner asked for step numbers in Cil-brown circles on the landing
-   page. The app really has these three steps, and they are laid out as a path rather than a row of equal cards.
-   *Decided by the owner on 2026-12-15.*
+   page, then for three coloured cards. The app really has these three steps, and each card has its own colour, picture
+   and Cil, so they do not read as one card repeated. *Decided by the owner on 2026-12-15 and 2026-12-16.*
