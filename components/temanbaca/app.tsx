@@ -1,6 +1,6 @@
 'use client'
 
-import { Activity, useEffect, useState } from 'react'
+import { Activity, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { useCalmMotion } from '@/hooks/use-calm-motion'
 import type { AnalyzeResponse } from '@/lib/api'
@@ -37,6 +37,16 @@ function pageKey(page: MainScreen): string {
   return page.name === 'home' || page.name === 'onboarding' ? page.name : `${page.name}-${page.passage.id}`
 }
 
+/** The screens share one browser page, so a new one would otherwise open at the old scroll position. */
+function useStartAtTop(key: string | null) {
+  const previousKey = useRef(key)
+
+  useLayoutEffect(() => {
+    if (previousKey.current !== null && previousKey.current !== key) window.scrollTo(0, 0)
+    previousKey.current = key
+  }, [key])
+}
+
 export function TemanBacaApp() {
   const [screen, setScreen] = useState<Screen | null>(null)
   const [preferences, setPreferences] = useState<ReadingPreferences>(DEFAULT_PREFERENCES)
@@ -50,10 +60,12 @@ export function TemanBacaApp() {
     setScreen(hasCompletedOnboarding() ? { name: 'home' } : { name: 'onboarding' })
   }, [])
 
-  if (screen === null) return null
+  const page = screen?.name === 'settings' ? screen.returnTo : screen
+  useStartAtTop(page && pageKey(page))
+
+  if (screen === null || page === null) return null
 
   const isSettingsOpen = screen.name === 'settings'
-  const page: MainScreen = screen.name === 'settings' ? screen.returnTo : screen
 
   const updatePreferences = (next: ReadingPreferences) => {
     setPreferences(next)
