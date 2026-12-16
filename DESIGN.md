@@ -236,6 +236,9 @@ judges, scores or hurries.
   breathing, no looping dots. In the practice card only the sound waves or the checking spinner may loop.
 - **While the child reads, Cil stays still in the `listening` pose** (the `still` prop), whether or not the
   microphone is on: no blink, no breathing, no change of pose.
+- **The app icon is Cil's head** on action yellow: the same paths as `cil.tsx`. The browser tab icon (`public/icon.svg`,
+  `public/favicon.ico`) is a simpler drawing with larger eyes, so it stays clear at 16px. The home screen icons are in
+  `public/icons/`, with separate maskable versions that keep the ears inside the safe circle.
 - Cil sits beside, above or in the dock. Every state and size is on the `/cil` page for review.
 
 ## Voice and copy
