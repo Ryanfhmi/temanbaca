@@ -5,6 +5,7 @@ import { tokenize, type PassageToken } from './passage-tokens'
  * Mock backend for GET /passages, POST /analyze and POST /practice.
  * Replace the function bodies with fetch calls to the real endpoints; the
  * response shapes match the contract the screens already use. Then set USES_MOCK_RESULTS to false.
+ * Audio must be processed and never stored: see "Promises the backend must keep" in DESIGN.md.
  */
 
 /** While true, every screen that shows a result carries a "Mode demo" note. */

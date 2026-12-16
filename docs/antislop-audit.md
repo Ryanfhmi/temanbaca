@@ -673,3 +673,40 @@ Production build in Chromium at 320, 360, 390, 640, 768, 1024, 1280 and 1440px, 
 Without JavaScript the hero is complete and still.
 
 **Not checked:** a real phone, iOS Safari, a screen reader, and the real Indonesian voice.
+
+## Safety section, icons and scroll position, 2026-12-16
+
+Same reading and dials as the landing redesign. The owner chose the four promises, their lines and the 2 by 2 grid.
+
+### Fixed in this round
+
+- **The reading screen opened scrolled down** (open since the colour audit). Before: 1050px down at 360px wide and 497px at
+  1280px. Now 0 at both, with and without reduced motion.
+- **v0's logo** was still the browser tab icon and the iOS icon. Both, and the install icons, are now Cil's head. (R-20)
+- **The safety section was a grid of text.** It is now four cards with one line each.
+
+### Still open
+
+- **14, team names**, and the package name in 33.
+
+### Delivery Gate, scoped to the changed parts
+
+Production build in Chromium at 320, 360, 640, 768, 1024, 1280 and 1440px, with English checked at 360, 1024 and 1440px.
+
+| Rule | Result | Evidence |
+| --- | --- | --- |
+| R-02, R-16 copy | PASS | No em dash, no buzzwords; every line is nine words or fewer |
+| R-03 mobile | PASS | No sideways scroll; cards stack on a phone with Cil above them; the button is 48px high |
+| R-04 icons | PASS | An ear for the voice checker and a lock for recordings. The other two pictures are from the app itself. No cross and no red |
+| R-14 cards | PASS | One shape for four equal promises, so they can be compared at a glance; the owner's choice |
+| R-23 assets | PASS | The icons were asked for and use our own drawing of Cil |
+| R-25 contrast | PASS | Ink on cream 13.80:1, on the Matahari band 12.09:1, on the Senja circle 11.22:1; the blue line on the circle 3.93:1 (a sign needs 3:1) |
+| R-26, R-32 keyboard | PASS | Tab reaches *Selengkapnya*, 3px ink outline, Enter opens and Space closes |
+| R-36, R-38 honesty | PASS | *Suara aman* is true in this version, and is now a written requirement for the backend. The details say that the voice checker is not ready, with the *Mode demo* note |
+| R-39 semantics and motion | PASS | `aria-expanded` and `aria-controls` on a real button; nothing moves with reduced motion; without JavaScript the details are shown |
+| R-35 verified | PASS | Build, type check, no console errors; every icon address answers with the right size, and Chromium reports no install or manifest errors |
+| Liveliness | PASS | Cil and the speech bubble stay the focus; the cards are quiet |
+
+Untouched blocks (outside this edit): N/A.
+
+**Not checked:** a real phone, the installed icon on Android or iOS, and a screen reader.

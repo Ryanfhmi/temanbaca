@@ -47,13 +47,22 @@ const copyId = {
     title: 'Aman untuk anak',
     body: 'Anak boleh mencoba lagi sesering yang ia mau, tanpa dinilai.',
     items: [
-      { title: 'Tanpa warna merah', body: 'Kalau belum pas, Cil berkata: Hampir! Dengar sekali lagi.' },
-      { title: 'Tanpa skor', body: 'Tidak ada nilai, peringkat, atau poin.' },
+      { title: 'Tanpa warna merah', line: 'Kata latihan diberi garis biru.' },
+      { title: 'Tanpa skor', line: 'Ada stiker untuk usaha, bukan nilai.' },
+      { title: 'Ragu? Tidak ditandai', line: 'Lebih baik terlewat daripada salah tandai.' },
+      { title: 'Suara aman', line: 'Rekaman hanya dipakai untuk memeriksa bacaan.' },
+    ],
+    more: 'Selengkapnya',
+    details: [
+      { title: 'Kalau belum pas', body: 'Cil berkata: Hampir! Dengar sekali lagi. Tidak ada nilai, peringkat, atau poin.' },
       {
-        title: 'Kalau ragu, tidak ditandai',
-        body: 'Ini aturan untuk pemeriksa suara yang sedang kami siapkan. Lebih baik satu kata terlewat daripada bacaan yang benar ditandai.',
+        title: 'Kalau ragu',
+        body: 'Ini aturan untuk pemeriksa suara yang masih kami siapkan. Lebih baik satu kata terlewat daripada bacaan yang benar ditandai.',
       },
-      { title: 'Suara tidak disimpan', body: 'Di versi ini, rekaman tetap di perangkat dan tidak dikirim ke mana pun.' },
+      {
+        title: 'Rekaman suara',
+        body: 'Di versi ini, rekaman tetap di perangkat dan tidak dikirim ke mana pun. Nanti, pemeriksa suara akan memproses rekaman tanpa menyimpannya.',
+      },
     ],
   },
   guardians: {
@@ -140,15 +149,24 @@ const copyEn: LandingCopy = {
     title: 'Safe for children',
     body: 'Children can try again as often as they like, without being graded.',
     items: [
-      { title: 'No red', body: 'When a word is not there yet, Cil says: Almost! Listen once more.' },
-      { title: 'No scores', body: 'There are no grades, rankings or points.' },
+      { title: 'No red', line: 'Practice words get a blue underline.' },
+      { title: 'No scores', line: 'Stickers for effort, not grades.' },
+      { title: 'Not sure? No mark', line: 'Better to miss a word than mark it wrongly.' },
+      { title: 'Voices stay safe', line: 'Recordings are only used to check reading.' },
+    ],
+    more: 'Read more',
+    details: [
       {
-        title: 'When in doubt, no mark',
-        body: 'This is the rule for the voice checker we are preparing. Missing one word is better than marking correct reading.',
+        title: 'When a word is not there yet',
+        body: 'Cil says: Almost! Listen once more. There are no grades, rankings or points.',
       },
       {
-        title: 'Voices are not stored',
-        body: 'In this version, recordings stay on the device and are not sent anywhere.',
+        title: 'When in doubt',
+        body: 'This rule is for the voice checker we are still preparing. Missing one word is better than marking correct reading.',
+      },
+      {
+        title: 'Voice recordings',
+        body: 'In this version, recordings stay on the device and are not sent anywhere. Later, the voice checker will process recordings without storing them.',
       },
     ],
   },

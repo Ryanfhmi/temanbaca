@@ -31,7 +31,7 @@ export function LandingPage({ demoSentence }: LandingPageProps) {
           <Hero copy={copy.hero} />
           <MiniDemo copy={copy.demo} sentence={demoSentence} />
           <HowItWorks copy={copy.how} sentence={demoSentence} />
-          <SafeForChildren copy={copy.safe} />
+          <SafeForChildren copy={copy.safe} demoNote={{ label: copy.how.demoLabel, text: copy.how.demoNote }} />
           <ForGuardians copy={copy.guardians} stats={copy.stats} />
           <Closing copy={copy.closing} />
         </main>

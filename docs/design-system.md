@@ -229,6 +229,8 @@ All UI copy is written in warm, encouraging **Bahasa Indonesia** suited for 7–
 - **Action labels:** Short, friendly verbs that keep the same name through the flow (`Dengar contoh`, `Mulai baca`, `Selesai baca`, `Latih kata`, `Ucapkan katanya`, `Dengar pelan`).
 - **Feedback:** Neutral and supportive. Celebrate effort with warm words (`Sudah pas!`, `Hampir! Dengar sekali lagi`) rather than scores, red/green indicators, or timers.
 
+Any promise about voice recordings must match [Promises the backend must keep](../DESIGN.md#promises-the-backend-must-keep): audio is processed and never stored.
+
 ## Components
 
 Components are React (Next.js) built on shadcn/ui primitives (Base UI) in `components/ui/`, rethemed to the tokens above. Screens are composed from them in `components/temanbaca/`.

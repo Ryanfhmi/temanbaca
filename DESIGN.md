@@ -128,7 +128,7 @@ checked in the running app on the landing page and every app screen at 360 and 1
 
 | Sign, not text | Background | Ratio |
 | --- | --- | --- |
-| Practice blue line or check | Cream / Matahari band | 4.83:1 / 4.24:1 |
+| Practice blue line or check | Cream / Matahari band / Senja band | 4.83:1 / 4.24:1 / 3.93:1 |
 | Ink focus outline | Cream / Matahari band / Senja band | 13.80:1 / 12.09:1 / 11.22:1 |
 | Cream focus outline | Cil brown | 10.85:1 |
 
@@ -168,8 +168,11 @@ recognised by colour alone: it always has an ink label, a darker edge and a pill
 
 A slow, friendly rhythm: one idea per section, then room to breathe.
 
-- Each section has **one focus**: a short bold headline, one or two sentences, one Cil illustration. The only cards in a
-  row are the three steps, and each has its own colour and its own Cil.
+- Each section has **one focus**: a short bold headline, one or two sentences, one Cil illustration. Cards appear in
+  two places only: the three steps, each with its own colour and its own Cil, and the four safety promises.
+- **The safety promises are scannable**: a small picture in a Senja circle, a bold title and one line of about eight words
+  or fewer. Two pictures are the real thing from the app (a practice word with its underline, a sticker). Everything
+  longer sits behind one *Selengkapnya* button, including what is still only planned.
 - **Colour blocking.** Full-width bands, from top to bottom, with cream as the gap between them:
 
 | Section | Band | Cil |
@@ -177,12 +180,13 @@ A slow, friendly rhythm: one idea per section, then room to breathe.
 | Hero | Matahari, with a Senja hill | Sitting in front of the sun with a small book, syllable tiles around |
 | Mini demo | Senja | Peeking over the sentence card and pointing at the practice words |
 | Three steps | Cream; cards in Matahari, Senja and Cil brown | Reading, thinking, encouraging |
-| Safety | Matahari | Says what a child hears instead of "wrong" |
+| Safety | Matahari, with four cream cards | Says what a child hears instead of "wrong" |
 | Teachers and parents | Cil brown, cream text, large yellow numbers | Listening |
 | Closing | Matahari | Cheering |
 | Footer | Cil brown | None |
 
-- Text on a coloured band is ink (cream on Cil brown). Practice words sit on cream, so the blue line stays clear.
+- Text on a coloured band is ink (cream on Cil brown). Practice words sit on cream, so the blue
+  line stays clear; the small example in the safety section sits on the Senja band colour (3.93:1).
 - The practice word and syllables in the steps come from the same API data as the mini demo.
 - The primary action has one name everywhere, *Mulai membaca*, and one yellow button per screen.
 - The mini demo shows the real interaction with the real voice. Anything that describes checking a child's voice
@@ -258,6 +262,20 @@ Child-facing copy is Bahasa Indonesia, warm, calm and encouraging, like a patien
 
 Teacher- and parent-facing copy (landing page, notes) uses *Anda*, plain facts and sourced numbers. TemanBaca
 is a practice companion, never described as a diagnosis tool. No buzzwords, no em dashes.
+
+## Promises the backend must keep
+
+The landing page says *Suara aman: Rekaman hanya dipakai untuk memeriksa bacaan*, and the home screen says *Suaramu tidak
+disimpan*. In the prototype both hold because recordings never leave the device. **Requirement for build week: audio is
+processed and never stored.** For `POST /analyze` and `POST /practice` this means:
+
+- Audio is sent over HTTPS, used only to check that reading, and discarded as soon as the answer is ready, also when the
+  check fails. If a decoder needs a temporary file, the same request deletes it.
+- No audio in a database, file storage, cache, backup, log or error report, and none passed to another service.
+- No child's recording from the app is used to train or test a model.
+- A test sends a recording, then checks that nothing is left on disk or in the logs.
+
+If any of this cannot be met, change the two sentences before the backend goes live.
 
 ## Components
 
