@@ -26,6 +26,7 @@ The hackathon asks teams to build their project substantially during build week 
 - Fase 0 (Dec 2026): checked that a pretrained Indonesian wav2vec2 model runs on our laptop GPU and CPU, and measured latency, VRAM, WER/CER and rough word timestamps from greedy CTC decoding. A small batch script tested which simulated mistakes plain greedy decoding can see.
 - Audio used: 5 public clips from Google FLEURS (Indonesian, CC BY 4.0), plus versions where we simulated reading mistakes (inserted pauses, repeated words, changed or extra words in the target text).
 - Fase 1 (Dec 2026): our own CTC forced aligner (numpy, with unit tests), per-word features, tested on simulated mistakes and team recordings; latency tests of chunked processing in a local Docker container limited to 2 CPUs.
+- Fase 2 (Dec 2026): 15 reading passages and A/B/C miscue scripts (drafted with AI help, pending review by a teacher and the team), a local labelling tool, and labelled recordings from one team member used only for a dry run of the classifier.
 - **None of this notebook code is copied into the final app.** Only what we learned, such as which model to use, latency numbers and known problems, informed the build-week code.
 
 ### Data collected before build week
